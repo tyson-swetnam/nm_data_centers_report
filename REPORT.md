@@ -39,7 +39,11 @@
    - The Tier 1 proposals rely on self-built gas generation: Project Jupiter, Roswell, Hachita, NTUA, and New Era (gas plus nuclear). They raise air-quality, gas-supply and water questions that a 1 MW downtown colocation room does not.
    - The national labs report specific mitigation. LANL's supercomputer runs on 100% reclaimed effluent. Sandia's thermosyphon coolers saved 554,000 gallons in their first six months.
 5. **Policy drafts so far leave "data center" undefined, or define it very broadly.**
-   - Albuquerque's pending **R-26-91** (on the 7 December 2026 council agenda) applies to "Data Center Facilities" with no "large-scale" qualifier in its title.
+   - **Albuquerque's draft moratorium** (R-26-91; draft text reviewed, see section 6):
+     - It defines "data center" by *use*, with **no MW or size threshold**. Colocation, enterprise, telecom switching, high-performance computing and crypto mining are all named.
+     - The definition also covers supporting power and water infrastructure.
+     - It excludes only server rooms that are "clearly incidental and accessory" to another principal use.
+     - It would bar new data centers and expansions until **1 January 2028**, with exceptions for existing operating uses (not expanded), vested rights and federally preempted uses.
    - Santa Fe County set its moratorium threshold at **1 MW**.
    - The other county moratoria (Socorro, Sierra, Grant, Colfax) and the proposed 2027 state moratorium give no MW figure.
 
@@ -50,7 +54,7 @@ Section 7 shows, without recommending any option, which New Mexico facilities ea
 ## 1. Why this report
 
 - **Albuquerque:** the City Council has before it **R-26-91**, sponsored by Councilor Nichole Rogers. Its title reads: *"Imposing A Moratorium On Development, Approvals, Or Issuance Of Permits For Data Center Facilities; Directing City Staff To Evaluate And Create Land Use And Zoning Regulations For Data Centers."* It was introduced with immediate action requested and listed for possible final action on 7 December 2026 ([letter of introduction](https://www.cabq.gov/council/documents/12-7-26-letter-of-introduction-final.pdf), [agenda](https://www.cabq.gov/council/documents/12-7-26-council-agenda-final.pdf)).
-  - *The resolution text was not available for review.* Legistar was unreachable while this report was prepared, so its definition, duration and any exemptions are not described here.
+  - *Text reviewed:* the report analyzes a draft labeled "R-26-xx … Data Center Moratorium, V3" (7 pages; its sponsor field is blank). It matches R-26-91's title. Whether it is identical to the version the Council acts on has not been confirmed. Its provisions are summarized in section 6.
 - **State:** lawmakers are drafting 2027-session "ground rules" ([Searchlight New Mexico, 29 Nov 2026](https://searchlightnm.org/new-mexico-lawmakers-draft-data-center-ground-rules-for-2027-session/)). The proposals include:
   - an 18-month moratorium on "large-scale" data centers
   - a "hyperscale" accountability bill
@@ -199,6 +203,59 @@ This report aims to make that definitional choice concrete, using New Mexico's a
 
 ## 6. Albuquerque specifically
 
+### What the draft moratorium (R-26-91) would do
+
+*The following summarizes the draft text, quoting it sparingly. It is not legal advice.*
+
+| Provision | Draft text (section) | Notes |
+|---|---|---|
+| **Definition** | A building, campus, modular or containerized unit "used or proposed to be used primarily to house, operate, support, cool, power, or maintain" servers, networking, storage, AI, crypto-mining, blockchain, cloud, high-performance computing or "telecommunications switching equipment" (§1) | **Use-based, with no MW, floor-area or water threshold.** It expressly names colocation, enterprise, hyperscale, modular, containerized and crypto-mining facilities |
+| **Supporting infrastructure** | Solar, wind, gas, diesel, hydrogen, battery and fuel-cell generation; substations, switchyards, transmission and distribution lines; water wells, water rights infrastructure, cooling towers and wastewater systems, all when "intended primarily to serve a Data Center" (§1(1)–(4)) | Brings a campus's dedicated power and water infrastructure inside the moratorium |
+| **Accessory-use exclusion** | Excludes "ordinary computer rooms, server closets, telecommunications rooms" that are "clearly incidental and accessory" to an office, school, hospital, public building, farm, store or small business, *provided* they need no "separate high-capacity energy, water, cooling, utility, or direct supporting infrastructure" (§1) | This is the draft's only size-related test. "High-capacity" is not quantified |
+| **Prohibition** | No one may establish, construct, expand, enlarge, commence operation of or "materially modify" a data center. The City accepts no new applications and issues no approvals or permits (§2(A)) | Covers *expansion and modification* of existing facilities, not only new ones |
+| **Duration** | Until **1 January 2028**, unless repealed earlier or extended by the Council (§2(B)) | About 12½ months if adopted in December 2026. Compare 18 months in Santa Fe and Sierra counties, and 1 year in Socorro and Grant |
+| **Exceptions** | (1) repair and maintenance that does not expand or intensify; (2) emergency work; (3) government emergency, public-safety and "ordinary governmental information technology systems that are not primarily operated as a commercial or industrial Data Center"; (4) telecom, utility and energy infrastructure not primarily serving a data center; (5) existing uses "fully established and in actual operation" before the effective date, if not expanded; (6) vested rights (prior City approval plus substantial change in position); (7) uses the City is preempted from regulating (§2(C)) | Existing facilities may continue but are frozen at their current size |
+| **Regulations to follow** | Staff are to begin drafting IDO regulations within four weeks, meet monthly, and coordinate with PNM, NM Gas Co. and ABCWUA. The regulations must address 11 topics at minimum (§3(D)), listed below | Staff are to aim for adoption before the moratorium expires, in line with the IDO's 1 January / 1 July effective dates (§3(E)) |
+
+**The 11 topics the regulations must address (§3(D)), and where this report bears on each**
+
+| # | Topic required by the draft | Relevant evidence in this report |
+|---|---|---|
+| 1 | Water consumption limits, cooling technology standards, water-use reporting | Section 5; [water comparison page](AGRICULTURE_WATER.md) (dry cooling at Sandia; reclaimed effluent at LANL) |
+| 2 | Energy demand assessment, grid capacity analysis, renewable integration | Section 4 (PNM peak 2,264 MW; 5,321 MW of large-load requests) |
+| 3 | Siting and compatibility, including equity-centered siting and cumulative burden in environmental-justice communities | Section 3; [web map](https://tyson-swetnam.github.io/nm_data_centers_report/map/) |
+| 4 | Noise, heat and other environmental mitigation | not covered |
+| 5 | Cumulative impacts (water, aquifer, wastewater, electricity, diesel, air, noise, stormwater, acequias) of nearby data centers "regardless of ownership" | Section 7, campus-aggregation lever |
+| 6 | Fiscal impact and infrastructure adequacy | not covered (IRB figures in the inventory) |
+| 7 | Ratepayer cost-shifting; backup-generator emissions and noise | Section 4 (utility large-load tariffs) |
+| 8 | Solid waste, wastewater, e-waste; decommissioning and financial assurance | not covered |
+| 9 | Public disclosure of projected water use, energy use, infrastructure upgrades and incentives | Finding 3: Meta and Google publish no MW figure; section 7, disclosure lever |
+| 10 | Limits on confidentiality and non-disclosure agreements | Section 7, disclosure lever |
+| 11 | Light, glare and sky-glow standards (with NMED and the Night Sky Protection Act program) | not covered |
+
+**How the draft would apply to each tier in Albuquerque**
+
+| Tier | Albuquerque examples | Inside the §1 definition? | Exceptions that may apply (§2(C)) | Effect while the moratorium is in force |
+|---|---|---|---|---|
+| **T1** Hyperscale / AI | None in the city | Yes ("hyperscale," "artificial intelligence computing," "server farms"), including dedicated generation, substations, lines and wells | (6) vested rights only | No new applications or permits until 1 January 2028 |
+| **T2** Commercial colocation & enterprise | Csquare ABQ1, Molina Healthcare (operating); Connect Albuquerque (10 MW site plan approved July 2024, not built) | Yes ("colocation facilities," "enterprise data centers") | (5) operating sites continue if not expanded; (6) vested rights, which Connect Albuquerque may claim if it can show reliance on its 2024 approval | Operating sites frozen at their current size; Connect Albuquerque depends on a vested-rights determination |
+| **T3** Telecom & carrier hotels | H5/505 Marquette, Oso Grande, bigbyte.cc, Southwest Cyberport (the downtown carrier hotels host the ABQIX exchange) | Yes. "Telecommunications switching equipment" and "colocation facilities" are named | (5) continue if not expanded. (4) covers telecom infrastructure *not* primarily serving a data center, such as fiber and towers, but not the carrier hotel itself | No expansion or "material modification" of the state's main interconnection sites until 2028; the scope depends on how "materially modify" is read |
+| **T4** National-lab HPC | Sandia Bldg 725 and other Sandia computing (Kirtland AFB) | The definition's terms (high-performance computing) describe it | (7) preemption: federal facilities on federal land are generally outside local land-use authority | Likely unaffected; legal review advised |
+| **T5** Academic, health, government | UNM CARC, UNM IT, UNM Hospital, NM DoIT | Depends. Rooms "clearly incidental and accessory" to a school, hospital or public building are excluded *if* they need no separate high-capacity infrastructure. "High-performance computing facilities" are expressly included | (3) government IT not operated as a commercial data center; the draft does not say whether a state university or public hospital counts | Small accessory server rooms are likely excluded. A new or expanded campus HPC facility with dedicated power or cooling could fall inside |
+
+**Terms the draft leaves undefined.** These will largely decide how the draft applies to Tiers 2, 3 and 5:
+
+- "primarily"
+- "materially modify"
+- "intensify"
+- "ordinary"
+- "clearly incidental"
+- "high-capacity"
+
+Exception (5) also refers to "the effective date of this Ordinance," although the instrument is a resolution.
+
+### Facilities in and around Albuquerque
+
 **What exists within Albuquerque and its immediate area today**
 
 | Category | Facilities | Published scale |
@@ -240,7 +297,7 @@ This section presents options with their tradeoffs and makes **no recommendation
 
 | Lever | What it does | Captures / avoids | Tradeoffs |
 |---|---|---|---|
-| **No threshold** (any "data center facility") | Applies to all facilities | Captures everything, including carrier-hotel upgrades, university server rooms, hospital IT and enterprise sites | Simplest to write. It may halt routine network and institutional upgrades that are unrelated to hyperscale growth |
+| **No threshold** (any "data center facility"); the approach of Albuquerque's draft (§1), which substitutes an accessory-use exclusion | Applies to all facilities | Captures everything, including carrier-hotel upgrades, university server rooms, hospital IT and enterprise sites | Simplest to write. It may halt routine network and institutional upgrades that are unrelated to hyperscale growth |
 | **Low MW threshold** (≥1 MW; Santa Fe County) | Excludes only the smallest rooms | Captures commercial colocation, enterprise, and lab HPC | Santa Fe chose 1 MW so a "99 MW" facility could not slip under a 100 MW line. Most Albuquerque colocation would still be covered |
 | **Mid / high MW threshold** (20–100 MW) | Targets large loads, in line with utility large-load tariffs | Captures Tier 1 proposals **and** LANL HPC; avoids most Tier 2–3 and all Tier 5 | Facilities that publish no MW (Meta, Google) cannot be tested without a disclosure rule. Phased projects can stay under a line building by building |
 | **Campus aggregation** | Counts all buildings and phases on contiguous or commonly owned parcels together (as in Maine LD 307) | Closes phasing and segmentation gaps, e.g. Atterix's 5 + 10–30 + 20 MW phases or multi-building campuses | Requires definitions of common ownership and contiguity |
@@ -254,7 +311,7 @@ This section presents options with their tradeoffs and makes **no recommendation
 - **Mixed power bases.** Published figures include IT load, utility service, onsite generation and developer "capacity." Tier totals are approximate and are *not* electricity demand forecasts.
 - **Missing figures.** Meta, Google, Teraplex, the carrier hotels and several public facilities publish no MW. Their absence understates the totals.
 - **Approximate locations.** Coordinates for proposed projects are estimates at the level of the project area.
-- **The Albuquerque resolution text (R-26-91) was not reviewed.** It was unavailable from Legistar during preparation, and its outcome on 7 December 2026 is not reflected here.
+- **The Albuquerque resolution was reviewed from a draft** labeled "R-26-xx … V3," with the sponsor field blank. Amendments made at or after the 7 December 2026 meeting, and the outcome of that meeting, are not reflected here.
 - **Reconciliation with the US Data Center Map.** That map counts 32 New Mexico facilities. This inventory has 33 entries: it adds federal, university and withdrawn projects, and it omits aggregator-only figures that could not be confirmed (e.g. a 4,960 MW figure for Roswell, and Meta "Buildings 11/12").
   - Following the map's [reuse terms](https://dcmap.us/cite/), its facility data are not republished here. It is cited only for statewide statistics.
 - **Infrastructure layers.** Transmission lines, substations, power plants, pipelines and telecom on the web map come from OpenStreetMap (© OpenStreetMap contributors, ODbL), queried through Overpass. OpenInfraMap renders the same data. Volunteers map it, so it can be incomplete or out of date. Plant "output" tags may record nameplate or planned capacity; use EIA-860 for official generation figures.

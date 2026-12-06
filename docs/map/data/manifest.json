@@ -14,7 +14,7 @@
    "table": "local_measures",
    "rows": 9,
    "file": "parquet/local_measures.parquet",
-   "sha256": "f4d5a38343e1fa36a7f6f00562f993d110f57867295b96a207394c37714a7961"
+   "sha256": "3e73074cd623163a027966df31b9c9c4f08c058d857851da51dd0938eef00bcf"
   },
   {
    "table": "counties",
@@ -73,6 +73,6 @@
  ],
  "duckdb": {
   "file": "nm_data_centers.duckdb",
-  "sha256": "e92b1a18c85763406087c8bcd151114ec1ee0c6b6bc3906cd1314df698e58c06"
+  "sha256": "ecd83ffb38b01a6746adebeb71c9cac8946a49bbed6b5392d0b59e2f138fbba7"
  }
 }
