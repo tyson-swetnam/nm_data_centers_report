@@ -408,4 +408,8 @@ This section presents options with their tradeoffs and makes **no recommendation
 - **Lawrence Berkeley National Laboratory:** Shehabi, A. et al. (2024). *2024 United States Data Center Energy Usage Report.* LBNL-2001637.
 - Facility- and policy-level sources are linked inline and in the inventory.
 
+## Disclaimer
+
+This information is based on publicly available data and news reporting. The views represented are those of the author, Tyson Swetnam, and not those of the University of New Mexico or its Board of Regents. This website is intended to be informational only.
+
 *Text and figures: CC BY 4.0. OpenStreetMap-derived data: ODbL. See [LICENSE](LICENSE).*

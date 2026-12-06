@@ -67,6 +67,10 @@ python3 scripts/publish_to_mesa.py --dry-run        # then without --dry-run to 
 
 Every `power_mw` value needs a source URL and a stated basis (IT load, utility service, onsite generation, MVA rating). `build.py` and `build_lake.py` both enforce this.
 
+## Disclaimer
+
+This information is based on publicly available data and news reporting. The views represented are those of the author, Tyson Swetnam, and not those of the University of New Mexico or its Board of Regents. This website is intended to be informational only.
+
 ## Licenses
 
 See [LICENSE](LICENSE). Text, figures and the curated inventory are CC BY 4.0, and the code is MIT. OpenStreetMap-derived data are © OpenStreetMap contributors (ODbL), and county boundaries come from the US Census Bureau (public domain). Statewide figures from the US Data Center Map (dcmap.us) are quoted with attribution; none of its data is redistributed here.

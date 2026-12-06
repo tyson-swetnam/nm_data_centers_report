@@ -218,3 +218,7 @@ The waffle chart divides all 2020 withdrawals (3,805,077 AF) into 1,000 squares 
 8. Albuquerque Journal. *Lea County approves $130 billion Google data center deal* (20 Nov 2026); *Oracle pitches new investments for Project Jupiter utility connection* (1 Dec 2026).
 9. Sandia National Laboratories. *Supercomputing water savings.* [News release](https://newsreleases.sandia.gov/supercomputing_water/)
 10. Organ Mountain News. *EBID told to expect "critically low" water supply in 2027* (Aug 2026). [Article](https://www.organmountainnews.com/ebid-critically-low-water-supply-2027-planning-2026/)
+
+## Disclaimer
+
+This information is based on publicly available data and news reporting. The views represented are those of the author, Tyson Swetnam, and not those of the University of New Mexico or its Board of Regents. This website is intended to be informational only.
