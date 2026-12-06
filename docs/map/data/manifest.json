@@ -8,7 +8,7 @@
    "table": "facilities",
    "rows": 33,
    "file": "parquet/facilities.parquet",
-   "sha256": "b74b6cd261e8d6f27a4687a83665dfc09bc0aa1f3c0f252745cdfdaef88f4604"
+   "sha256": "0457691f795227e36a08b75139f5ef787f5329791d2fffd467ded08adbe7fd14"
   },
   {
    "table": "local_measures",
@@ -72,9 +72,15 @@
   },
   {
    "table": "infra_power_lines",
-   "rows": 2568,
+   "rows": 2572,
    "file": "parquet/infra_power_lines.parquet",
-   "sha256": "a891694169817239f5b04d6472148b91fe3f0559f169b5f065f665d1e2e4a803"
+   "sha256": "aaf7fcbf4c24e245b56d1aa264828f36db5985ee14d649632cff870ae17ca728"
+  },
+  {
+   "table": "infra_power_lines_local",
+   "rows": 5568,
+   "file": "parquet/infra_power_lines_local.parquet",
+   "sha256": "1afe1a52e60d4182c407e38329638ddbce831bc33144429313e4e30e653c541f"
   },
   {
    "table": "infra_pipelines",
@@ -91,6 +97,6 @@
  ],
  "duckdb": {
   "file": "nm_data_centers.duckdb",
-  "sha256": "9ad1729e4fd65fc87c0099e1cf6aef58de0c3629ac20ba357c1e8021380519c3"
+  "sha256": "2c8c9c553a8ca479c5d559d538a71bf05e5d87103d98d48ff735e029be0fca6f"
  }
 }

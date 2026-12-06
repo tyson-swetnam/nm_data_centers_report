@@ -4,7 +4,9 @@ This is the same upstream data that OpenInfraMap (openinframap.org) renders.
 Outputs GeoJSON files in data/raw/osm_infra/ (ODbL, (c) OpenStreetMap contributors):
   power_plants.geojson     power=plant (centroids) with source / output tags
   substations.geojson      power=substation (centroids)
-  power_lines.geojson      power=line with voltage >= 69 kV (geometries)
+  power_lines.geojson      every power=line, power=minor_line and power=cable way, any voltage
+                           (OpenInfraMap draws all of them); build_lake.py splits transmission
+                           (>= 69 kV) from local/sub-transmission and distribution lines
   gas_pipelines.geojson    man_made=pipeline + substance=gas|oil|... (geometries)
   telecom.geojson          telecom=exchange|data_center, man_made=telecommunications nodes
 """
@@ -23,7 +25,9 @@ TILE_CACHE = OUT / "_tiles"   # each successful tile is cached so retries fetch 
 Q = {
     "power_plants": f'[out:json][timeout:240];{AREA}nwr["power"="plant"](area.nm);out center tags;',
     "substations": f'[out:json][timeout:240];{AREA}nwr["power"="substation"](area.nm);out center tags;',
-    "power_lines": f'[out:json][timeout:300];{AREA}way["power"="line"]["voltage"~"^(69|115|138|161|230|345|500)[0-9]{{3}}"](area.nm);out geom tags;',
+    # all voltages, split into the 6 bbox tiles (a statewide query times out); clipped to NM later
+    **{f"power_lines@{i}": f'[out:json][timeout:240];way["power"~"^(line|minor_line|cable)$"]({s},{w},{n},{e});out geom tags;'
+       for i, (s, w, n, e) in enumerate(TILES)},
     # pipelines: bbox (cheaper than an area filter on a busy server); clipped to NM later in build_lake.py
     # split into 6 tiles; one statewide query times out on the public servers
     **{f"gas_pipelines@{i}": f'[out:json][timeout:200];way["man_made"="pipeline"]({s},{w},{n},{e});out geom tags;'
@@ -56,10 +60,7 @@ def to_features(name, data):
         tags = el.get("tags", {})
         props = {"osm_id": f"{el['type']}/{el['id']}", **tags}
         if name == "power_lines":
-            k = kv(tags.get("voltage"))
-            if k is None or k < 69:
-                continue
-            props["voltage_kv"] = k
+            props["voltage_kv"] = kv(tags.get("voltage"))   # None when the way has no voltage tag
         if "geometry" in el and name in ("power_lines", "gas_pipelines"):
             geom = {"type": "LineString", "coordinates": [[round(p["lon"], 5), round(p["lat"], 5)] for p in el["geometry"]]}
         else:

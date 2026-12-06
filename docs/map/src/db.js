@@ -14,7 +14,7 @@ export const DATA_BASE = params.get('data') === 'cyverse'
 
 export const TABLES = ['facilities', 'local_measures', 'counties', 'osm_features',
   'grid_context', 'water_comparison', 'thresholds', 'tiers',
-  'infra_power_plants', 'infra_substations', 'infra_power_lines', 'infra_pipelines', 'infra_telecom'];
+  'infra_power_plants', 'infra_substations', 'infra_power_lines', 'infra_power_lines_local', 'infra_pipelines', 'infra_telecom'];
 
 let conn = null;
 let db = null;

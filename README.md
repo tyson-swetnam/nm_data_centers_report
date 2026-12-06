@@ -22,10 +22,12 @@ It then shows which facilities each definitional threshold (1 to 100 MW, plus ca
 
 `docs/map/` is a static site with no build step. It uses MapLibre GL, the OpenFreeMap basemap and DuckDB-Wasm. The design draws on [yesid-dev/transit](https://github.com/yesid-dev/transit) (filters kept in the URL, details side panel, in-view list, SQL explorer), without its Cloudflare Workers backend:
 
+- **Power estimates:** where no MW figure is published, icons are sized by a sourced best-guess estimate (`data/seed/power_estimates.csv`) and carry a ≈ badge. The report's threshold tables use published figures only.
 - **Facilities by tier:** a distinct icon silhouette for each tier (hexagon T1, rounded square T2, diamond T3, octagon T4, circle T5) with a server-rack glyph, drawn at 4× resolution so it stays sharp when enlarged; a dashed outline marks facilities not yet operating. A toggle sizes the icons by published **power (MW)** or **water (AF/yr)**, and each record lists its sources.
 - **County and city measures:** moratoria, conditions and pending resolutions
 - **Energy and telecom infrastructure from OpenStreetMap,** the data [OpenInfraMap](https://openinframap.org) renders:
   - **Transmission lines (69 kV and above):** colored by voltage, with animated dashes showing the *inferred* direction from generation toward load. `build_lake.py` estimates the direction by running a shortest-path search outward from mapped power plants through the line network. It is illustrative, not metered flow.
+  - **Local power lines below 69 kV:** sub-transmission, distribution (`power=minor_line`), underground cables and lines with no voltage tag, drawn as OpenInfraMap does from zoom 7–9. OSM coverage of distribution lines is incomplete.
   - **Power plants:** icons by fuel source, sized by output.
   - **Substations:** icons by type (transmission, generation, distribution, industrial, switching).
   - **Pipelines and telecom.**

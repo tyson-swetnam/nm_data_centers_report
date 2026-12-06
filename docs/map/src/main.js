@@ -37,6 +37,7 @@ const LAYERS = {
   abq: { label: 'Albuquerque city limits (R-26-91 area)', swatch: 'var(--policy)', sq: true, on: true },
   cty: { label: 'County / city measures', swatch: 'var(--policy)', sq: true, on: true },
   lines: { label: 'Transmission lines ≥ 69 kV, animated flow', swatch: 'linear-gradient(90deg,#f6d55c,#e4572e,#b33dc6)', line: true, file: 'infra_power_lines.geojson', on: true },
+  local: { label: 'Local lines < 69 kV & distribution (zoom in)', swatch: 'linear-gradient(90deg,#5b8fd9,#9aa5b1)', line: true, file: 'infra_power_lines_local.geojson', on: true },
   plants: { label: 'Power plants by source', swatch: '#e8a700', file: 'infra_power_plants.geojson', on: true },
   subs: { label: 'Substations by type (zoom in)', swatch: 'var(--infra)', sq: true, file: 'infra_substations.geojson', on: true },
   pipes: { label: 'Pipelines', swatch: 'var(--infra)', line: true, file: 'infra_pipelines.geojson' },
@@ -140,6 +141,8 @@ map.addControl(new maplibregl.AttributionControl({
 
 // Transmission voltage classes (kV) → color. Warm = higher voltage.
 const KV_CLASSES = [[69, '#f6d55c', '69–138 kV'], [161, '#f39c3c', '161–230 kV'], [345, '#e4572e', '345 kV'], [500, '#b33dc6', '500 kV']];
+const LOCAL_CLASSES = [['sub-transmission', '#5b8fd9', 'Sub-transmission 25–68 kV'], ['distribution', '#8fa3b8', 'Distribution < 25 kV / minor lines'], ['voltage not tagged', '#b3a6c9', 'Voltage not tagged in OSM']];
+const LOCAL_COLOR = ['match', ['get', 'line_class'], ...LOCAL_CLASSES.flatMap(([k, c]) => [k, c]), '#9aa5b1'];
 const kvColor = ['step', ['coalesce', ['get', 'voltage_kv'], 69], KV_CLASSES[0][1], 161, KV_CLASSES[1][1], 345, KV_CLASSES[2][1], 500, KV_CLASSES[3][1]];
 const kvWidth = ['interpolate', ['linear'], ['coalesce', ['get', 'voltage_kv'], 69], 69, 1.2, 115, 1.8, 230, 2.8, 345, 3.8, 500, 4.8];
 
@@ -205,6 +208,17 @@ async function addInfra(key) {
       paint: { 'line-color': theme() === 'dark' ? '#fffbe8' : '#ffffff', 'line-width': ['*', kvWidth, 0.62],
         'line-opacity': 0.95, 'line-dasharray': DASH_SEQ[0] } }, below);
     startFlow();
+  } else if (key === 'local') {
+    // Sub-transmission and distribution: thin, cool colors so the transmission grid stays dominant.
+    // Shown from zoom 7 (sub-transmission) and 9 (distribution), as OpenInfraMap does.
+    const localPaint = (w7, w13) => ({ 'line-color': LOCAL_COLOR, 'line-opacity': 0.85,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 7, w7, 13, w13] });
+    map.addLayer({ id: 'lyr-local-dist', type: 'line', source: 'src-local', minzoom: 9,
+      filter: ['==', ['get', 'line_class'], 'distribution'], layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: localPaint(0.4, 1.3) }, below);
+    map.addLayer({ id: 'lyr-local', type: 'line', source: 'src-local', minzoom: 7,
+      filter: ['!=', ['get', 'line_class'], 'distribution'], layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: localPaint(0.9, 2.4) }, below);
   } else if (key === 'pipes') {
     map.addLayer({ id: 'lyr-pipes', type: 'line', source: 'src-pipes', paint: {
       'line-color': ink, 'line-opacity': 0.55, 'line-width': 1.2, 'line-dasharray': [2, 1.5] } }, below);
@@ -301,6 +315,7 @@ function applyVisibility() {
   set('abq-mask', S.abq);
   set('lyr-osmdc', S.layers.includes('osmdc'));
   for (const id of ['lyr-lines', 'lyr-lines-glow', 'lyr-lines-flow']) set(id, S.layers.includes('lines'));
+  for (const id of ['lyr-local', 'lyr-local-dist']) set(id, S.layers.includes('local'));
   for (const k of ['subs', 'plants', 'pipes', 'tel']) set(`lyr-${k}`, S.layers.includes(k));
 }
 
@@ -334,19 +349,19 @@ map.on('mousemove', 'fac', (e) => {
 });
 map.on('mouseleave', 'fac', () => { map.getCanvas().style.cursor = ''; hover.remove(); });
 map.on('click', 'fac', (e) => showDetails(e.features[0].properties.id));
-const INFRA_TITLES = { plants: 'Power plant', subs: 'Substation', lines: 'Transmission line', pipes: 'Pipeline', tel: 'Telecom', osmdc: 'OSM data center feature' };
-for (const k of ['plants', 'subs', 'tel', 'lines', 'pipes', 'osmdc']) {
-  map.on('click', `lyr-${k}`, (e) => {
+const INFRA_TITLES = { plants: 'Power plant', subs: 'Substation', lines: 'Transmission line', local: 'Power line (local)', pipes: 'Pipeline', tel: 'Telecom', osmdc: 'OSM data center feature' };
+for (const [k, lid] of [['plants'], ['subs'], ['tel'], ['lines'], ['local'], ['local', 'lyr-local-dist'], ['pipes'], ['osmdc']].map(([k, l]) => [k, l || `lyr-${k}`])) {
+  map.on('click', lid, (e) => {
     if (map.queryRenderedFeatures(e.point, { layers: ['fac'].filter((l) => map.getLayer(l)) }).length) return;
     const p = e.features[0].properties;
-    const keys = ['name', 'operator', 'source', 'output_mw', 'method', 'voltage', 'voltage_kv', 'max_kv', 'circuits', 'substation', 'kind', 'flow_basis', 'gen_km', 'substance', 'length_km', 'telecom', 'man_made', 'tower_type', 'start_date', 'osm_id'];
+    const keys = ['name', 'operator', 'source', 'output_mw', 'method', 'voltage', 'voltage_kv', 'line_class', 'power', 'max_kv', 'circuits', 'substation', 'kind', 'flow_basis', 'gen_km', 'substance', 'length_km', 'telecom', 'man_made', 'tower_type', 'start_date', 'osm_id'];
     const rows = keys.filter((x) => p[x] != null && p[x] !== '').map((x) => `<tr><td>${esc(x)}</td><td>${esc(p[x])}</td></tr>`).join('');
-    const note = k === 'lines' ? '<br><small>Flow direction is inferred (away from mapped generation), not measured.</small>' : '';
+    const note = (k === 'lines' || k === 'local') ? '<br><small>Flow direction is inferred (away from mapped generation), not measured.</small>' : '';
     new maplibregl.Popup({ offset: 8 }).setLngLat(e.lngLat)
       .setHTML(`<strong>${esc(INFRA_TITLES[k])}</strong><table>${rows}</table><small>© OpenStreetMap contributors</small>${note}`).addTo(map);
   });
-  map.on('mouseenter', `lyr-${k}`, () => { map.getCanvas().style.cursor = 'pointer'; });
-  map.on('mouseleave', `lyr-${k}`, () => { map.getCanvas().style.cursor = ''; });
+  map.on('mouseenter', lid, () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', lid, () => { map.getCanvas().style.cursor = ''; });
 }
 map.on('click', 'cty-fill', (e) => {
   if (map.queryRenderedFeatures(e.point, { layers: ['fac', 'lyr-plants', 'lyr-subs', 'lyr-lines'].filter((l) => map.getLayer(l)) }).length) return;
@@ -531,6 +546,8 @@ function renderLegend() {
       ${S.size !== 'water' ? `<div class="row">${legendIcon(`dce${theme()}`, Icons.dataCenterIcon(1, css('--hyperscale'), true, '#ffffff', true))}≈ badge = sized by estimate (no published MW)</div>` : ''}
       <div class="hint">${sizeNote}</div>
       ${S.mw ? '<div class="row"><span class="swatch" style="background:transparent;border:2.5px solid var(--text-primary)"></span>Caught by threshold</div>' : ''}` : ''}
+    ${S.layers.includes('local') ? `<h4>Local power lines (zoom in)</h4>${LOCAL_CLASSES.map(([, c, l]) => `<div class="row"><span class="swatch line" style="background:${c};height:3px"></span>${l}</div>`).join('')}
+      <div class="hint">From OpenStreetMap, as drawn by OpenInfraMap; coverage of distribution lines is incomplete.</div>` : ''}
     ${S.layers.includes('lines') ? `<h4>Transmission</h4>${kv}
       <div class="hint">Moving dashes show the <em>inferred</em> direction from generation toward load (not metered flow).</div>` : ''}
     ${S.layers.includes('plants') && plants ? `<h4>Power plants (size ∝ output)</h4><div class="grid2">${plants}</div>` : ''}

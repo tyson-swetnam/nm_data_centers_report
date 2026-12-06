@@ -96,7 +96,8 @@ TABLES = ["facilities", "local_measures", "counties", "city_limits", "osm_featur
 # Fetched by scripts/fetch_osm_infra.py; a layer is skipped if its raw file is missing.
 INFRA = ROOT / "data" / "raw" / "osm_infra"
 INFRA_TABLES = {"infra_power_plants": "power_plants", "infra_substations": "substations",
-                "infra_power_lines": "power_lines", "infra_pipelines": "gas_pipelines",
+                "infra_power_lines": "power_lines", "infra_power_lines_local": "power_lines",
+                "infra_pipelines": "gas_pipelines",
                 "infra_telecom": "telecom"}
 
 
@@ -199,6 +200,30 @@ def orient_lines(lines: list[dict]) -> None:
         f["properties"]["gen_km"] = round(min(da, db), 1) if min(da, db) < 1e8 else None
 
 
+def line_class(p: dict) -> str:
+    """OpenInfraMap-style class for an OSM power way."""
+    k = p.get("voltage_kv")
+    if k is not None and k >= 69:
+        return "transmission"
+    if k is None:
+        return "distribution" if p.get("power") == "minor_line" else "voltage not tagged"
+    return "sub-transmission" if k >= 25 else "distribution"
+
+
+_ORIENTED: list | None = None
+
+
+def oriented_power_lines(feats: list) -> list:
+    """Orient the whole line network once (all voltages), so local lines inherit flow direction too."""
+    global _ORIENTED
+    if _ORIENTED is None:
+        for x in feats:
+            x["properties"]["line_class"] = line_class(x["properties"])
+        orient_lines(feats)
+        _ORIENTED = feats
+    return _ORIENTED
+
+
 def load_infra(con) -> list[str]:
     loaded = []
     nm = "(SELECT ST_Union_Agg(ST_GeomFromGeoJSON(geojson)) FROM lake.counties)"
@@ -235,14 +260,18 @@ def load_infra(con) -> list[str]:
                 g(x)["coordinates"][1], g(x)["coordinates"][0]] for x in feats])
         else:  # line layers: keep simplified geometry as GeoJSON text, clip to NM, add length
             feats = [x for x in feats if g(x)["type"] == "LineString"]
-            if table == "infra_power_lines":
-                orient_lines(feats)
-            con.sql("CREATE TEMP TABLE _l (osm_id VARCHAR, name VARCHAR, operator VARCHAR, kind VARCHAR, voltage_kv DOUBLE, circuits VARCHAR, flow_basis VARCHAR, gen_km DOUBLE, gj VARCHAR)")
-            con.executemany("INSERT INTO _l VALUES (?,?,?,?,?,?,?,?,?)", [[
+            if table in ("infra_power_lines", "infra_power_lines_local"):
+                feats = oriented_power_lines(feats)
+                want_tx = table == "infra_power_lines"
+                feats = [x for x in feats if (x["properties"]["line_class"] == "transmission") == want_tx]
+            con.sql("CREATE TEMP TABLE _l (osm_id VARCHAR, name VARCHAR, operator VARCHAR, kind VARCHAR, voltage_kv DOUBLE, circuits VARCHAR, flow_basis VARCHAR, gen_km DOUBLE, line_class VARCHAR, power VARCHAR, gj VARCHAR)")
+            con.executemany("INSERT INTO _l VALUES (?,?,?,?,?,?,?,?,?,?,?)", [[
                 P(x)["osm_id"], P(x).get("name"), P(x).get("operator"),
                 P(x).get("substance") or P(x).get("type"), P(x).get("voltage_kv"), P(x).get("circuits"),
-                P(x).get("flow_basis"), P(x).get("gen_km"), json.dumps(g(x))] for x in feats])
-            extra = "voltage_kv, circuits, flow_basis, gen_km," if table == "infra_power_lines" else "kind AS substance,"
+                P(x).get("flow_basis"), P(x).get("gen_km"), P(x).get("line_class"), P(x).get("power"),
+                json.dumps(g(x))] for x in feats])
+            extra = ("voltage_kv, circuits, flow_basis, gen_km, line_class, power,"
+                     if table.startswith("infra_power_lines") else "kind AS substance,")
             # Clipping to the state boundary can reverse or split a line, so every clipped
             # part is re-oriented to run the same way as the (flow-oriented) original:
             # its start must lie before its end along the original line.
@@ -259,6 +288,7 @@ def load_infra(con) -> list[str]:
                      g AS (SELECT osm_id, any_value(name) AS name, any_value(operator) AS operator,
                                   any_value(kind) AS kind, any_value(voltage_kv) AS voltage_kv, any_value(circuits) AS circuits,
                                   any_value(flow_basis) AS flow_basis, any_value(gen_km) AS gen_km,
+                                  any_value(line_class) AS line_class, any_value(power) AS power,
                                   CASE WHEN count(*) = 1 THEN any_value(part) ELSE ST_Collect(list(part)) END AS geom
                            FROM fixed GROUP BY osm_id)
                 SELECT osm_id, name, operator, {extra}
