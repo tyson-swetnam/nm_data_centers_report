@@ -9,8 +9,7 @@
 <meta property="og:description" content="Hyperscale AI campuses, carrier hotels, national-lab supercomputers and university computing, compared on power, water and policy definitions.">
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23f47230'/%3E%3Crect x='11' y='10' width='10' height='3' rx='1' fill='white'/%3E%3Crect x='11' y='15' width='10' height='3' rx='1' fill='white'/%3E%3Crect x='11' y='20' width='10' height='3' rx='1' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="">
 <script>
   // apply the saved theme before first paint (no flash)
   (function () { const t = localStorage.getItem("nmdc-theme"); if (t) document.documentElement.dataset.theme = t; })();
@@ -63,7 +62,7 @@
   /* ------------------------------------------------------------ header */
   .site-header { position: sticky; top: 0; z-index: 1000; background: color-mix(in srgb, var(--surface-1) 88%, transparent);
     backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--border); }
-  .site-header .inner { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; height: 60px; display: flex; align-items: center; gap: 1.25rem; }
+  .site-header .inner { max-width: 1340px; margin: 0 auto; padding: 0 1.25rem; height: 60px; display: flex; align-items: center; gap: 1.25rem; }
   .brand { display: flex; align-items: center; gap: .6rem; font-weight: 650; font-size: .98rem; color: var(--text-primary); text-decoration: none; white-space: nowrap; }
   .brand svg { width: 26px; height: 26px; flex: none; }
   .brand small { display: block; font-weight: 450; font-size: .72rem; color: var(--text-secondary); letter-spacing: .02em; }
@@ -82,8 +81,8 @@
   .btn svg { width: 16px; height: 16px; }
 
   /* ------------------------------------------------------------ layout */
-  .page { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 3.5rem; }
-  .content { min-width: 0; max-width: 860px; padding-bottom: 4rem; }
+  .page { max-width: 1340px; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 3rem; }
+  .content { min-width: 0; max-width: 1060px; padding-bottom: 4rem; }
   .toc { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; padding: 1.75rem 0 2rem; font-size: .82rem; }
   .toc h4 { margin: 0 0 .6rem; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary); font-weight: 600; }
   .toc a { display: block; padding: .3rem 0 .3rem .8rem; color: var(--text-secondary); text-decoration: none; border-left: 2px solid var(--border); line-height: 1.35; }
@@ -130,11 +129,13 @@
   .summary-card > ol > li::marker { font-family: var(--serif); font-weight: 700; color: var(--accent); }
 
   /* ------------------------------------------------------------ tables */
-  .table-wrap { margin: 1.25rem 0 1.5rem; border: 1px solid var(--border); border-radius: 12px; overflow: auto; background: var(--surface-1); box-shadow: var(--shadow); max-height: 78vh; }
-  .table-wrap.wide { width: min(1100px, calc(100vw - 2.5rem)); }
+  .table-wrap { margin: 1.25rem 0 1.5rem; border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; background: var(--surface-1); box-shadow: var(--shadow); }
+  .table-wrap.long { max-height: 80vh; overflow-y: auto; }
+  .table-wrap.many td { min-width: 8.5rem; }
+  .table-wrap.many td:first-child { min-width: 9rem; }
   table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .84rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
   th, td { padding: .6rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-  th { position: sticky; top: 0; z-index: 1; background: var(--surface-2); font-weight: 600; font-size: .76rem; letter-spacing: .02em; color: var(--text-secondary); white-space: nowrap; }
+  th { position: sticky; top: 0; z-index: 1; background: var(--surface-2); font-weight: 600; font-size: .76rem; letter-spacing: .02em; color: var(--text-secondary); white-space: normal; min-width: 5.5rem; }
   tbody tr:last-child td { border-bottom: 0; }
   tbody tr:hover td { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
   td a { word-break: break-word; }
@@ -172,12 +173,15 @@
   .filters label { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; background: var(--surface-1); user-select: none; }
   .filters label:has(input:not(:checked)) { opacity: .5; }
   .filters input { margin: 0; accent-color: var(--accent); }
-  .leaflet-container { font: 13px var(--sans); background: var(--surface-2); }
-  .leaflet-popup-content { font-size: 12.5px; line-height: 1.5; }
+  .maplibregl-map { font: 13px var(--sans); }
+  .maplibregl-popup-content { font: 12.5px/1.5 var(--sans); background: var(--surface-1); color: var(--text-primary); border-radius: 10px; box-shadow: var(--shadow); padding: .7rem .9rem; }
+  .maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: var(--surface-1); }
+  .maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: var(--surface-1); }
+  .maplibregl-popup-close-button { color: var(--text-secondary); font-size: 16px; padding: 0 6px; }
 
   /* ------------------------------------------------------------ footer */
   .site-footer { border-top: 1px solid var(--border); background: var(--surface-1); margin-top: 2rem; }
-  .site-footer .inner { max-width: 1240px; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; font-size: .83rem; color: var(--text-secondary); }
+  .site-footer .inner { max-width: 1340px; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; font-size: .83rem; color: var(--text-secondary); }
   .site-footer h5 { margin: 0 0 .6rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary); }
   .site-footer a { color: var(--text-secondary); }
   .site-footer ul { list-style: none; margin: 0; padding: 0; }
@@ -259,8 +263,7 @@
 </footer>
 <button class="btn icon to-top" id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
 <script>
 const D = {{DATA}};
 const $ = (s, el = document) => el.querySelector(s);
@@ -344,7 +347,8 @@ $$("section[role=tabpanel] p > img").forEach(img => {
 // 4. Tables: wrap; wide tables break out of the text column; italic note after a table → caption
 $$("section[role=tabpanel] table").forEach(t => {
   const w = document.createElement("div"); w.className = "table-wrap";
-  if (t.rows[0] && t.rows[0].cells.length >= 6) w.classList.add("wide");
+  if (t.rows[0] && t.rows[0].cells.length >= 5) w.classList.add("many");
+  if (t.rows.length > 25) w.classList.add("long");     // only long tables scroll internally
   t.before(w); w.appendChild(t);
   const next = w.nextElementSibling;
   if (next && next.tagName === "P" && next.firstElementChild?.tagName === "EM" && next.textContent.trim().length && next.firstElementChild.textContent.length > next.textContent.trim().length * 0.6) next.classList.add("caption");
@@ -359,7 +363,7 @@ $$("section[role=tabpanel] table").forEach(t => {
 });
 
 /* ============================================================ tabs, routing, TOC */
-let leafletMap = null;
+let inlineMap = null;
 const tabSlugs = $$("nav.tabs button").map(b => b.dataset.tab);
 function buildTOC(sec) {
   const toc = $("#toc"); toc.innerHTML = "";
@@ -385,13 +389,13 @@ function showTab(slug, scrollTarget) {
   let active;
   $$("section[role=tabpanel]").forEach(s => { s.hidden = s.dataset.tab !== slug; if (!s.hidden) active = s; });
   buildTOC(active);
-  if (leafletMap) setTimeout(() => leafletMap.invalidateSize(), 0);
+  if (inlineMap) setTimeout(() => inlineMap.invalidateSize(), 0);
   if (scrollTarget) setTimeout(() => scrollTarget.scrollIntoView(), 0); else window.scrollTo(0, 0);
 }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (!h || tabSlugs.includes(h)) return showTab(h);
-  const el = document.getElementById(h);                 // an in-page anchor: open its tab, then scroll
+  const el = document.getElementById(h) || $$("section[role=tabpanel] h2[id]").find(x => x.id.replace(/^\d+-/, "") === h);
   const sec = el?.closest("section[role=tabpanel]");
   showTab(sec ? sec.dataset.tab : tabSlugs[0], el);
 }
@@ -411,61 +415,49 @@ const toTop = $("#toTop");
 addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 900), { passive: true });
 toTop.addEventListener("click", () => scrollTo({ top: 0 }));
 
-/* ============================================================ Figure 1: log ↔ linear, animated */
-(function () {
-  const fig = $$("figure.fig").find(f => $('img[src*="fig1_power"]', f));
-  if (!fig) return;
-  const rows = D.rows.filter(r => r.power_mw).sort((a, b) => b.power_mw - a.power_mw);
-  const W = 900, rowH = 23, left = 250, right = 175, top = 14, plotH = rows.length * rowH, H = top + plotH + 48;
-  const span = W - left - right;
-  const maxV = Math.max(...rows.map(r => r.power_mw));
-  const logMin = 0.1, logMax = 10 ** Math.ceil(Math.log10(maxV));
-  const linMax = Math.ceil(maxV / 1000) * 1000;
+/* ============================================================ log ↔ linear bar charts (animated) */
+// Replaces a static figure with an interactive horizontal bar chart whose axis animates
+// between a log and a linear scale, to make differences in scale tangible.
+function scaleChart(fig, o) {
+  const rows = o.rows;
+  const W = 900, rowH = o.rowH || 23, left = o.left || 250, right = o.right || 175, top = 14;
+  const plotH = rows.length * rowH, H = top + plotH + 48, span = W - left - right;
+  const maxV = Math.max(...rows.map(r => r.v));
+  const logMin = o.logMin, logMax = 10 ** Math.ceil(Math.log10(maxV));
+  const linStep = o.linStep, linMax = Math.ceil(maxV / linStep) * linStep;
   const xLog = v => left + (Math.log10(Math.max(v, logMin)) - Math.log10(logMin)) / (Math.log10(logMax) - Math.log10(logMin)) * span;
   const xLin = v => left + v / linMax * span;
-  const unit = v => v >= 1000 ? fmt(v / 1000) + " GW" : (v < 1 ? v : fmt(v)) + " MW";
-  const logTicks = [0.1, 1, 10, 100, 1000, 10000].filter(v => v <= logMax);
-  const linTicks = Array.from({ length: linMax / 1000 + 1 }, (_, i) => i * 1000);
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-labelledby="f1t">
-    <title id="f1t">Published power by facility</title>
-    <g class="ticks log">${logTicks.map(v => `<line class="gridline" x1="${xLog(v)}" x2="${xLog(v)}" y1="${top - 4}" y2="${top + plotH}"/><text class="muted" x="${xLog(v)}" y="${top + plotH + 16}" text-anchor="middle">${unit(v)}</text>`).join("")}</g>
-    <g class="ticks lin" opacity="0">${linTicks.map(v => `<line class="gridline" x1="${xLin(v)}" x2="${xLin(v)}" y1="${top - 4}" y2="${top + plotH}"/><text class="muted" x="${xLin(v)}" y="${top + plotH + 16}" text-anchor="middle">${v === 0 ? "0" : unit(v)}</text>`).join("")}</g>
-    <text class="axis-title" id="f1axis" x="${left + span / 2}" y="${top + plotH + 38}" text-anchor="middle">Published power, MW (log scale: each gridline is 10× the previous)</text>`;
+  const logTicks = []; for (let v = logMin; v <= logMax * 1.0001; v *= 10) logTicks.push(v);
+  const linTicks = Array.from({ length: Math.round(linMax / linStep) + 1 }, (_, i) => i * linStep);
+  const tick = (v, x) => `<line class="gridline" x1="${x}" x2="${x}" y1="${top - 4}" y2="${top + plotH}"/><text class="muted" x="${x}" y="${top + plotH + 16}" text-anchor="middle">${o.tickFmt(v)}</text>`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(o.title)}">
+    <g class="ticks log">${logTicks.map(v => tick(v, xLog(v))).join("")}</g>
+    <g class="ticks lin" opacity="0">${linTicks.map(v => tick(v, xLin(v))).join("")}</g>
+    <text class="axis-title" x="${left + span / 2}" y="${top + plotH + 38}" text-anchor="middle"></text>`;
   rows.forEach((r, i) => {
-    const fam = D.tiers[r.tier].family, y = top + i * rowH, op = r.status === "Operational";
-    s += `<g class="bar" data-i="${i}">
-      <rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>
-      <text x="${left - 10}" y="${y + 15.5}" text-anchor="end">${esc(r.short_name)} <tspan class="muted">T${r.tier}</tspan></text>
-      <rect class="b" x="${left}" y="${y + 4}" height="${rowH - 8}" rx="3" fill="var(--${fam})" fill-opacity="${op ? 1 : 0.3}"
-        stroke="var(--${fam})" stroke-width="${op ? 0 : 1.4}" stroke-dasharray="${op ? "" : "3.5 2.5"}"/>
-      <text class="muted v" y="${y + 15.5}">${unit(r.power_mw)} · ${esc(r.status.toLowerCase())}</text></g>`;
+    const y = top + i * rowH;
+    s += `<g class="bar" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>
+      <text x="${left - 10}" y="${y + rowH / 2 + 4}" text-anchor="end" ${r.bold ? 'font-weight="650"' : ""}>${esc(r.label)}${r.tag ? ` <tspan class="muted">${esc(r.tag)}</tspan>` : ""}</text>
+      <rect class="b" x="${left}" y="${y + 4}" height="${rowH - 8}" rx="3" fill="${r.color}" fill-opacity="${r.faded ? 0.3 : 1}"
+        stroke="${r.color}" stroke-width="${r.faded ? 1.4 : 0}" stroke-dasharray="${r.faded ? "3.5 2.5" : ""}"/>
+      <text class="muted v" y="${y + rowH / 2 + 4}">${esc(r.valueLabel)}</text></g>`;
   });
-  // annotation shown on the linear scale
-  const iSmall = rows.findIndex(r => r.power_mw < 500);
-  const yNote = top + (iSmall + 2) * rowH;
-  s += `<g id="f1note" opacity="0"><text class="note" x="${left + span * 0.42}" y="${yNote}">On a linear scale, everything below ~300 MW</text>
-    <text class="note" x="${left + span * 0.42}" y="${yNote + 16}">all but disappears.</text>
-    <text class="note-sub" x="${left + span * 0.42}" y="${yNote + 34}">The ${fmt(rows.filter(r => r.power_mw < 300).length)} facilities below that line include every</text>
-    <text class="note-sub" x="${left + span * 0.42}" y="${yNote + 49}">operating facility in this chart.</text></g></svg>`;
-
+  s += `<g class="lin-note" opacity="0">${(o.note || []).map((n, k) =>
+    `<text class="${k < 2 ? "note" : "note-sub"}" x="${left + span * (o.noteX ?? 0.42)}" y="${top + rowH * (o.noteRow ?? 2) + k * 16 + (k > 1 ? 2 : 0)}">${esc(n)}</text>`).join("")}</g></svg>`;
   const card = document.createElement("div"); card.className = "chart-card chart";
-  card.innerHTML = `<div class="chart-head"><div><p class="chart-title">Published power by facility</p>
-      <p class="chart-sub">Switch scales to see how far apart the tiers are. Hover a bar for details.</p></div>
+  card.innerHTML = `<div class="chart-head"><div><p class="chart-title">${esc(o.title)}</p><p class="chart-sub">${esc(o.sub)}</p></div>
       <div class="seg" role="group" aria-label="Axis scale"><button aria-pressed="true" data-scale="log">Log scale</button><button aria-pressed="false" data-scale="lin">Linear scale</button></div></div>
-    <div class="legend">${Object.entries(D.family).map(([k, v]) => `<span><i style="--c:var(--${k})"></i>${esc(v.label)}</span>`).join("")}<span><i class="dash"></i>Faded, dashed = not yet operating</span></div>
+    <div class="legend">${o.legend.map(([c, l, dash]) => `<span><i class="${dash ? "dash" : ""}" style="--c:${c}"></i>${esc(l)}</span>`).join("")}</div>
     ${s}<div class="tip"></div>`;
   $(".frame", fig).replaceWith(card);
-  const cap = $("figcaption", fig);
-  if (cap) cap.innerHTML = cap.innerHTML.replace(/Published power figures, log scale\./, "Published power figures on a log or linear scale (toggle above).");
-
   const bars = $$("g.bar", card).map(g => ({ g, r: rows[+g.dataset.i], b: $("rect.b", g), v: $("text.v", g) }));
-  const tLog = $(".ticks.log", card), tLin = $(".ticks.lin", card), note = $("#f1note", card), axis = $("#f1axis", card);
-  let t = 0, anim;                         // t: 0 = log, 1 = linear
+  const tLog = $(".ticks.log", card), tLin = $(".ticks.lin", card), note = $(".lin-note", card), axis = $(".axis-title", card);
+  let t = 0, anim;
   const ease = k => k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
   function draw(k) {
     const e = ease(k);
     bars.forEach(({ r, b, v }) => {
-      const w = Math.max(1.5, (1 - e) * (xLog(r.power_mw) - left) + e * (xLin(r.power_mw) - left));
+      const w = Math.max(1.5, (1 - e) * (xLog(r.v) - left) + e * (xLin(r.v) - left));
       b.setAttribute("width", w); v.setAttribute("x", left + w + 7);
     });
     tLog.setAttribute("opacity", 1 - e); tLin.setAttribute("opacity", e);
@@ -473,7 +465,7 @@ toTop.addEventListener("click", () => scrollTo({ top: 0 }));
   }
   function go(target) {
     cancelAnimationFrame(anim);
-    axis.textContent = target ? "Published power, MW (linear scale)" : "Published power, MW (log scale: each gridline is 10× the previous)";
+    axis.textContent = target ? o.linTitle : o.logTitle;
     if (reduceMotion) { t = target; return draw(t); }
     const from = t, t0 = performance.now(), dur = 1100;
     const step = now => { const k = Math.min(1, (now - t0) / dur); t = from + (target - from) * k; draw(t); if (k < 1) anim = requestAnimationFrame(step); };
@@ -483,56 +475,121 @@ toTop.addEventListener("click", () => scrollTo({ top: 0 }));
     $$(".seg button", card).forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
     go(btn.dataset.scale === "lin" ? 1 : 0);
   }));
-  draw(0);
+  axis.textContent = o.logTitle; draw(0);
   const tip = $(".tip", card);
   bars.forEach(({ g, r }) => {
     g.addEventListener("mousemove", e => {
       const bb = card.getBoundingClientRect();
-      tip.innerHTML = `<strong>${esc(r.name)}</strong><br>${esc(r.operator)} · ${esc(r.city)}<br><strong>${fmt(r.power_mw, r.power_mw < 1 ? 2 : 1)} MW</strong> (${esc(r.power_basis)})<br>${esc(r.status)} · Tier ${r.tier}: ${esc(D.tiers[r.tier].label)}`;
-      tip.style.display = "block";
+      tip.innerHTML = r.tip; tip.style.display = "block";
       tip.style.left = Math.min(e.clientX - bb.left + 14, bb.width - 330) + "px";
       tip.style.top = (e.clientY - bb.top + 14) + "px";
     });
     g.addEventListener("mouseleave", () => tip.style.display = "none");
   });
+  return card;
+}
+
+/* ---- Figure 1: published power by facility */
+(function () {
+  const fig = $$("figure.fig").find(f => $('img[src*="fig1_power"]', f));
+  if (!fig) return;
+  const unit = v => v >= 1000 ? fmt(v / 1000) + " GW" : (v < 1 ? v : fmt(v)) + " MW";
+  const src = D.rows.filter(r => r.power_mw).sort((a, b) => b.power_mw - a.power_mw);
+  const n300 = src.filter(r => r.power_mw < 300).length;
+  scaleChart(fig, {
+    title: "Published power by facility",
+    sub: "Switch scales to see how far apart the tiers are. Hover a bar for details.",
+    rows: src.map(r => ({ v: r.power_mw, label: r.short_name, tag: "T" + r.tier, color: `var(--${D.tiers[r.tier].family})`,
+      faded: r.status !== "Operational", valueLabel: `${unit(r.power_mw)} · ${r.status.toLowerCase()}`,
+      tip: `<strong>${esc(r.name)}</strong><br>${esc(r.operator)} · ${esc(r.city)}<br><strong>${fmt(r.power_mw, r.power_mw < 1 ? 2 : 1)} MW</strong> (${esc(r.power_basis)})<br>${esc(r.status)} · Tier ${r.tier}: ${esc(D.tiers[r.tier].label)}` })),
+    logMin: 0.1, linStep: 1000, tickFmt: v => v === 0 ? "0" : unit(v),
+    logTitle: "Published power, MW (log scale: each gridline is 10× the previous)", linTitle: "Published power, MW (linear scale)",
+    legend: [...Object.entries(D.family).map(([k, v]) => [`var(--${k})`, v.label]), ["", "Faded, dashed = not yet operating", true]],
+    note: ["On a linear scale, everything below ~300 MW", "all but disappears.",
+           `The ${n300} facilities below that line include every`, "operating facility in this chart."],
+    noteRow: src.findIndex(r => r.power_mw < 500) + 2,
+  });
+  const cap = $("figcaption", fig);
+  if (cap) cap.innerHTML = cap.innerHTML.replace(/Published power figures, log scale\./, "Published power figures on a log or linear scale (toggle above).");
+})();
+
+/* ---- Water figure: all water users on one scale */
+(function () {
+  const fig = $$("figure.fig").find(f => $('img[src*="fig4_water"]', f));
+  if (!fig || !D.water) return;
+  const COL = { hyperscale: "var(--hyperscale)", lab: "var(--public)", agriculture: "#6b6b6b", turf: "#a8a8a8", other: "#a8a8a8" };
+  const af = v => v >= 1e6 ? fmt(v / 1e6, 2) + " M AF" : fmt(v) + " AF";
+  const rows = [...D.water].sort((a, b) => b.acre_feet - a.acre_feet);
+  const dcMax = Math.max(...rows.filter(r => r.group === "hyperscale" || r.group === "lab").map(r => r.acre_feet));
+  scaleChart(fig, {
+    title: "Annual water use: data centers vs. agriculture and other users",
+    sub: "Acre-feet per year. Data centers in color; other users in gray. Switch to linear to see the difference in scale.",
+    rows: rows.map(r => ({ v: r.acre_feet, label: r.short, bold: r.group === "hyperscale" || r.group === "lab",
+      color: COL[r.group] || "#a8a8a8", faded: false, valueLabel: af(r.acre_feet),
+      tip: `<strong>${esc(r.user)}</strong><br>${af(r.acre_feet)}/yr · ${esc(r.measure)}<br>${esc(r.scope)}${r.basis ? `<br><em>${esc(r.basis)}</em>` : ""}` })),
+    left: 190, right: 120, rowH: 22,
+    logMin: 10, linStep: 500000, tickFmt: v => v === 0 ? "0" : v >= 1e6 ? fmt(v / 1e6, v % 1e6 ? 1 : 0) + "M" : v >= 1000 ? fmt(v / 1000) + "k" : fmt(v),
+    logTitle: "Acre-feet per year (log scale: each gridline is 10× the previous)", linTitle: "Acre-feet per year (linear scale)",
+    legend: [["var(--hyperscale)", "Hyperscale / AI data center (T1)"], ["var(--public)", "National-lab computing (T4)"],
+             ["#6b6b6b", "Agriculture"], ["#a8a8a8", "Turf, cities, power & other uses"]],
+    note: ["On a linear scale, every data center", "is a sliver at the left edge.",
+           `The largest disclosed data-center figure (${fmt(dcMax)} AF)`, `is ${fmt(dcMax / rows[0].acre_feet * 100, 2)}% of the top bar.`],
+    noteX: 0.4, noteRow: Math.round(rows.length * 0.45),
+  });
+  const p = fig.nextElementSibling;
+  if (p && /logarithmic scale/.test(p.textContent)) p.innerHTML = p.innerHTML.replace("The chart uses a logarithmic scale", "The chart opens on a logarithmic scale").replace("On a linear scale every data center would be invisible.", "Switch to the linear scale and every data center all but disappears.");
 })();
 
 /* ============================================================ interactive map (replaces Figure 3) */
+// MapLibre GL with OpenFreeMap vector tiles (no API key): the same basemap as the full web map.
 (function () {
   const fig = $$("figure.fig").find(f => $('img[src*="fig3_map"]', f));
-  if (!fig || typeof L === "undefined") return;
+  if (!fig || typeof maplibregl === "undefined") return;
   const card = document.createElement("div"); card.className = "chart-card";
   card.innerHTML = `<div class="chart-head"><div><p class="chart-title">Where New Mexico's data centers are</p>
-      <p class="chart-sub">Circle area ∝ published MW. Dashed outline = not yet operating. Click a circle for details and sources.</p></div>
+      <p class="chart-sub">Circle area ∝ published MW. Pale fill = not yet operating. Click a circle for details and sources.</p></div>
       <a class="btn" href="map/">Full web map ↗</a></div>
     <div class="filters">${Object.entries(D.tiers).map(([t, v]) => `<label><input type="checkbox" data-tier="${t}" checked><i style="width:9px;height:9px;border-radius:50%;background:var(--${v.family})"></i>T${t} ${esc(v.label)}</label>`).join("")}</div>
     <div id="map" role="region" aria-label="Map of New Mexico data centers by tier"></div>`;
   $(".frame", fig).replaceWith(card);
-  const map = leafletMap = L.map("map", { scrollWheelZoom: false }).setView([34.4, -106.1], 6);
-  const tiles = () => L.tileLayer(`https://{s}.basemaps.cartocdn.com/${isDark() ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
-    maxZoom: 18, subdomains: "abcd",
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>' });
-  let base = tiles().addTo(map);
-  const layers = {};
-  function draw() {
-    Object.values(layers).forEach(g => g.clearLayers());
-    D.rows.filter(r => r.lat != null).sort((a, b) => (b.power_mw || 0) - (a.power_mw || 0)).forEach(r => {
-      const fam = D.tiers[r.tier].family, col = css("--" + fam), op = r.status === "Operational";
-      const m = L.circleMarker([r.lat, r.lon], { radius: 5 + 1.1 * Math.sqrt(r.power_mw || 1),
-        color: op ? (isDark() ? "#1a1a1a" : "#ffffff") : col, weight: op ? 1.5 : 2, dashArray: op ? null : "4 3",
-        fillColor: col, fillOpacity: op ? 0.88 : 0.28 });
-      m.bindPopup(`<strong>${esc(r.name)}</strong><br>${esc(r.operator)} · ${esc(r.city)}, ${esc(r.county)} Co.<br>
-        Tier ${r.tier}: ${esc(D.tiers[r.tier].label)}<br>Status: ${esc(r.status)}<br>
-        Power: ${r.power_mw != null ? fmt(r.power_mw, 2) + " MW (" + esc(r.power_basis) + ")" : "not published"}<br>
-        ${r.notes ? `<em>${esc(r.notes)}</em><br>` : ""}Sources: ${links(r.source_urls)}`);
-      (layers[r.tier] ||= L.layerGroup().addTo(map)).addLayer(m);
-    });
+  const STYLE = () => `https://tiles.openfreemap.org/styles/${isDark() ? "dark" : "positron"}`;
+  const map = new maplibregl.Map({ container: "map", style: STYLE(), bounds: [[-109.2, 31.2], [-102.9, 37.1]],
+    fitBoundsOptions: { padding: 20 }, cooperativeGestures: true, attributionControl: false });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+  map.addControl(new maplibregl.AttributionControl({ compact: true,
+    customAttribution: 'Facility inventory CC BY 4.0'}), "bottom-right");
+  inlineMap = { invalidateSize: () => map.resize() };
+  const data = { type: "FeatureCollection", features: D.rows.map((r, i) => [r, i]).filter(([r]) => r.lat != null)
+    .map(([r, i]) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r.lon, r.lat] },
+      properties: { i, tier: r.tier, fam: D.tiers[r.tier].family, op: r.status === "Operational", mw: r.power_mw || 0 } })) };
+  const tiersOn = () => $$("input[data-tier]", card).filter(c => c.checked).map(c => +c.dataset.tier);
+  function addLayers() {
+    if (map.getSource("dc")) return;
+    const col = ["match", ["get", "fam"], "hyperscale", css("--hyperscale"), "commercial", css("--commercial"), css("--public")];
+    map.addSource("dc", { type: "geojson", data });
+    map.addLayer({ id: "dc", type: "circle", source: "dc", paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, ["+", 3.5, ["*", 0.5, ["sqrt", ["get", "mw"]]]],
+                        9, ["+", 6, ["*", 1.2, ["sqrt", ["get", "mw"]]]]],
+      "circle-color": col, "circle-opacity": ["case", ["get", "op"], 0.9, 0.2],
+      "circle-stroke-color": ["case", ["get", "op"], isDark() ? "#1a1a1a" : "#ffffff", col],
+      "circle-stroke-width": ["case", ["get", "op"], 1.4, 1.8] },
+      layout: { "circle-sort-key": ["-", 0, ["get", "mw"]] } });
+    applyFilter();
   }
-  draw();
-  $$("input[data-tier]", card).forEach(cb => cb.addEventListener("change", e => {
-    const g = layers[e.target.dataset.tier]; if (!g) return; e.target.checked ? g.addTo(map) : map.removeLayer(g);
-  }));
-  addEventListener("themechange", () => { map.removeLayer(base); base = tiles().addTo(map); draw(); });
+  function applyFilter() { if (map.getLayer("dc")) map.setFilter("dc", ["in", ["get", "tier"], ["literal", tiersOn()]]); }
+  map.on("style.load", addLayers);
+  map.on("mouseenter", "dc", () => map.getCanvas().style.cursor = "pointer");
+  map.on("mouseleave", "dc", () => map.getCanvas().style.cursor = "");
+  map.on("click", "dc", e => {
+    const r = D.rows[e.features[0].properties.i];
+    new maplibregl.Popup({ offset: 10, maxWidth: "310px" }).setLngLat([r.lon, r.lat]).setHTML(
+      `<strong>${esc(r.name)}</strong><br>${esc(r.operator)} · ${esc(r.city)}, ${esc(r.county)} Co.<br>
+       Tier ${r.tier}: ${esc(D.tiers[r.tier].label)}<br>Status: ${esc(r.status)}<br>
+       Power: ${r.power_mw != null ? fmt(r.power_mw, 2) + " MW (" + esc(r.power_basis) + ")" : "not published"}<br>
+       ${r.notes ? `<em>${esc(r.notes)}</em><br>` : ""}Sources: ${links(r.source_urls)}`).addTo(map);
+  });
+  $$("input[data-tier]", card).forEach(cb => cb.addEventListener("change", applyFilter));
+  addEventListener("themechange", () => map.setStyle(STYLE(), { diff: false }));
 })();
 
 route();

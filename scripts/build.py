@@ -261,6 +261,9 @@ def site(rows, summary):
         "tiers": {str(k): {"label": v[0], "family": v[1]} for k, v in TIERS.items()},
         "family": FAMILY,
         "stats": site_stats(rows, summary),
+        "water": [{"user": w["user"], "short": w["short"], "group": w["group"], "scope": w["scope"],
+                   "measure": w["measure"], "acre_feet": float(w["acre_feet"]), "basis": w["basis"]}
+                  for w in csv.DictReader(open(DATA / "water_comparison.csv", newline=""))],
     })
     tpl = (ROOT / "scripts" / "site_template.html").read_text()
     out = tpl.replace("{{NAV}}", nav_html).replace("{{BODY}}", body).replace("{{DATA}}", payload)
