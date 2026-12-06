@@ -111,7 +111,7 @@ def main() -> None:
     print(f"staged {len(pub['files'])} files ({sum(f['bytes'] for f in pub['files'].values()) / 1e6:.1f} MB) in .mesa_publish/")
     if args.dry_run:
         return
-    subprocess.run([GOCMD, "sync", str(STAGE), f"i:{DEST}", "--no_root"], check=True)
+    subprocess.run([GOCMD, "sync", str(STAGE), f"i:{DEST}", "--no_root", "--diff"], check=True)  # --diff: compare by hash
     print(f"uploaded to {DEST}; apply .mesa_publish_avus.json with mesa-mcp ds_add_avus")
 
 
