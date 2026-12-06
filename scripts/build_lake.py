@@ -298,6 +298,21 @@ def load(con):
          num(r["sqft"]), int(r["tier"]), TIERS[int(r["tier"])][0], TIERS[int(r["tier"])][1],
          r["tier_rationale"], r["notes"] or None, r["source_urls"]] for r in fac])
 
+    # Best-guess estimates for facilities that publish no MW (data/seed/power_estimates.csv).
+    # Kept in separate est_* columns: published power_mw is never overwritten, and the report's
+    # threshold tables use published figures only. The web map can size icons by estimates.
+    for col, typ in [("est_mw", "DOUBLE"), ("est_low", "DOUBLE"), ("est_high", "DOUBLE"), ("est_method", "VARCHAR"),
+                     ("est_confidence", "VARCHAR"), ("est_basis", "VARCHAR"), ("est_sources", "VARCHAR")]:
+        con.sql(f"ALTER TABLE lake.facilities ADD COLUMN {col} {typ}")
+    for e in rows(ROOT / "data" / "seed" / "power_estimates.csv"):
+        n = scalar(con, f"SELECT count(*) FROM lake.facilities WHERE short_name = '{e['short_name'].replace(chr(39), chr(39) * 2)}'")
+        if n != 1:
+            raise SystemExit(f"power_estimates.csv: unknown short_name {e['short_name']!r}")
+        con.execute("""UPDATE lake.facilities SET est_mw = ?, est_low = ?, est_high = ?, est_method = ?,
+                       est_confidence = ?, est_basis = ?, est_sources = ? WHERE short_name = ?""",
+                    [num(e["est_mw"]), num(e["est_low"]), num(e["est_high"]), e["method"], e["confidence"],
+                     e["basis"], e["source_urls"], e["short_name"]])
+
     con.sql("CREATE TABLE lake.tiers (tier INTEGER, tier_label VARCHAR, family VARCHAR)")
     con.executemany("INSERT INTO lake.tiers VALUES (?,?,?)", [[k, *v] for k, v in TIERS.items()])
 
@@ -366,6 +381,12 @@ def qa(con):
     n = scalar(con, "SELECT count(*) FROM lake.facilities WHERE lat NOT BETWEEN 31.3 AND 37.1 OR lon NOT BETWEEN -109.1 AND -103.0")
     if n:
         errs.append(f"{n} facilities outside the NM bounding box")
+    n = scalar(con, "SELECT count(*) FROM lake.facilities WHERE est_mw IS NOT NULL AND power_mw IS NOT NULL")
+    if n:
+        errs.append(f"{n} facilities have both a published MW and an estimate")
+    n = scalar(con, "SELECT count(*) FROM lake.facilities WHERE est_mw IS NOT NULL AND (coalesce(est_basis, '') = '' OR coalesce(est_sources, '') = '')")
+    if n:
+        errs.append(f"{n} estimates without basis/sources")
     if scalar(con, "SELECT count(*) FROM lake.city_limits") != 1:
         errs.append("Albuquerque city limits missing")
     if scalar(con, "SELECT count(*) FROM lake.counties") != 33:

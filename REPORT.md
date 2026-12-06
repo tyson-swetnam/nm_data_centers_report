@@ -39,7 +39,7 @@
    - The Tier 1 proposals rely on self-built gas generation: Project Jupiter, Roswell, Hachita, NTUA, and New Era (gas plus nuclear). They raise air-quality, gas-supply and water questions that a 1 MW downtown colocation room does not.
    - The national labs report specific mitigation. LANL's supercomputer runs on 100% reclaimed effluent. Sandia's thermosyphon coolers saved 554,000 gallons in their first six months.
 5. **Policy drafts so far leave "data center" undefined, or define it very broadly.**
-   - **Albuquerque's draft moratorium** (R-26-91; draft text reviewed, see section 6):
+   - **Albuquerque's proposed moratorium** (R-26-91, as posted online; see section 6):
      - It defines "data center" by *use*, with **no MW or size threshold**. Colocation, enterprise, telecom switching, high-performance computing and crypto mining are all named.
      - The definition also covers supporting power and water infrastructure.
      - It excludes only server rooms that are "clearly incidental and accessory" to another principal use.
@@ -54,7 +54,7 @@ Section 7 shows, without recommending any option, which New Mexico facilities ea
 ## 1. Why this report
 
 - **Albuquerque:** the City Council has before it **R-26-91**, sponsored by Councilor Nichole Rogers. Its title reads: *"Imposing A Moratorium On Development, Approvals, Or Issuance Of Permits For Data Center Facilities; Directing City Staff To Evaluate And Create Land Use And Zoning Regulations For Data Centers."* It was introduced with immediate action requested and listed for possible final action on 7 December 2026 ([letter of introduction](https://www.cabq.gov/council/documents/12-7-26-letter-of-introduction-final.pdf), [agenda](https://www.cabq.gov/council/documents/12-7-26-council-agenda-final.pdf)).
-  - *Text reviewed:* the report analyzes a draft labeled "R-26-xx … Data Center Moratorium, V3" (7 pages; its sponsor field is blank). It matches R-26-91's title. Whether it is identical to the version the Council acts on has not been confirmed. Its provisions are summarized in section 6.
+  - The report analyzes the draft text of R-26-91 posted online. Its provisions are summarized in section 6.
 - **Federal:** the Ratepayer Protection Act (H.R. 9340) would require state regulators to *consider* a standard making large new loads pay the full incremental cost of the grid upgrades they need. It passed the House 417–3 on 16 September 2026, but a Senate cloture vote failed on 30 September 2026. It is not law, and it is not a New Mexico rule ([congress.gov](https://www.congress.gov/bill/119th-congress/house-bill/9340)).
 - **State:** lawmakers are drafting 2027-session "ground rules" ([Searchlight New Mexico, 29 Nov 2026](https://searchlightnm.org/new-mexico-lawmakers-draft-data-center-ground-rules-for-2027-session/)). The proposals include:
   - an 18-month moratorium on "large-scale" data centers
@@ -330,7 +330,7 @@ This section presents options with their tradeoffs and makes **no recommendation
 - **Mixed power bases.** Published figures include IT load, utility service, onsite generation and developer "capacity." Tier totals are approximate and are *not* electricity demand forecasts.
 - **Missing figures.** Meta, Google, Teraplex, most carrier hotels and several public facilities publish no MW. Their absence understates the totals.
 - **Approximate locations.** Coordinates for proposed projects are estimates at the level of the project area.
-- **The Albuquerque resolution was reviewed from a draft** labeled "R-26-xx … V3," with the sponsor field blank. Amendments made at or after the 7 December 2026 meeting, and the outcome of that meeting, are not reflected here.
+- **The Albuquerque resolution** is analyzed from the draft text posted online. Amendments made at or after the 7 December 2026 meeting, and the outcome of that meeting, are not reflected here.
 - **Reconciliation with the US Data Center Map.** That map counts 32 New Mexico facilities. This inventory has 33 entries: it adds federal, university and withdrawn projects, and it omits aggregator-only figures that could not be confirmed (e.g. a 4,960 MW figure for Roswell, and Meta "Buildings 11/12").
   - Following the map's [reuse terms](https://dcmap.us/cite/), its facility data are not republished here. It is cited only for statewide statistics.
 - **Infrastructure layers.** Transmission lines, substations, power plants, pipelines and telecom on the web map come from OpenStreetMap (© OpenStreetMap contributors, ODbL), queried through Overpass. OpenInfraMap renders the same data. Volunteers map it, so it can be incomplete or out of date. Plant "output" tags may record nameplate or planned capacity; use EIA-860 for official generation figures.

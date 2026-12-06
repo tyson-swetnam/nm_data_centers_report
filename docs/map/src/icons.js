@@ -48,7 +48,7 @@ function rack(x, color, led, small) {
   }
 }
 
-export function dataCenterIcon(tier, color, solid, ring = '#ffffff') {
+export function dataCenterIcon(tier, color, solid, ring = '#ffffff', est = false) {
   const [c, x] = canvas();
   const shape = DC_SHAPES[tier].path;
   const small = tier === 3;          // the diamond's interior is narrower
@@ -64,6 +64,16 @@ export function dataCenterIcon(tier, color, solid, ring = '#ffffff') {
   } else {
     shape(x); x.lineWidth = 3.4; x.strokeStyle = color; x.setLineDash([5, 3]); x.stroke(); x.setLineDash([]);
     x.globalAlpha = 0.85; rack(x, color, ring, small); x.globalAlpha = 1;
+  }
+  if (est) {
+    // small "≈" badge, top right: the icon is sized from a best-guess estimate, not a published figure
+    x.save();
+    x.shadowColor = 'rgba(0,0,0,0.3)'; x.shadowBlur = 2 * SCALE;
+    x.beginPath(); x.arc(50, 14, 9.5, 0, 2 * Math.PI); x.fillStyle = '#ffffff'; x.fill();
+    x.restore();
+    x.lineWidth = 1.6; x.strokeStyle = '#2b2b2b'; x.stroke();
+    x.fillStyle = '#2b2b2b'; x.font = '700 15px system-ui, -apple-system, sans-serif';
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('≈', 50, 14.5);
   }
   return c;
 }

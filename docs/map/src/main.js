@@ -30,6 +30,7 @@ const CARVEOUTS = {
   t5: 'Exempt universities, tribal & government (T5)',
   existing: 'Exempt operating facilities (grandfather)',
   gen: 'Only facilities with onsite generation',
+  est: 'Use best-guess estimates where no MW is published',
 };
 const LAYERS = {
   fac: { label: 'Data centers (shape = type)', swatch: 'var(--hyperscale)', on: true },
@@ -111,9 +112,11 @@ function caught() {
     .filter((f) => !(S.co.includes('t3') && f.tier === 3) && !(S.co.includes('t4') && f.tier === 4)
       && !(S.co.includes('t5') && f.tier === 5) && !(S.co.includes('existing') && f.status === 'Operational'))
     .filter((f) => !S.co.includes('gen') || /generation/i.test(f.power_basis || ''));
+  const useEst = S.co.includes('est');
+  const mwOf = (f) => f.power_mw ?? (useEst ? f.est_mw : null);
   return {
-    caught: live.filter((f) => f.power_mw != null && f.power_mw >= th).sort((a, b) => b.power_mw - a.power_mw),
-    untestable: live.filter((f) => f.power_mw == null && f.tier <= 2),
+    caught: live.filter((f) => mwOf(f) != null && mwOf(f) >= th).sort((a, b) => mwOf(b) - mwOf(a)),
+    untestable: live.filter((f) => mwOf(f) == null && f.tier <= 2),
   };
 }
 
@@ -155,8 +158,8 @@ function facilityGeoJSON() {
   return { type: 'FeatureCollection', features: facilities.map((f) => ({
     type: 'Feature', geometry: { type: 'Point', coordinates: [f.lon, f.lat] },
     properties: { id: f.id, name: f.name, short_name: f.short_name, tier: f.tier, family: TIERS[f.tier].family,
-      status: f.status, mw: f.power_mw ?? -1, water: f.water_af ?? -1,
-      icon: `dc-${f.tier}-${f.status === 'Operational' ? 's' : 'h'}` } })) };
+      status: f.status, mw: f.power_mw ?? f.est_mw ?? -1, est: f.power_mw == null && f.est_mw != null, water: f.water_af ?? -1,
+      icon: `dc-${f.tier}-${f.status === 'Operational' ? 's' : 'h'}${f.power_mw == null && f.est_mw != null && S.size !== 'water' ? '-e' : ''}` } })) };
 }
 
 function registerIcons() {
@@ -164,6 +167,8 @@ function registerIcons() {
     const col = css(`--${TIERS[t].family}`);
     Icons.register(map, `dc-${t}-s`, Icons.dataCenterIcon(t, col, true));
     Icons.register(map, `dc-${t}-h`, Icons.dataCenterIcon(t, col, false));
+    Icons.register(map, `dc-${t}-s-e`, Icons.dataCenterIcon(t, col, true, '#ffffff', true));
+    Icons.register(map, `dc-${t}-h-e`, Icons.dataCenterIcon(t, col, false, '#ffffff', true));
   }
   for (const k of Object.keys(Icons.PLANT_COLORS)) Icons.register(map, `plant-${k}`, Icons.plantIcon(k));
   const ink = theme() === 'dark' ? '#d0d0d0' : '#3a3a3a';
@@ -325,7 +330,7 @@ function fmtAF(v) { return v == null || v < 0 ? 'water not published' : `${Math.
 map.on('mousemove', 'fac', (e) => {
   map.getCanvas().style.cursor = 'pointer';
   const p = e.features[0].properties;
-  hover.setLngLat(e.lngLat).setHTML(`<strong>${esc(p.name)}</strong><br>Tier ${p.tier} · ${esc(p.status)}<br>⚡ ${fmtMW(p.mw)}<br>💧 ${fmtAF(p.water)}`).addTo(map);
+  hover.setLngLat(e.lngLat).setHTML(`<strong>${esc(p.name)}</strong><br>Tier ${p.tier} · ${esc(p.status)}<br>⚡ ${p.est ? `≈${fmtMW(p.mw)} <small>(best-guess estimate; none published)</small>` : fmtMW(p.mw)}<br>💧 ${fmtAF(p.water)}`).addTo(map);
 });
 map.on('mouseleave', 'fac', () => { map.getCanvas().style.cursor = ''; hover.remove(); });
 map.on('click', 'fac', (e) => showDetails(e.features[0].properties.id));
@@ -367,6 +372,10 @@ function showDetails(id) {
       <dt>Status</dt><dd>${esc(f.status)}</dd>
       ${f.in_abq ? `<dt>Albuquerque</dt><dd>Inside city limits, so within R-26-91's scope if adopted. ${abqEffect(f)}</dd>` : ''}
       <dt>Power</dt><dd>${f.power_mw != null ? `${fmtMW(f.power_mw)}<br><small>${esc(f.power_basis)}</small>` : 'not published'}</dd>
+      ${f.power_mw == null && f.est_mw != null ? `<dt>Estimate</dt><dd><b>≈${fmtMW(f.est_mw)}</b> (range ${fmtMW(f.est_low)}–${fmtMW(f.est_high)}; ${esc(f.est_confidence)} confidence)<br>
+        <small>${esc(f.est_basis)}</small><br><small>${(f.est_sources || '').split(';').map((u) => u.trim()).filter(Boolean)
+          .map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">[e${i + 1}] ${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(' ')}</small>
+        <br><small><em>A best guess for map display, not a disclosed figure. The report's threshold tables use published figures only.</em></small></dd>` : ''}
       ${f.sqft ? `<dt>Floor area</dt><dd>${Number(f.sqft).toLocaleString()} sq ft</dd>` : ''}
       <dt>Why this tier</dt><dd>${esc(f.tier_rationale)}</dd>
       ${f.notes ? `<dt>Notes</dt><dd>${esc(f.notes)}</dd>` : ''}
@@ -388,7 +397,7 @@ function abqMask() {
   return { type: 'Feature', geometry: { type: 'Polygon',
     coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], ...holes] } };
 }
-// How the draft resolution (V3) would treat a facility; see REPORT.md section 6.
+// How the draft resolution would treat a facility; see REPORT.md section 6.
 function abqEffect(f) {
   if (f.status === 'Operational') return 'As an existing operating use it could continue, but not expand or be materially modified, until 1 Jan 2028 (§2(C)(5)).';
   if (f.status === 'Planned') return 'Not yet built: could proceed only with vested rights (§2(C)(6)).';
@@ -419,7 +428,7 @@ function renderAbqSummary(ids) {
       return op ? `<p>Operating capacity ${op.toLocaleString(undefined, { maximumFractionDigits: 1 })} MW → illustratively <b>${Math.round(op * 8.76 * 0.5)}–${Math.round(op * 8.76 * 0.7)} GWh/yr</b> at 50–70% average load (≈${(op * 8.76 * 0.6 / 30296 * 100).toFixed(1)}% of NM retail sales). Metered use is not published.</p>` : ''; })()}
     ${byTier.map(([t, l]) => `<div class="abq-tier"><span class="swatch" style="background:var(--${TIERS[t].family})"></span><b>T${t}</b> ${esc(TIERS[t].label)}
       <ul>${l.map((f) => `<li><a href="#" data-goto="${f.id}">${esc(f.short_name)}</a> · ${f.power_mw != null ? fmtMW(f.power_mw) : '<small>MW n/p</small>'}${f.status !== 'Operational' ? ` <small>(${esc(f.status.toLowerCase())})</small>` : ''}</li>`).join('')}</ul></div>`).join('')}
-    <p class="hint">R-26-91 (draft V3) has no MW threshold: every facility above falls within its definition unless it is an accessory server room. Operating sites may continue without expanding; Sandia (Kirtland AFB) is outside the city limits. <a href="../#6-albuquerque-specifically">Read the analysis ↗</a></p>`;
+    <p class="hint">R-26-91 has no MW threshold: every facility above falls within its definition unless it is an accessory server room. Operating sites may continue without expanding; Sandia (Kirtland AFB) is outside the city limits. <a href="../#6-albuquerque-specifically">Read the analysis ↗</a></p>`;
 }
 
 // ------------------------------------------------------------------ sidebar
@@ -449,7 +458,7 @@ document.addEventListener('change', async (e) => {
     if (t.checked && LAYERS[k].file) await addInfra(k);
     applyVisibility(); writeState(); renderLegend();
   } else if (t.dataset.size) {
-    S.size = t.dataset.size; applySize(); renderLegend(); writeState();
+    S.size = t.dataset.size; map.getSource('fac')?.setData(facilityGeoJSON()); applySize(); renderLegend(); writeState();
   } else if (t.dataset.tier) {
     S.tiers = [...document.querySelectorAll('[data-tier]:checked')].map((x) => +x.dataset.tier); refresh();
   } else if (t.dataset.status) {
@@ -472,7 +481,7 @@ function renderThreshold(c) {
   const el = $('#threshold-result');
   if (!S.mw) { el.innerHTML = ''; return; }
   const pub = c.caught.filter((f) => f.tier >= 4).length;
-  const li = (f) => `<li><a href="#" data-goto="${f.id}">${esc(f.short_name)}</a> · ${fmtMW(f.power_mw)}${f.status !== 'Operational' ? ` <small>(${esc(f.status.toLowerCase())})</small>` : ''}</li>`;
+  const li = (f) => `<li><a href="#" data-goto="${f.id}">${esc(f.short_name)}</a> · ${f.power_mw != null ? fmtMW(f.power_mw) : `≈${fmtMW(f.est_mw)} <small>(estimate)</small>`}${f.status !== 'Operational' ? ` <small>(${esc(f.status.toLowerCase())})</small>` : ''}</li>`;
   el.innerHTML = `<b>${c.caught.length}</b> facilities caught at ≥ ${S.mw} MW${pub ? `, including <b>${pub}</b> public-mission (T4–T5)` : ''}.
     <ul>${c.caught.map(li).join('')}</ul>
     ${c.untestable.length ? `<b>${c.untestable.length}</b> private facilities can't be tested (no published MW): ${c.untestable.map((f) => `<a href="#" data-goto="${f.id}">${esc(f.short_name)}</a>`).join(', ')}.` : ''}`;
@@ -492,10 +501,10 @@ function renderInView(ids) {
   if (!map.getLayer('fac')) return;
   const b = map.getBounds();
   const list = facilities.filter((f) => ids.has(f.id) && b.contains([f.lon, f.lat]))
-    .sort((a, z) => (z.power_mw ?? -1) - (a.power_mw ?? -1));
+    .sort((a, z) => (z.power_mw ?? z.est_mw ?? -1) - (a.power_mw ?? a.est_mw ?? -1));
   $('#inview-count').textContent = list.length;
   $('#inview').innerHTML = list.map((f) => `<div data-goto="${f.id}"><span class="swatch" style="background:var(--${TIERS[f.tier].family})"></span>
-    ${esc(f.short_name)}<span class="mw">${f.power_mw != null ? fmtMW(f.power_mw) : '—'}</span></div>`).join('');
+    ${esc(f.short_name)}<span class="mw">${f.power_mw != null ? fmtMW(f.power_mw) : f.est_mw != null ? `≈${fmtMW(f.est_mw)}` : '—'}</span></div>`).join('');
 }
 map.on('moveend', async () => renderInView(await visibleIds()));
 
@@ -509,7 +518,7 @@ function renderLegend() {
     `<div class="row">${legendIcon(`dc${t}${theme()}`, Icons.dataCenterIcon(+t, css(`--${v.family}`), true))}T${t} ${esc(v.label)}</div>`).join('');
   const sizeNote = S.size === 'water'
     ? 'Icon area ∝ water use (AF/yr). Smallest icons: water not published.'
-    : 'Icon area ∝ published power (MW). Smallest icons: MW not published.';
+    : 'Icon area ∝ power (MW): published figure, or a best-guess estimate (≈ badge) where none is published. Smallest icons: no figure or estimate.';
   const kv = KV_CLASSES.map(([, c, l]) => `<div class="row"><span class="swatch line" style="background:${c};height:4px"></span>${l}</div>`).join('');
   const plantsPresent = new Set((infraCache.plants?.features || []).map((f) => f.properties.cat));
   const plants = Object.keys(Icons.PLANT_COLORS).filter((k) => plantsPresent.has(k))
@@ -519,6 +528,7 @@ function renderLegend() {
   $('#legend').innerHTML = `<details ${legendOpen ? 'open' : ''}><summary>Legend</summary>
     ${S.layers.includes('fac') ? `<h4>Data centers</h4>${dc}
       <div class="row">${legendIcon(`dch${theme()}`, Icons.dataCenterIcon(1, css('--hyperscale'), false))}Dashed outline = not yet operating</div>
+      ${S.size !== 'water' ? `<div class="row">${legendIcon(`dce${theme()}`, Icons.dataCenterIcon(1, css('--hyperscale'), true, '#ffffff', true))}≈ badge = sized by estimate (no published MW)</div>` : ''}
       <div class="hint">${sizeNote}</div>
       ${S.mw ? '<div class="row"><span class="swatch" style="background:transparent;border:2.5px solid var(--text-primary)"></span>Caught by threshold</div>' : ''}` : ''}
     ${S.layers.includes('lines') ? `<h4>Transmission</h4>${kv}

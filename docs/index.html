@@ -263,7 +263,7 @@
 <li>The Tier 1 proposals rely on self-built gas generation: Project Jupiter, Roswell, Hachita, NTUA, and New Era (gas plus nuclear). They raise air-quality, gas-supply and water questions that a 1 MW downtown colocation room does not.</li>
 <li>The national labs report specific mitigation. LANL's supercomputer runs on 100% reclaimed effluent. Sandia's thermosyphon coolers saved 554,000 gallons in their first six months.</li>
 <li><strong>Policy drafts so far leave "data center" undefined, or define it very broadly.</strong></li>
-<li><strong>Albuquerque's draft moratorium</strong> (R-26-91; draft text reviewed, see section 6):<ul>
+<li><strong>Albuquerque's proposed moratorium</strong> (R-26-91, as posted online; see section 6):<ul>
 <li>It defines "data center" by <em>use</em>, with <strong>no MW or size threshold</strong>. Colocation, enterprise, telecom switching, high-performance computing and crypto mining are all named.</li>
 <li>The definition also covers supporting power and water infrastructure.</li>
 <li>It excludes only server rooms that are "clearly incidental and accessory" to another principal use.</li>
@@ -278,7 +278,7 @@
 <h2 id="1-why-this-report">1. Why this report</h2>
 <ul>
 <li><strong>Albuquerque:</strong> the City Council has before it <strong>R-26-91</strong>, sponsored by Councilor Nichole Rogers. Its title reads: <em>"Imposing A Moratorium On Development, Approvals, Or Issuance Of Permits For Data Center Facilities; Directing City Staff To Evaluate And Create Land Use And Zoning Regulations For Data Centers."</em> It was introduced with immediate action requested and listed for possible final action on 7 December 2026 (<a href="https://www.cabq.gov/council/documents/12-7-26-letter-of-introduction-final.pdf">letter of introduction</a>, <a href="https://www.cabq.gov/council/documents/12-7-26-council-agenda-final.pdf">agenda</a>).</li>
-<li><em>Text reviewed:</em> the report analyzes a draft labeled "R-26-xx … Data Center Moratorium, V3" (7 pages; its sponsor field is blank). It matches R-26-91's title. Whether it is identical to the version the Council acts on has not been confirmed. Its provisions are summarized in section 6.</li>
+<li>The report analyzes the draft text of R-26-91 posted online. Its provisions are summarized in section 6.</li>
 <li><strong>Federal:</strong> the Ratepayer Protection Act (H.R. 9340) would require state regulators to <em>consider</em> a standard making large new loads pay the full incremental cost of the grid upgrades they need. It passed the House 417–3 on 16 September 2026, but a Senate cloture vote failed on 30 September 2026. It is not law, and it is not a New Mexico rule (<a href="https://www.congress.gov/bill/119th-congress/house-bill/9340">congress.gov</a>).</li>
 <li><strong>State:</strong> lawmakers are drafting 2027-session "ground rules" (<a href="https://searchlightnm.org/new-mexico-lawmakers-draft-data-center-ground-rules-for-2027-session/">Searchlight New Mexico, 29 Nov 2026</a>). The proposals include:</li>
 <li>an 18-month moratorium on "large-scale" data centers</li>
@@ -995,7 +995,7 @@
 </li>
 <li><strong>Missing figures.</strong> Meta, Google, Teraplex, most carrier hotels and several public facilities publish no MW. Their absence understates the totals.</li>
 <li><strong>Approximate locations.</strong> Coordinates for proposed projects are estimates at the level of the project area.</li>
-<li><strong>The Albuquerque resolution was reviewed from a draft</strong> labeled "R-26-xx … V3," with the sponsor field blank. Amendments made at or after the 7 December 2026 meeting, and the outcome of that meeting, are not reflected here.</li>
+<li><strong>The Albuquerque resolution</strong> is analyzed from the draft text posted online. Amendments made at or after the 7 December 2026 meeting, and the outcome of that meeting, are not reflected here.</li>
 <li><strong>Reconciliation with the US Data Center Map.</strong> That map counts 32 New Mexico facilities. This inventory has 33 entries: it adds federal, university and withdrawn projects, and it omits aggregator-only figures that could not be confirmed (e.g. a 4,960 MW figure for Roswell, and Meta "Buildings 11/12").</li>
 <li>Following the map's <a href="https://dcmap.us/cite/">reuse terms</a>, its facility data are not republished here. It is cited only for statewide statistics.</li>
 <li><strong>Infrastructure layers.</strong> Transmission lines, substations, power plants, pipelines and telecom on the web map come from OpenStreetMap (© OpenStreetMap contributors, ODbL), queried through Overpass. OpenInfraMap renders the same data. Volunteers map it, so it can be incomplete or out of date. Plant "output" tags may record nameplate or planned capacity; use EIA-860 for official generation figures.</li>
@@ -2423,7 +2423,7 @@ function scaleChart(fig, o) {
   if (!fig || typeof maplibregl === "undefined") return;
   const card = document.createElement("div"); card.className = "chart-card";
   card.innerHTML = `<div class="chart-head"><div><p class="chart-title">Where New Mexico's data centers are</p>
-      <p class="chart-sub">Circle area ∝ published MW. Pale fill = not yet operating. Click a circle for details and sources.</p></div>
+      <p class="chart-sub">Circle area ∝ MW: published, or a best-guess estimate (marked ≈, with a ring) where none is published. Pale fill = not yet operating. Click a circle for details and sources.</p></div>
       <a class="btn" href="map/">Full web map ↗</a></div>
     <div class="filters">${Object.entries(D.tiers).map(([t, v]) => `<label><input type="checkbox" data-tier="${t}" checked><i style="width:9px;height:9px;border-radius:50%;background:var(--${v.family})"></i>T${t} ${esc(v.label)}</label>`).join("")}</div>
     <div id="map" role="region" aria-label="Map of New Mexico data centers by tier"></div>`;
@@ -2437,7 +2437,8 @@ function scaleChart(fig, o) {
   inlineMap = { invalidateSize: () => map.resize() };
   const data = { type: "FeatureCollection", features: D.rows.map((r, i) => [r, i]).filter(([r]) => r.lat != null)
     .map(([r, i]) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r.lon, r.lat] },
-      properties: { i, tier: r.tier, fam: D.tiers[r.tier].family, op: r.status === "Operational", mw: r.power_mw || 0 } })) };
+      properties: { i, tier: r.tier, fam: D.tiers[r.tier].family, op: r.status === "Operational",
+        mw: r.power_mw ?? r.est_mw ?? 0, est: r.power_mw == null && r.est_mw != null } })) };
   const tiersOn = () => $$("input[data-tier]", card).filter(c => c.checked).map(c => +c.dataset.tier);
   function addLayers() {
     if (map.getSource("dc")) return;
@@ -2448,11 +2449,23 @@ function scaleChart(fig, o) {
                         9, ["+", 6, ["*", 1.2, ["sqrt", ["get", "mw"]]]]],
       "circle-color": col, "circle-opacity": ["case", ["get", "op"], 0.9, 0.2],
       "circle-stroke-color": ["case", ["get", "op"], isDark() ? "#1a1a1a" : "#ffffff", col],
-      "circle-stroke-width": ["case", ["get", "op"], 1.4, 1.8] },
+      "circle-stroke-width": ["case", ["get", "est"], 2.2, ["get", "op"], 1.4, 1.8] },
       layout: { "circle-sort-key": ["-", 0, ["get", "mw"]] } });
+    // estimated sizes get a dark ring and a "≈" label so they are never mistaken for published figures
+    map.addLayer({ id: "dc-est", type: "circle", source: "dc", filter: ["get", "est"], paint: {
+      "circle-radius": ["+", 3, ["interpolate", ["linear"], ["zoom"], 4, ["+", 3.5, ["*", 0.5, ["sqrt", ["get", "mw"]]]],
+                        9, ["+", 6, ["*", 1.2, ["sqrt", ["get", "mw"]]]]]],
+      "circle-color": "transparent", "circle-stroke-color": css("--text-primary"), "circle-stroke-width": 1, "circle-stroke-opacity": 0.55 } });
+    map.addLayer({ id: "dc-est-lbl", type: "symbol", source: "dc", filter: ["get", "est"], layout: {
+      "text-field": "≈", "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true },
+      paint: { "text-color": "#ffffff", "text-halo-color": "rgba(0,0,0,.45)", "text-halo-width": 1 } });
     applyFilter();
   }
-  function applyFilter() { if (map.getLayer("dc")) map.setFilter("dc", ["in", ["get", "tier"], ["literal", tiersOn()]]); }
+  function applyFilter() {
+    const f = ["in", ["get", "tier"], ["literal", tiersOn()]];
+    if (map.getLayer("dc")) map.setFilter("dc", f);
+    if (map.getLayer("dc-est")) { map.setFilter("dc-est", ["all", ["get", "est"], f]); map.setFilter("dc-est-lbl", ["all", ["get", "est"], f]); }
+  }
   map.on("style.load", addLayers);
   map.on("mouseenter", "dc", () => map.getCanvas().style.cursor = "pointer");
   map.on("mouseleave", "dc", () => map.getCanvas().style.cursor = "");
@@ -2462,6 +2475,7 @@ function scaleChart(fig, o) {
       `<strong>${esc(r.name)}</strong><br>${esc(r.operator)} · ${esc(r.city)}, ${esc(r.county)} Co.<br>
        Tier ${r.tier}: ${esc(D.tiers[r.tier].label)}<br>Status: ${esc(r.status)}<br>
        Power: ${r.power_mw != null ? fmt(r.power_mw, 2) + " MW (" + esc(r.power_basis) + ")" : "not published"}<br>
+       ${r.power_mw == null && r.est_mw != null ? `<b>Estimate: ≈${fmt(r.est_mw)} MW</b> (${fmt(r.est_low)}–${fmt(r.est_high)} MW, ${esc(r.est_confidence)} confidence). ${esc(r.est_basis)} ${links(r.est_sources)}<br>` : ""}
        ${r.notes ? `<em>${esc(r.notes)}</em><br>` : ""}Sources: ${links(r.source_urls)}`).addTo(map);
   });
   $$("input[data-tier]", card).forEach(cb => cb.addEventListener("change", applyFilter));

@@ -214,6 +214,20 @@ def figures(rows, summary):
 
 
 # ---------------------------------------------------------------- site
+def load_estimates():
+    """Best-guess MW for facilities with no published figure (map display only)."""
+    out = {}
+    f = DATA / "seed" / "power_estimates.csv"
+    for e in csv.DictReader(open(f, newline="")) if f.exists() else []:
+        out[e["short_name"]] = {"est_mw": float(e["est_mw"]), "est_low": float(e["est_low"] or e["est_mw"]),
+                                "est_high": float(e["est_high"] or e["est_mw"]), "est_method": e["method"],
+                                "est_confidence": e["confidence"], "est_basis": e["basis"], "est_sources": e["source_urls"]}
+    return out
+
+
+EST = load_estimates()
+
+
 def site_stats(rows, summary):
     """Headline numbers for the hero tiles; computed, never typed by hand."""
     import importlib.util
@@ -257,7 +271,7 @@ def site(rows, summary):
     payload = json.dumps({
         "rows": [{k: r[k] for k in ("name", "short_name", "operator", "city", "county", "status",
                                     "power_mw", "power_basis", "tier", "lat", "lon", "notes",
-                                    "source_urls")} for r in rows],
+                                    "source_urls")} | EST.get(r["short_name"], {}) for r in rows],
         "tiers": {str(k): {"label": v[0], "family": v[1]} for k, v in TIERS.items()},
         "family": FAMILY,
         "stats": site_stats(rows, summary),
@@ -295,7 +309,10 @@ def table_inventory(rows):
         out.append("|---|---|---|---|---|---|---|")
         tr = sorted([r for r in rows if r["tier"] == t], key=lambda r: (STATUS_ORDER.index(r["status"]), -(r["power_mw"] or 0)))
         for r in tr:
-            pw = f"{fmt_mw(r['power_mw'])} MW ({r['power_basis']})" if r["power_mw"] is not None else "not published"
+            e = EST.get(r["short_name"])
+            pw = (f"{fmt_mw(r['power_mw'])} MW ({r['power_basis']})" if r["power_mw"] is not None
+                  else f"not published; *estimate ≈ {fmt_mw(e['est_mw'])} MW* ({fmt_mw(e['est_low'])}–{fmt_mw(e['est_high'])}; {e['est_confidence']} confidence)" if e
+                  else "not published")
             src = " ".join(f"[{i}]({u.strip()})" for i, u in enumerate(r["source_urls"].split(";"), 1) if u.strip())
             note = f" {r['notes']}" if r["notes"] else ""
             out.append(f"| {r['name']} | {r['operator']} | {r['city']}, {r['county']} Co. | {r['status']} | {pw} | "
