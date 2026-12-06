@@ -10,7 +10,7 @@
 
 **"Data center" covers facilities that differ by more than four orders of magnitude.** In New Mexico, the term spans:
 
-- a 1,200 sq ft university research room with a 0.27 MW UPS
+- a 1,200 sq ft university research room served by a 0.75 MW building transformer (peak load about 0.45 MW)
 - downtown Albuquerque carrier hotels where the state's internet networks interconnect
 - national-laboratory supercomputers drawing tens of megawatts
 - proposed AI campuses that would generate 0.7–7 GW of their own power on thousands of acres
@@ -77,7 +77,7 @@ This report aims to make that definitional choice concrete, using New Mexico's a
 | **2. Commercial colocation & enterprise** | Multi-tenant colocation, or a single company's own data center | **About 5–55 MW** | Private; serves regional businesses or one firm's operations | Grid-served, with diesel backup | Csquare ABQ1 (8.6 MW), Molina Healthcare (6 MW), Connect Albuquerque (10 MW planned), Atterix Raton (35–55 MW phased, paused) |
 | **3. Telecom / carrier hotel / network edge** | Buildings where carriers, ISPs and research networks physically interconnect | **Under ~5 MW** (rarely published) | Private, co-op or tribal utility; the network backbone for everyone else | Grid-served; small footprint, often in repurposed downtown buildings | H5/505 Marquette (ABQIX, UNM GigaPoP), Oso Grande, bigbyte.cc, Lumen Santa Teresa and Las Cruces, Plateau Clovis, NTUA Shiprock |
 | **4. DOE/NNSA national laboratory HPC** | Federal supercomputing centers for national-security science | **14 MW to 100 MVA** | Federal (NNSA); on federal land; mission-driven | Grid-served, with federal environmental review (EA/EIS) and published water data | LANL Strategic Computing Complex (80 MVA), LANL new supercomputing complex (60–100 MVA, approved 2026), Sandia Bldg 725 (14 MW design), WSMR Information Systems Facility |
-| **5. Academic, tribal & government IT/HPC** | University research computing, enterprise IT, and state government systems | **Under ~0.5 MW where published** | Public institutions; teaching, research, health care and state services | Grid-served; small rooms within campus buildings | UNM CARC (270 kVA UPS), UNM IT, UNM Hospital, NMSU (282 kW peak), NM Tech, State Data Center (Simms Building) |
+| **5. Academic, tribal & government IT/HPC** | University research computing, enterprise IT, and state government systems | **Under 1 MW where published** | Public institutions; teaching, research, health care and state services | Grid-served; small rooms within campus buildings | UNM CARC (270 kVA UPS), UNM IT, UNM Hospital, NMSU (282 kW peak), NM Tech, State Data Center (Simms Building) |
 
 **How the tiers map to standard industry categories**
 
@@ -98,7 +98,7 @@ This report aims to make that definitional choice concrete, using New Mexico's a
 | **T2** Commercial colocation & enterprise | 5 | 2 | 2 | 5 | 14.6 | 65.0 |
 | **T3** Telecom, carrier hotel & network edge | 8 | 8 | 0 | 0 | 0.0 | 0.0 |
 | **T4** DOE / NNSA national laboratory HPC | 4 | 3 | 1 | 3 | 94.0 | 100.0 |
-| **T5** Academic, tribal & government IT / HPC | 6 | 6 | 0 | 2 | 0.6 | 0.0 |
+| **T5** Academic, tribal & government IT / HPC | 6 | 6 | 0 | 2 | 1.0 | 0.0 |
 <!-- END:tier_summary -->
 
 *Table 1. Facility counts and published power by tier, including withdrawn and inactive projects in the counts. MW totals add only published figures, whose bases differ; facilities with no published figure count as zero. Inactive or withdrawn projects are excluded from the MW totals.*
@@ -131,14 +131,14 @@ This report aims to make that definitional choice concrete, using New Mexico's a
 | LANL site import capacity after the planned transmission upgrade | 116 → 200 MW | [NNSA EPCU fact sheet](https://www.energy.gov/sites/default/files/2024-09/LANL%20EPCU%20Factsheet_final.pdf); LANL SWEIS summary (2026) |
 | Sandia Bldg 725E IT design capacity | 14 MW | [LBNL/FEMP case study](https://datacenters.lbl.gov/sites/default/files/2023-02/Sandia%20Labs_Holistic%20Data%20Center%20Design.pdf) |
 | Csquare ABQ1 utility service | 8.6 MW | [Csquare](https://csquare.com/data-centers/albuquerque) |
-| UNM CARC UPS capacity | 0.27 MW (270 kVA) | [UNM CARC](https://carc.unm.edu/about-carc/facilities-description.html) |
+| UNM CARC building transformer | 0.75 MW (750 kVA); current peak ≈ 0.45 MW | UNM (December 2026); UPS 270 kVA per [UNM CARC](https://carc.unm.edu/about-carc/facilities-description.html) |
 
 - **Jupiter vs. PNM:** Project Jupiter's proposed generation alone is about **108%** of PNM's all-time system peak.
 - **Jupiter vs. the state's electricity sales:** assume, for illustration only, that it ran at 80% of capacity on average. It would then produce about 17,000 GWh a year, more than half of New Mexico's total 2024 retail sales. Jupiter's actual IT load has not been disclosed.
 - **Jupiter vs. smaller facilities:**
   - about 175 times Sandia's 725E design capacity
   - about 285 times Csquare's utility service
-  - about 9,000 times UNM CARC's UPS capacity
+  - about 3,300 times UNM CARC's building transformer rating
 
 ## 5. Energy and water profiles by tier
 
@@ -263,7 +263,7 @@ Exception (5) also refers to "the effective date of this Ordinance," although th
 | Carrier hotels and colocation (Tier 3/2) | H5/505 Marquette, Csquare ABQ1, Oso Grande, bigbyte.cc, Southwest Cyberport | 8.6 MW (Csquare); others not published |
 | Enterprise (Tier 2) | Molina Healthcare | 6 MW design (scalable to 12) |
 | Planned (Tier 2) | Connect Albuquerque (Oppidan, Westpointe) | 10 MW site plan approved July 2024 |
-| University and health (Tier 5) | UNM CARC, UNM IT, UNM Hospital | 0.27 MW (CARC UPS) |
+| University and health (Tier 5) | UNM CARC, UNM IT, UNM Hospital | 0.75 MW (CARC transformer; peak ≈ 0.45 MW) |
 | State government (Tier 5) | NM DoIT's Albuquerque data center (location not published) | not published |
 | Federal (Tier 4, on Kirtland AFB) | Sandia Bldg 725 and other Sandia computing | 14 MW design (725E) |
 
@@ -372,8 +372,8 @@ This section presents options with their tradeoffs and makes **no recommendation
 
 | Facility | Operator | Location | Status | Published power (basis) | Why this tier | Sources |
 |---|---|---|---|---|---|---|
+| UNM Center for Advanced Research Computing (CARC) | University of New Mexico | Albuquerque, Bernalillo Co. | Operational | 0.75 MW (building transformer rating (750 kVA); current peak load about 0.45 MW, beyond the 270 kVA UPS) | University research HPC. University research HPC. Clusters Easley and Hopper; 100 Gbps to ESnet via the Albuquerque GigaPoP. Transformer rating and peak load provided by UNM (December 2026); the published facilities page lists the 270 kVA UPS. Location approximate. | [1](https://carc.unm.edu/about-carc/facilities-description.html) |
 | NMSU ICT Building data center | New Mexico State University | Las Cruces, Doña Ana Co. | Operational | 0.28 MW (measured peak demand (2012)) | University enterprise IT and research computing (Discovery cluster). Location approximate. | [1](https://architect.nmsu.edu/documents/NMSU-Data-Center-Master-Plan.pdf) [2](https://hpc.nmsu.edu/home/resources/discovery/) |
-| UNM Center for Advanced Research Computing (CARC) | University of New Mexico | Albuquerque, Bernalillo Co. | Operational | 0.27 MW (UPS capacity (270 kVA)) | University research HPC. Clusters Easley and Hopper; 100 Gbps to ESnet via the Albuquerque GigaPoP. Location approximate. | [1](https://carc.unm.edu/about-carc/facilities-description.html) |
 | UNM IT Data Center | University of New Mexico | Albuquerque, Bernalillo Co. | Operational | not published | University enterprise IT and departmental colocation. | [1](https://it.unm.edu/sla/Datacenter-Server-Colocation-SLA-1605.pdf) [2](https://www.openstreetmap.org/node/12387534800) |
 | UNM Hospital data center | UNM Hospital | Albuquerque, Bernalillo Co. | Operational | not published | Public academic-hospital IT. Mapped in OpenStreetMap. | [1](https://www.openstreetmap.org/node/14086231277) |
 | New Mexico Tech data center (NMTHPC) | New Mexico Institute of Mining and Technology | Socorro, Socorro Co. | Operational | not published | University research HPC (NSF MRI award 2320162). Location approximate. | [1](https://www.nmt.edu/research/computing/nmthpc.php) |

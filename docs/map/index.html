@@ -38,6 +38,12 @@
         <div id="q-results" class="q-results" role="listbox"></div>
       </div>
       <div id="sidebar-scroll">
+        <section class="panel abq-panel">
+          <label class="abq-toggle"><input type="checkbox" id="abq-switch" role="switch">
+            <span class="track" aria-hidden="true"><span class="knob"></span></span>
+            <span><b>Albuquerque focus</b><small>Zoom to the city limits governed by the proposed moratorium (R-26-91) and show only data centers inside them</small></span></label>
+          <div id="abq-summary" class="threshold-result" aria-live="polite"></div>
+        </section>
         <section class="panel">
           <h3>Layers</h3>
           <div id="layer-toggles" class="toggles"></div>
@@ -78,6 +84,9 @@
     <main id="viewport">
       <section id="view-map" class="view active">
         <div id="map" role="region" aria-label="Map of New Mexico data centers"></div>
+        <button id="abq-btn" class="map-chip" aria-pressed="false" title="Zoom to Albuquerque and show only data centers inside the city limits">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l5-3 6 3 5-3v13l-5 3-6-3-5 3z" stroke-dasharray="3 2"/><circle cx="12" cy="11" r="2.4" fill="currentColor" stroke="none"/></svg>
+          Albuquerque · R-26-91</button>
         <div id="legend" class="legend"></div>
         <aside id="details" class="details" hidden></aside>
       </section>

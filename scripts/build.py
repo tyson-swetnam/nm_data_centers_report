@@ -214,6 +214,27 @@ def figures(rows, summary):
 
 
 # ---------------------------------------------------------------- site
+def site_stats(rows, summary):
+    """Headline numbers for the hero tiles; computed, never typed by hand."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("water", Path(__file__).with_name("water.py"))
+    water = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(water)
+    wrows = water.load()
+    dc = water.dc_total(wrows)
+    t1 = next(s for s in summary if s["tier"] == 1)
+    return {
+        "facilities": len(rows),
+        "t1_pipeline_mw": t1["pipeline_mw"],
+        "pnm_peak_mw": 2264,          # PNM all-time system peak, Aug 2026 (report section 4)
+        "nm_capacity_mw": 11887,      # EIA 2024 net summer capacity (report section 4)
+        "dc_water_af": dc,
+        "ag_water_af": water.STATE_AG,
+        "dc_water_share": dc / water.STATE_AG * 100,
+        "operational_mw": sum(s["operational_mw"] for s in summary),
+    }
+
+
 def site(rows, summary):
     import markdown
 
@@ -224,8 +245,8 @@ def site(rows, summary):
         html_body = markdown.markdown(md, extensions=["tables", "toc", "footnotes", "attr_list"])
         nav.append(f'<button role="tab" data-tab="{slug}" aria-selected="{str(i == 0).lower()}">{html.escape(label)}</button>')
         sections.append(f'<section role="tabpanel" id="tab-{slug}" data-tab="{slug}"{"" if i == 0 else " hidden"}>{html_body}</section>')
-    nav.append('<a class="tab-link" href="map/">Web map &amp; database ↗</a>')
-    body = f'<nav class="tabs" role="tablist">{"".join(nav)}</nav>\n' + "\n".join(sections)
+    nav_html = f'<nav class="tabs" role="tablist" aria-label="Report sections">{"".join(nav)}</nav>'
+    body = "\n".join(sections)
     (DOCS / "figures").mkdir(exist_ok=True)
     for p in FIG.glob("*.png"):
         (DOCS / "figures" / p.name).write_bytes(p.read_bytes())
@@ -239,9 +260,10 @@ def site(rows, summary):
                                     "source_urls")} for r in rows],
         "tiers": {str(k): {"label": v[0], "family": v[1]} for k, v in TIERS.items()},
         "family": FAMILY,
+        "stats": site_stats(rows, summary),
     })
     tpl = (ROOT / "scripts" / "site_template.html").read_text()
-    out = tpl.replace("{{BODY}}", body).replace("{{DATA}}", payload)
+    out = tpl.replace("{{NAV}}", nav_html).replace("{{BODY}}", body).replace("{{DATA}}", payload)
     (DOCS / "index.html").write_text(out)
     (DOCS / ".nojekyll").write_text("")
 

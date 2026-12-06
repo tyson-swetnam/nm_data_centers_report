@@ -33,6 +33,7 @@ const CARVEOUTS = {
 };
 const LAYERS = {
   fac: { label: 'Data centers (shape = type)', swatch: 'var(--hyperscale)', on: true },
+  abq: { label: 'Albuquerque city limits (R-26-91 area)', swatch: 'var(--policy)', sq: true, on: true },
   cty: { label: 'County / city measures', swatch: 'var(--policy)', sq: true, on: true },
   lines: { label: 'Transmission lines ≥ 69 kV, animated flow', swatch: 'linear-gradient(90deg,#f6d55c,#e4572e,#b33dc6)', line: true, file: 'infra_power_lines.geojson', on: true },
   plants: { label: 'Power plants by source', swatch: '#e8a700', file: 'infra_power_plants.geojson', on: true },
@@ -56,6 +57,7 @@ function readState() {
     layers: list('layers', Object.keys(LAYERS).filter((k) => LAYERS[k].on)),
     f: q.get('f') || '',
     size: q.get('sz') === 'water' ? 'water' : 'power',
+    abq: q.get('abq') === '1',
   };
 }
 let S = readState();
@@ -68,12 +70,14 @@ function writeState() {
   q.set('layers', S.layers.join(','));
   if (S.f) q.set('f', S.f);
   if (S.size === 'water') q.set('sz', 'water');
+  if (S.abq) q.set('abq', '1');
   history.replaceState(null, '', `#/${S.view}?${q}`);
 }
 
 // ------------------------------------------------------------------ data
 let facilities = [];   // plain objects (from GeoJSON first, refreshed from DuckDB)
 let counties = null;
+let abqLimits = null;   // Census place boundary for the City of Albuquerque
 let manifest = null;
 let dbReady = false;
 const infraCache = {};
@@ -83,6 +87,7 @@ async function loadFirstPaint() {
   const fc = await DB.fetchJson('facilities.geojson');
   facilities = fc.features.map((f) => ({ ...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
   counties = await DB.fetchJson('counties.geojson');
+  abqLimits = await DB.fetchJson('abq_city_limits.geojson').catch(() => null);
 }
 
 // Filter → ids. With DuckDB ready the predicate runs as SQL (same WHERE the SQL tab can use);
@@ -90,14 +95,14 @@ async function loadFirstPaint() {
 function whereSQL() {
   const t = S.tiers.length ? S.tiers.join(',') : '-1';
   const st = S.status.map((s) => `'${s.replace(/'/g, "''")}'`).join(',') || "''";
-  return `tier IN (${t}) AND status IN (${st})`;
+  return `tier IN (${t}) AND status IN (${st})${S.abq ? ' AND in_abq' : ''}`;
 }
 async function visibleIds() {
   if (dbReady) {
     const { rows } = await DB.query(`SELECT id FROM facilities WHERE ${whereSQL()}`);
     return new Set(rows.map((r) => r.id));
   }
-  return new Set(facilities.filter((f) => S.tiers.includes(f.tier) && S.status.includes(f.status)).map((f) => f.id));
+  return new Set(facilities.filter((f) => S.tiers.includes(f.tier) && S.status.includes(f.status) && (!S.abq || f.in_abq)).map((f) => f.id));
 }
 function caught() {
   const th = S.mw;
@@ -127,7 +132,7 @@ window.nmdcMap = map;   // handy for debugging in the console
 map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-right');
 map.addControl(new maplibregl.AttributionControl({
   compact: true,
-  customAttribution: 'Data: curated inventory (CC BY 4.0) · infrastructure © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), as rendered by <a href="https://openinframap.org">OpenInfraMap</a> · counties: US Census',
+  customAttribution: 'Data: curated inventory (CC BY 4.0) · infrastructure © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), as rendered by <a href="https://openinframap.org">OpenInfraMap</a> · counties &amp; Albuquerque city limits: US Census',
 }), 'bottom-right');
 
 // Transmission voltage classes (kV) → color. Warm = higher voltage.
@@ -142,7 +147,8 @@ function sizeExpr(mode = S.size) {
   const ramp = mode === 'water'
     ? ['interpolate', ['linear'], ['sqrt', ['get', key]], 0, 0.6, 7.5, 0.95, 15, 1.35, 22, 1.75, 35, 2.4]
     : ['interpolate', ['linear'], ['sqrt', ['get', key]], 0, 0.6, 1, 0.7, 3, 0.85, 10, 1.25, 30, 1.9, 50, 2.4, 84, 3.0];
-  return ['case', ['<', ['get', key], 0], 0.5, ramp];
+  const e = ['case', ['<', ['get', key], 0], 0.5, ramp];
+  return S.abq ? ['*', 1.7, e] : e;   // city-scale view: enlarge so small sites stay legible
 }
 
 function facilityGeoJSON() {
@@ -239,6 +245,23 @@ function addLayers() {
     'fill-color': css('--policy'),
     'fill-opacity': ['match', ['get', 'measure_status'], 'Adopted moratorium', 0.28, 'Adopted (conditions, not moratorium)', 0.12, 'Pending', 0.12, 0] } });
   map.addLayer({ id: 'cty-line', type: 'line', source: 'counties', paint: { 'line-color': css('--text-secondary'), 'line-width': 0.5, 'line-opacity': 0.6 } });
+  if (abqLimits) {
+    map.addSource('abq', { type: 'geojson', data: abqLimits });
+    map.addSource('abq-mask', { type: 'geojson', data: abqMask() });
+    map.addLayer({ id: 'abq-mask', type: 'fill', source: 'abq-mask', paint: {
+      'fill-color': theme() === 'dark' ? '#000000' : '#1b1b2a', 'fill-opacity': 0.32 } });
+    map.addLayer({ id: 'abq-fill', type: 'fill', source: 'abq', paint: { 'fill-color': css('--policy'), 'fill-opacity': 0.1 } });
+    map.addLayer({ id: 'abq-halo', type: 'line', source: 'abq', paint: {
+      'line-color': css('--policy'), 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 4, 11, 9], 'line-opacity': 0.18, 'line-blur': 2 } });
+    map.addLayer({ id: 'abq-line', type: 'line', source: 'abq', paint: {
+      'line-color': css('--policy'), 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.2, 11, 2.6], 'line-dasharray': [3, 1.5] } });
+    map.addSource('abq-pt', { type: 'geojson', data: { type: 'Feature', properties: abqLimits.features[0].properties,
+      geometry: { type: 'Point', coordinates: abqLimits.label_point || [(abqLimits.bbox[0] + abqLimits.bbox[2]) / 2, (abqLimits.bbox[1] + abqLimits.bbox[3]) / 2] } } });
+    map.addLayer({ id: 'abq-label', type: 'symbol', source: 'abq-pt', minzoom: 7.5, layout: {
+      'text-field': ['concat', 'City of Albuquerque\n', ['get', 'measure']], 'text-font': ['Noto Sans Bold'],
+      'text-size': 12, 'symbol-placement': 'point', 'text-allow-overlap': false },
+      paint: { 'text-color': css('--policy'), 'text-halo-color': css('--surface-1'), 'text-halo-width': 1.6 } });
+  }
   map.addSource('osmdc', { type: 'geojson', data: DB.DATA_BASE + 'osm_datacenters.geojson' });
   map.addLayer({ id: 'lyr-osmdc', type: 'circle', source: 'osmdc', paint: {
     'circle-radius': 3, 'circle-color': 'transparent', 'circle-stroke-color': css('--text-secondary'), 'circle-stroke-width': 1.2 } });
@@ -269,6 +292,8 @@ function applyVisibility() {
   const set = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', vis(on));
   for (const id of ['fac', 'fac-ring', 'fac-label']) set(id, S.layers.includes('fac'));
   set('cty-fill', S.layers.includes('cty'));
+  for (const id of ['abq-fill', 'abq-halo', 'abq-line', 'abq-label']) set(id, S.layers.includes('abq') || S.abq);
+  set('abq-mask', S.abq);
   set('lyr-osmdc', S.layers.includes('osmdc'));
   for (const id of ['lyr-lines', 'lyr-lines-glow', 'lyr-lines-flow']) set(id, S.layers.includes('lines'));
   for (const k of ['subs', 'plants', 'pipes', 'tel']) set(`lyr-${k}`, S.layers.includes(k));
@@ -289,6 +314,7 @@ async function refresh() {
   renderThreshold(c);
   renderLegend();
   renderInView(ids);
+  renderAbqSummary(ids);
   writeState();
 }
 
@@ -339,6 +365,7 @@ function showDetails(id) {
       <dt>Operator</dt><dd>${esc(f.operator)}</dd>
       <dt>Location</dt><dd>${esc(f.city)}, ${esc(f.county)} County</dd>
       <dt>Status</dt><dd>${esc(f.status)}</dd>
+      ${f.in_abq ? `<dt>Albuquerque</dt><dd>Inside city limits, so within R-26-91's scope if adopted. ${abqEffect(f)}</dd>` : ''}
       <dt>Power</dt><dd>${f.power_mw != null ? `${fmtMW(f.power_mw)}<br><small>${esc(f.power_basis)}</small>` : 'not published'}</dd>
       ${f.sqft ? `<dt>Floor area</dt><dd>${Number(f.sqft).toLocaleString()} sq ft</dd>` : ''}
       <dt>Why this tier</dt><dd>${esc(f.tier_rationale)}</dd>
@@ -347,6 +374,50 @@ function showDetails(id) {
     </dl>`;
   el.hidden = false;
   el.querySelector('.close').onclick = () => { el.hidden = true; S.f = ''; writeState(); };
+}
+
+// ------------------------------------------------------------------ Albuquerque focus
+// A world-sized polygon with the city limits cut out: dims everything outside Albuquerque.
+function abqMask() {
+  const holes = [];
+  for (const f of abqLimits.features) {
+    const g = f.geometry;
+    const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+    for (const p of polys) holes.push(p[0]);
+  }
+  return { type: 'Feature', geometry: { type: 'Polygon',
+    coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], ...holes] } };
+}
+// How the draft resolution (V3) would treat a facility; see REPORT.md section 6.
+function abqEffect(f) {
+  if (f.status === 'Operational') return 'As an existing operating use it could continue, but not expand or be materially modified, until 1 Jan 2028 (§2(C)(5)).';
+  if (f.status === 'Planned') return 'Not yet built: could proceed only with vested rights (§2(C)(6)).';
+  return 'No new approvals or permits until 1 Jan 2028 (§2(A)).';
+}
+function setAbqFocus(on, animate = true) {
+  S.abq = on;
+  document.body.classList.toggle('abq-focus', on);
+  $('#abq-btn')?.setAttribute('aria-pressed', String(on));
+  const sw = $('#abq-switch'); if (sw) sw.checked = on;
+  const opts = { padding: { top: 40, bottom: 40, left: 40, right: 40 }, duration: animate ? 1600 : 0, essential: true };
+  if (on && abqLimits?.bbox) map.fitBounds([[abqLimits.bbox[0], abqLimits.bbox[1]], [abqLimits.bbox[2], abqLimits.bbox[3]]], opts);
+  else if (!on && animate) map.flyTo({ center: [-106.1, 34.4], zoom: 5.9, duration: opts.duration });
+  applyVisibility();
+  applySize();
+  refresh();
+}
+function renderAbqSummary(ids) {
+  const el = $('#abq-summary'); if (!el) return;
+  if (!S.abq) { el.innerHTML = ''; return; }
+  const list = facilities.filter((f) => f.in_abq && ids.has(f.id)).sort((a, z) => a.tier - z.tier || (z.power_mw ?? -1) - (a.power_mw ?? -1));
+  const pub = list.filter((f) => f.power_mw != null);
+  const mw = pub.reduce((s, f) => s + f.power_mw, 0);
+  const byTier = Object.keys(TIERS).map((t) => [t, list.filter((f) => f.tier === +t)]).filter(([, l]) => l.length);
+  el.innerHTML = `<p><b>${list.length}</b> inventory facilities inside the city's ${abqLimits?.features[0].properties.land_sq_mi ?? ''} sq mi.
+      Published power: <b>${mw.toLocaleString(undefined, { maximumFractionDigits: 1 })} MW</b> across ${pub.length} of them; the rest publish no figure.</p>
+    ${byTier.map(([t, l]) => `<div class="abq-tier"><span class="swatch" style="background:var(--${TIERS[t].family})"></span><b>T${t}</b> ${esc(TIERS[t].label)}
+      <ul>${l.map((f) => `<li><a href="#" data-goto="${f.id}">${esc(f.short_name)}</a> · ${f.power_mw != null ? fmtMW(f.power_mw) : '<small>MW n/p</small>'}${f.status !== 'Operational' ? ` <small>(${esc(f.status.toLowerCase())})</small>` : ''}</li>`).join('')}</ul></div>`).join('')}
+    <p class="hint">R-26-91 (draft V3) has no MW threshold: every facility above falls within its definition unless it is an accessory server room. Operating sites may continue without expanding; Sandia (Kirtland AFB) is outside the city limits. <a href="../#6-albuquerque-specifically">Read the analysis ↗</a></p>`;
 }
 
 // ------------------------------------------------------------------ sidebar
@@ -385,6 +456,8 @@ document.addEventListener('change', async (e) => {
     S.co = [...document.querySelectorAll('[data-co]:checked')].map((x) => x.dataset.co); refresh();
   }
 });
+$('#abq-switch').addEventListener('change', (e) => setAbqFocus(e.target.checked));
+$('#abq-btn').addEventListener('click', () => setAbqFocus(!S.abq));
 $('#mw').addEventListener('input', (e) => {
   S.mw = MW_STEPS[+e.target.value]; $('#mw-val').textContent = S.mw ? `≥ ${S.mw} MW` : 'off'; refresh();
 });
@@ -443,7 +516,7 @@ function renderLegend() {
     .map(([k, l]) => `<div class="row">${legendIcon(`s${k}${theme()}`, Icons.substationIcon(k, ink))}${l}</div>`).join('');
   $('#legend').innerHTML = `<details ${legendOpen ? 'open' : ''}><summary>Legend</summary>
     ${S.layers.includes('fac') ? `<h4>Data centers</h4>${dc}
-      <div class="row">${legendIcon(`dch${theme()}`, Icons.dataCenterIcon(1, css('--hyperscale'), false))}Hollow = not yet operating</div>
+      <div class="row">${legendIcon(`dch${theme()}`, Icons.dataCenterIcon(1, css('--hyperscale'), false))}Dashed outline = not yet operating</div>
       <div class="hint">${sizeNote}</div>
       ${S.mw ? '<div class="row"><span class="swatch" style="background:transparent;border:2.5px solid var(--text-primary)"></span>Caught by threshold</div>' : ''}` : ''}
     ${S.layers.includes('lines') ? `<h4>Transmission</h4>${kv}
@@ -567,6 +640,7 @@ SELECT * FROM read_parquet('${base}parquet/facilities.parquet');</code></pre>
     $('#db-status').textContent = `Could not load map data: ${err.message}`; console.error(err); return;
   }
   if (map.isStyleLoaded()) addLayers();
+  if (S.abq) setAbqFocus(true, false);
   if (S.f) showDetails(S.f);
   $('#db-status').textContent = 'Map ready · starting DuckDB…';
   dbReady = await DB.init(manifest);

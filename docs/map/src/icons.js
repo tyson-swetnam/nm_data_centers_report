@@ -1,13 +1,19 @@
 // Canvas-drawn map icons. They are registered with map.addImage and reused as
 // <img> data URLs in the legend, so the map and the legend always match.
-// Drawn at 64 px and registered with pixelRatio 2, so icon-size 1 = 32 CSS px.
+// Drawing uses a 64-unit coordinate space rendered at SCALE× (256 px). Registered at
+// pixelRatio 2*SCALE, icon-size 1 = 32 CSS px, and even the largest facility icons
+// (icon-size 3 on a 2× display) are downsampled, never upscaled, so edges stay crisp.
 
 const PX = 64;
+const SCALE = 4;
 
 function canvas() {
   const c = document.createElement('canvas');
-  c.width = c.height = PX;
-  return [c, c.getContext('2d')];
+  c.width = c.height = PX * SCALE;
+  const ctx = c.getContext('2d');
+  ctx.scale(SCALE, SCALE);
+  ctx.imageSmoothingQuality = 'high';
+  return [c, ctx];
 }
 
 function poly(ctx, n, r, rot = -Math.PI / 2, cx = PX / 2, cy = PX / 2) {
@@ -19,42 +25,45 @@ function poly(ctx, n, r, rot = -Math.PI / 2, cx = PX / 2, cy = PX / 2) {
   ctx.closePath();
 }
 
-function star(ctx, r1, r2, n = 5) {
-  ctx.beginPath();
-  for (let i = 0; i < n * 2; i++) {
-    const r = i % 2 ? r2 : r1;
-    const a = -Math.PI / 2 + (i * Math.PI) / n;
-    ctx[i ? 'lineTo' : 'moveTo'](PX / 2 + r * Math.cos(a), PX / 2 + r * Math.sin(a));
-  }
-  ctx.closePath();
-}
-
 // ---------------------------------------------------------------- data centers
-// One shape per tier; the tier's family sets the color. A hollow icon marks a facility
-// that is not yet operating (planned, under construction, paused or withdrawn).
+// One silhouette per tier (all with rounded corners), filled with the tier family's
+// color and carrying a white server-rack glyph. A dashed outline with a white fill marks
+// a facility that is not yet operating (planned, under construction, paused or withdrawn).
 export const DC_SHAPES = {
-  1: { name: 'hexagon', path: (x) => poly(x, 6, 27, 0) },
-  2: { name: 'square', path: (x) => { x.beginPath(); x.roundRect(10, 10, 44, 44, 6); } },
-  3: { name: 'diamond', path: (x) => poly(x, 4, 28) },
-  4: { name: 'star', path: (x) => star(x, 29, 13) },
-  5: { name: 'triangle', path: (x) => poly(x, 3, 28, -Math.PI / 2, 32, 36) },
+  1: { name: 'hexagon', path: (x) => poly(x, 6, 25, 0) },
+  2: { name: 'rounded square', path: (x) => { x.beginPath(); x.roundRect(11, 11, 42, 42, 9); } },
+  3: { name: 'diamond', path: (x) => poly(x, 4, 25) },
+  4: { name: 'octagon', path: (x) => poly(x, 8, 24, Math.PI / 8) },
+  5: { name: 'circle', path: (x) => { x.beginPath(); x.arc(32, 32, 22, 0, 2 * Math.PI); } },
 };
+
+function rack(x, color, led, small) {
+  // three stacked server units with a status LED on each
+  const w = small ? 17 : 20, h = small ? 4.2 : 5, gap = small ? 2.4 : 2.8;
+  const x0 = 32 - w / 2, y0 = 32 - (3 * h + 2 * gap) / 2;
+  for (let i = 0; i < 3; i++) {
+    const y = y0 + i * (h + gap);
+    x.fillStyle = color; x.beginPath(); x.roundRect(x0, y, w, h, 1.6); x.fill();
+    x.fillStyle = led; x.beginPath(); x.arc(x0 + w - 3.2, y + h / 2, 1.05, 0, 2 * Math.PI); x.fill();
+  }
+}
 
 export function dataCenterIcon(tier, color, solid, ring = '#ffffff') {
   const [c, x] = canvas();
-  DC_SHAPES[tier].path(x);
+  const shape = DC_SHAPES[tier].path;
+  const small = tier === 3;          // the diamond's interior is narrower
   x.lineJoin = 'round';
+  // soft drop shadow under the silhouette
+  x.save();
+  x.shadowColor = 'rgba(0,0,0,0.28)'; x.shadowBlur = 3.5 * SCALE; x.shadowOffsetY = 1.2 * SCALE;
+  shape(x); x.fillStyle = solid ? color : ring; x.fill();
+  x.restore();
   if (solid) {
-    x.fillStyle = color; x.fill();
-    x.lineWidth = 4; x.strokeStyle = ring; x.stroke();
+    shape(x); x.lineWidth = 2.6; x.strokeStyle = ring; x.stroke();
+    rack(x, 'rgba(255,255,255,0.96)', color, small);
   } else {
-    x.fillStyle = ring; x.globalAlpha = 0.75; x.fill(); x.globalAlpha = 1;
-    x.lineWidth = 5; x.strokeStyle = color; x.stroke();
-  }
-  // a small "server rack" glyph so the icon reads as a data center at large sizes
-  if (solid) {
-    x.fillStyle = 'rgba(255,255,255,0.9)';
-    for (let i = 0; i < 3; i++) x.fillRect(24, 22 + i * 8, 16, 4);
+    shape(x); x.lineWidth = 3.4; x.strokeStyle = color; x.setLineDash([5, 3]); x.stroke(); x.setLineDash([]);
+    x.globalAlpha = 0.85; rack(x, color, ring, small); x.globalAlpha = 1;
   }
   return c;
 }
@@ -166,6 +175,6 @@ export function telecomIcon(ink = '#3a3a3a') {
 
 export function register(map, id, cnv) {
   if (map.hasImage(id)) map.removeImage(id);
-  const img = cnv.getContext('2d').getImageData(0, 0, PX, PX);
-  map.addImage(id, img, { pixelRatio: 2 });
+  const img = cnv.getContext('2d').getImageData(0, 0, cnv.width, cnv.height);
+  map.addImage(id, img, { pixelRatio: 2 * SCALE });
 }

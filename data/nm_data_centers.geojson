@@ -692,12 +692,12 @@
     "city": "Albuquerque",
     "county": "Bernalillo",
     "status": "Operational",
-    "power_mw": 0.27,
-    "power_basis": "UPS capacity (270 kVA)",
+    "power_mw": 0.75,
+    "power_basis": "building transformer rating (750 kVA); current peak load about 0.45 MW, beyond the 270 kVA UPS",
     "sqft": "1200",
     "tier": 5,
     "tier_rationale": "University research HPC",
-    "notes": "Clusters Easley and Hopper; 100 Gbps to ESnet via the Albuquerque GigaPoP. Location approximate.",
+    "notes": "University research HPC. Clusters Easley and Hopper; 100 Gbps to ESnet via the Albuquerque GigaPoP. Transformer rating and peak load provided by UNM (December 2026); the published facilities page lists the 270 kVA UPS. Location approximate.",
     "source_urls": "https://carc.unm.edu/about-carc/facilities-description.html"
    }
   },

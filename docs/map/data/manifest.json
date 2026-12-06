@@ -2,13 +2,13 @@
  "title": "New Mexico data centers: typology inventory",
  "data_as_of": "2026-12-06",
  "built": "2026-12-06",
- "license": "CC BY 4.0 (curated inventory); ODbL, (c) OpenStreetMap contributors (osm_features, infra_*); public domain (counties, US Census)",
+ "license": "CC BY 4.0 (curated inventory); ODbL, (c) OpenStreetMap contributors (osm_features, infra_*); public domain (counties, city_limits; US Census)",
  "tables": [
   {
    "table": "facilities",
    "rows": 33,
    "file": "parquet/facilities.parquet",
-   "sha256": "c1ca15eff4f5b0830d25b381ec514dd01f0b7ec5a196a8a937de7abd2d8c473f"
+   "sha256": "9f74f73cafaa09fb92af33d458030180a0500fc72c17597a2db905fcbea2e197"
   },
   {
    "table": "local_measures",
@@ -21,6 +21,12 @@
    "rows": 33,
    "file": "parquet/counties.parquet",
    "sha256": "acbede2030bef9527aac4e7be055fa6dcb6712972f31a7be8f55db4644df9ce1"
+  },
+  {
+   "table": "city_limits",
+   "rows": 1,
+   "file": "parquet/city_limits.parquet",
+   "sha256": "cf96fea4adaa1825a6a2deb7be522a253ecd5645ec53a3adb069a070d77be5ef"
   },
   {
    "table": "osm_features",
@@ -68,11 +74,23 @@
    "table": "infra_power_lines",
    "rows": 2568,
    "file": "parquet/infra_power_lines.parquet",
-   "sha256": "fa2b01c3e5430ef9412f248b43f441da36638d4748edefc2c7c9f1343339ffa0"
+   "sha256": "a891694169817239f5b04d6472148b91fe3f0559f169b5f065f665d1e2e4a803"
+  },
+  {
+   "table": "infra_pipelines",
+   "rows": 2228,
+   "file": "parquet/infra_pipelines.parquet",
+   "sha256": "b07a778748d002e29291b55c2b843d25d7927ce26c57b919131463b747917568"
+  },
+  {
+   "table": "infra_telecom",
+   "rows": 115,
+   "file": "parquet/infra_telecom.parquet",
+   "sha256": "ce90a40ae1e74d29326797f80e4ee7b172491b2b4dfcfbe2ef979abde6deaac2"
   }
  ],
  "duckdb": {
   "file": "nm_data_centers.duckdb",
-  "sha256": "ecd83ffb38b01a6746adebeb71c9cac8946a49bbed6b5392d0b59e2f138fbba7"
+  "sha256": "7c4a64fd70f79fa72d068e3238772939a9cdc516353a0cea3fb576c477a74b5f"
  }
 }

@@ -90,7 +90,7 @@ THRESHOLDS = [  # (label, mw, precedent, source)
     ("≥ 100 MW", 100, "Georgia PSC large-load rule (2025)", "https://www.prc.nm.gov/wp-content/uploads/2026/08/Large-Load-Policy-Technical-Analysis-Survey-v-3.0.pdf"),
 ]
 
-TABLES = ["facilities", "local_measures", "counties", "osm_features",
+TABLES = ["facilities", "local_measures", "counties", "city_limits", "osm_features",
           "grid_context", "water_comparison", "thresholds", "tiers"]
 # OpenStreetMap energy/telecom infrastructure: the data OpenInfraMap renders.
 # Fetched by scripts/fetch_osm_infra.py; a layer is skipped if its raw file is missing.
@@ -243,14 +243,28 @@ def load_infra(con) -> list[str]:
                 P(x).get("substance") or P(x).get("type"), P(x).get("voltage_kv"), P(x).get("circuits"),
                 P(x).get("flow_basis"), P(x).get("gen_km"), json.dumps(g(x))] for x in feats])
             extra = "voltage_kv, circuits, flow_basis, gen_km," if table == "infra_power_lines" else "kind AS substance,"
+            # Clipping to the state boundary can reverse or split a line, so every clipped
+            # part is re-oriented to run the same way as the (flow-oriented) original:
+            # its start must lie before its end along the original line.
             con.sql(f"""CREATE TABLE lake.{table} AS
                 WITH nm AS (SELECT {nm} AS g),
-                     c AS (SELECT l.*, ST_SimplifyPreserveTopology(ST_Intersection(ST_GeomFromGeoJSON(gj), nm.g), 0.0003) AS geom
-                           FROM _l l, nm WHERE ST_Intersects(ST_GeomFromGeoJSON(gj), nm.g))
+                     c AS (SELECT l.*, ST_GeomFromGeoJSON(gj) AS o,
+                                  ST_SimplifyPreserveTopology(ST_Intersection(ST_GeomFromGeoJSON(gj), nm.g), 0.0003) AS clipped
+                           FROM _l l, nm WHERE ST_Intersects(ST_GeomFromGeoJSON(gj), nm.g)),
+                     parts AS (SELECT c.* EXCLUDE (clipped), unnest(ST_Dump(clipped)).geom AS part FROM c),
+                     fixed AS (SELECT * EXCLUDE (part),
+                                      CASE WHEN ST_LineLocatePoint(o, ST_StartPoint(part)) > ST_LineLocatePoint(o, ST_EndPoint(part))
+                                           THEN ST_Reverse(part) ELSE part END AS part
+                               FROM parts WHERE ST_GeometryType(part) = 'LINESTRING' AND NOT ST_IsEmpty(part)),
+                     g AS (SELECT osm_id, any_value(name) AS name, any_value(operator) AS operator,
+                                  any_value(kind) AS kind, any_value(voltage_kv) AS voltage_kv, any_value(circuits) AS circuits,
+                                  any_value(flow_basis) AS flow_basis, any_value(gen_km) AS gen_km,
+                                  CASE WHEN count(*) = 1 THEN any_value(part) ELSE ST_Collect(list(part)) END AS geom
+                           FROM fixed GROUP BY osm_id)
                 SELECT osm_id, name, operator, {extra}
                        round(ST_Length_Spheroid(geom) / 1000, 2) AS length_km,
                        ST_AsGeoJSON(geom) AS geojson
-                FROM c WHERE NOT ST_IsEmpty(geom)""")
+                FROM g""")
             con.sql("DROP TABLE _l")
         loaded.append(table)
     return loaded
@@ -302,6 +316,20 @@ def load(con):
         FROM ST_Read('/vsizip/{shp}/cb_2024_us_county_20m.shp')
         WHERE STATEFP = '35' ORDER BY GEOID""")
 
+    # Albuquerque city limits (US Census cartographic boundary, place GEOID 3502000): the area
+    # R-26-91 would govern. facilities.in_abq flags inventory points inside it; facility
+    # coordinates are approximate, so the flag is indicative near the boundary.
+    plc = ROOT / "data" / "raw" / "census" / "cb_2024_35_place_500k.zip"
+    con.sql(f"""CREATE TABLE lake.city_limits AS
+        SELECT GEOID AS place_geoid, NAMELSAD AS name, 'R-26-91 (pending)' AS measure,
+               round(ALAND / 2589988.11, 1) AS land_sq_mi,
+               ST_AsGeoJSON(geom) AS geojson,
+               ST_YMin(geom) AS south, ST_XMin(geom) AS west, ST_YMax(geom) AS north, ST_XMax(geom) AS east
+        FROM ST_Read('/vsizip/{plc}/cb_2024_35_place_500k.shp') WHERE GEOID = '3502000'""")
+    con.sql("ALTER TABLE lake.facilities ADD COLUMN in_abq BOOLEAN")
+    con.sql("""UPDATE lake.facilities SET in_abq = ST_Contains(
+                 (SELECT ST_GeomFromGeoJSON(geojson) FROM lake.city_limits), ST_Point(lon, lat))""")
+
     osm = json.loads((ROOT / "data" / "raw" / "osm_nm.geojson").read_text())
     con.sql("""CREATE TABLE lake.osm_features (osm_id VARCHAR, name VARCHAR, operator VARCHAR,
         city VARCHAR, lat DOUBLE, lon DOUBLE, tags_json VARCHAR)""")
@@ -338,6 +366,8 @@ def qa(con):
     n = scalar(con, "SELECT count(*) FROM lake.facilities WHERE lat NOT BETWEEN 31.3 AND 37.1 OR lon NOT BETWEEN -109.1 AND -103.0")
     if n:
         errs.append(f"{n} facilities outside the NM bounding box")
+    if scalar(con, "SELECT count(*) FROM lake.city_limits") != 1:
+        errs.append("Albuquerque city limits missing")
     if scalar(con, "SELECT count(*) FROM lake.counties") != 33:
         errs.append("expected 33 NM counties")
     n = scalar(con, "SELECT count(*) FROM lake.local_measures m LEFT JOIN lake.counties c USING (county_fips) WHERE c.county_fips IS NULL")
@@ -366,7 +396,7 @@ def export(con):
     PQ.mkdir(parents=True)
     manifest = {"title": "New Mexico data centers: typology inventory", "data_as_of": "2026-12-06",
                 "built": date.today().isoformat(),
-                "license": "CC BY 4.0 (curated inventory); ODbL, (c) OpenStreetMap contributors (osm_features, infra_*); public domain (counties, US Census)",
+                "license": "CC BY 4.0 (curated inventory); ODbL, (c) OpenStreetMap contributors (osm_features, infra_*); public domain (counties, city_limits; US Census)",
                 "tables": []}
     for t in TABLES:
         p = PQ / f"{t}.parquet"
@@ -403,6 +433,15 @@ def export(con):
                               "threshold": th, "duration": du, "adopted": ad}}
               for f, n, g, j, s, th, du, ad in cty]
     (OUT / "counties.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": cfeats}))
+    name, measure, sq_mi, g, s, w, n_, e = con.sql("SELECT name, measure, land_sq_mi, geojson, south, west, north, east FROM lake.city_limits").fetchall()[0]
+    lx, ly = con.sql("""SELECT ST_X(p), ST_Y(p) FROM (
+        SELECT ST_PointOnSurface(d.geom) AS p, ST_Area(d.geom) AS a
+        FROM (SELECT unnest(ST_Dump(ST_GeomFromGeoJSON(geojson))) AS d FROM lake.city_limits) ORDER BY a DESC LIMIT 1)""").fetchall()[0]
+    (OUT / "abq_city_limits.geojson").write_text(json.dumps({"type": "FeatureCollection", "bbox": [w, s, e, n_],
+        "label_point": [round(lx, 5), round(ly, 5)],
+        "attribution": "US Census Bureau, 2024 cartographic boundary (public domain)",
+        "features": [{"type": "Feature", "geometry": json.loads(g),
+                      "properties": {"name": name, "measure": measure, "land_sq_mi": sq_mi}}]}, separators=(",", ":")))
     write_points(con, "SELECT osm_id, name, operator, lat, lon FROM lake.osm_features", "osm_datacenters.geojson")
     for t in [x for x in TABLES if x.startswith("infra_")]:
         cols = [d[0] for d in con.sql(f"SELECT * FROM lake.{t} LIMIT 0").description]

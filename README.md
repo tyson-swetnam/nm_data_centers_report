@@ -22,7 +22,7 @@ It then shows which facilities each definitional threshold (1 to 100 MW, plus ca
 
 `docs/map/` is a static site with no build step. It uses MapLibre GL, the OpenFreeMap basemap and DuckDB-Wasm. The design draws on [yesid-dev/transit](https://github.com/yesid-dev/transit) (filters kept in the URL, details side panel, in-view list, SQL explorer), without its Cloudflare Workers backend:
 
-- **Facilities by tier:** a distinct icon shape for each tier (hexagon T1, square T2, diamond T3, star T4, triangle T5), hollow if not yet operating. A toggle sizes the icons by published **power (MW)** or **water (AF/yr)**, and each record lists its sources.
+- **Facilities by tier:** a distinct icon silhouette for each tier (hexagon T1, rounded square T2, diamond T3, octagon T4, circle T5) with a server-rack glyph, drawn at 4× resolution so it stays sharp when enlarged; a dashed outline marks facilities not yet operating. A toggle sizes the icons by published **power (MW)** or **water (AF/yr)**, and each record lists its sources.
 - **County and city measures:** moratoria, conditions and pending resolutions
 - **Energy and telecom infrastructure from OpenStreetMap,** the data [OpenInfraMap](https://openinframap.org) renders:
   - **Transmission lines (69 kV and above):** colored by voltage, with animated dashes showing the *inferred* direction from generation toward load. `build_lake.py` estimates the direction by running a shortest-path search outward from mapped power plants through the line network. It is illustrative, not metered flow.
