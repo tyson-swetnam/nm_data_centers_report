@@ -415,6 +415,8 @@ function renderAbqSummary(ids) {
   const byTier = Object.keys(TIERS).map((t) => [t, list.filter((f) => f.tier === +t)]).filter(([, l]) => l.length);
   el.innerHTML = `<p><b>${list.length}</b> inventory facilities inside the city's ${abqLimits?.features[0].properties.land_sq_mi ?? ''} sq mi.
       Published power: <b>${mw.toLocaleString(undefined, { maximumFractionDigits: 1 })} MW</b> across ${pub.length} of them; the rest publish no figure.</p>
+    ${(() => { const op = pub.filter((f) => f.status === 'Operational').reduce((x, f) => x + f.power_mw, 0);
+      return op ? `<p>Operating capacity ${op.toLocaleString(undefined, { maximumFractionDigits: 1 })} MW → illustratively <b>${Math.round(op * 8.76 * 0.5)}–${Math.round(op * 8.76 * 0.7)} GWh/yr</b> at 50–70% average load (≈${(op * 8.76 * 0.6 / 30296 * 100).toFixed(1)}% of NM retail sales). Metered use is not published.</p>` : ''; })()}
     ${byTier.map(([t, l]) => `<div class="abq-tier"><span class="swatch" style="background:var(--${TIERS[t].family})"></span><b>T${t}</b> ${esc(TIERS[t].label)}
       <ul>${l.map((f) => `<li><a href="#" data-goto="${f.id}">${esc(f.short_name)}</a> · ${f.power_mw != null ? fmtMW(f.power_mw) : '<small>MW n/p</small>'}${f.status !== 'Operational' ? ` <small>(${esc(f.status.toLowerCase())})</small>` : ''}</li>`).join('')}</ul></div>`).join('')}
     <p class="hint">R-26-91 (draft V3) has no MW threshold: every facility above falls within its definition unless it is an accessory server room. Operating sites may continue without expanding; Sandia (Kirtland AFB) is outside the city limits. <a href="../#6-albuquerque-specifically">Read the analysis ↗</a></p>`;

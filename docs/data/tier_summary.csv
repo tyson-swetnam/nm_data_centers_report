@@ -1,6 +1,6 @@
 tier,tier_label,family,facilities,operational,pipeline,with_published_mw,operational_mw,pipeline_mw,max_mw
 1,Hyperscale / AI campus,hyperscale,10,1,7,7,0,12400.8,7000.0
 2,Commercial colocation & enterprise,commercial,5,2,2,5,14.6,65.0,55.0
-3,"Telecom, carrier hotel & network edge",commercial,8,8,0,0,0,0,0
+3,"Telecom, carrier hotel & network edge",commercial,8,8,0,1,3.0,0,3.0
 4,DOE / NNSA national laboratory HPC,public,4,3,1,3,94.0,100.0,100.0
 5,"Academic, tribal & government IT / HPC",public,6,6,0,2,1.0,0,0.75

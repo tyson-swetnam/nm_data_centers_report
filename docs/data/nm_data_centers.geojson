@@ -47,8 +47,8 @@
     "sqft": "",
     "tier": 1,
     "tier_rationale": "Hyperscale cloud/AI campus (~750 acres, 7+ buildings) with AI expansion under construction",
-    "notes": "Meta publishes no MW figure; third-party estimates range ~87\u2013400 MW. PNM contracted 290 MW solar + 268 MW storage for 'ongoing expansion load' (PRC Case 25-00048-UT). Permitted water use 163 M gal/yr (HCN).",
-    "source_urls": "https://www.pnm.com/documents/d/pnm.com/2-executive-summary; https://www.news-bulletin.com/news/los-lunas-meta-data-center-introduces-expansion-dedicated-to-artificial-intelligence/331733; https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/"
+    "notes": "Meta publishes no MW figure; third-party estimates range ~87\u2013400 MW. PNM contracted 290 MW solar + 268 MW storage for 'ongoing expansion load' (PRC Case 25-00048-UT). Permitted water use 163 M gal/yr (HCN). Electrical contractor PASE reports that the buildings it worked on (over 1.5 M sq ft) 'utilize 120+ MW' (Jan 2025); an investment blog cites ~3.8 M sq ft in eight buildings at ~40 MW each (Mar 2026). Neither is a Meta disclosure.",
+    "source_urls": "https://www.pnm.com/documents/d/pnm.com/2-executive-summary; https://www.news-bulletin.com/news/los-lunas-meta-data-center-introduces-expansion-dedicated-to-artificial-intelligence/331733; https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/; https://www.pase.com/news/pase-celebrates-completion-of-new-mexico-meta-data-centers/; https://www.mmcginvest.com/post/the-desert-becomes-a-data-center-meta-s-3-3-billion-bet-on-los-lunas-new-mexico"
    }
   },
   {
@@ -343,12 +343,12 @@
     "county": "Bernalillo",
     "status": "Operational",
     "power_mw": 8.6,
-    "power_basis": "utility service capacity (1.8 MW UPS)",
+    "power_basis": "utility service capacity (UPS 1.8 MW; generators 5 MW)",
     "sqft": "12921",
     "tier": 2,
     "tier_rationale": "Downtown multi-tenant colocation",
-    "notes": "12 networks on PeeringDB.",
-    "source_urls": "https://csquare.com/data-centers/albuquerque; https://www.peeringdb.com/fac/4047"
+    "notes": "400 Tijeras Ave NW (ABQ1-A and ABQ1-B). 12,921 sq ft raised floor. A third-party listing (datacenterhawk) gives 1,868 kW critical power for both halves. 12 networks on PeeringDB.",
+    "source_urls": "https://csquare.com/data-centers/albuquerque; https://www.peeringdb.com/fac/4047; https://brightlio.com/albuquerque-data-center-colocation/; https://www.datacenterhawk.com/marketplace/providers/centersquare/400-tijeras-avenue-nw/abq1-a-b"
    }
   },
   {
@@ -394,10 +394,10 @@
     "status": "Operational",
     "power_mw": null,
     "power_basis": "",
-    "sqft": "",
+    "sqft": "225000",
     "tier": 3,
     "tier_rationale": "Main NM carrier hotel: ~20 networks, ABQIX and UNM's Albuquerque GigaPoP",
-    "notes": "Building is 225,000 sq ft mixed-use; colocation floor area and MW not published.",
+    "notes": "H5 lists '225,000 SF of colocation space across two facilities', 2N UPS and 48-hour diesel backup, but no MW figure. Third-party listings cite figures from 1.5 to 20 MW that could not be confirmed, so none is used here.",
     "source_urls": "https://h5datacenters.com/albuquerque-data-center.html; https://www.peeringdb.com/fac/5092; https://abqg.unm.edu/"
    }
   },
@@ -422,7 +422,7 @@
     "sqft": "",
     "tier": 3,
     "tier_rationale": "Local colocation and ABQIX exchange point (since 1984)",
-    "notes": "Total MW not published.",
+    "notes": "725 6th St NW. Operator publishes no MW. A third-party listing (datacenterhawk) gives 600 kW of planned colocation capacity in ~60,000 sq ft; another lists 1 MW 'fully built-out'. Neither is confirmed by the operator.",
     "source_urls": "https://www.osogrande.com/; https://www.peeringdb.com/ix/3322"
    }
   },
@@ -442,13 +442,13 @@
     "city": "Albuquerque",
     "county": "Bernalillo",
     "status": "Operational",
-    "power_mw": null,
-    "power_basis": "",
+    "power_mw": 3.0,
+    "power_basis": "available capacity stated by operator ('over 3MW available')",
     "sqft": "",
     "tier": 3,
     "tier_rationale": "Small colocation and ABQIX exchange point",
-    "notes": "",
-    "source_urls": "https://www.bigbyte.cc/; https://www.peeringdb.com/fac/8736"
+    "notes": "123 Central Ave NW. Over 200 W/sq ft; every space includes at least 2.4 kW.",
+    "source_urls": "https://www.bigbyte.cc/; https://www.peeringdb.com/fac/8736; https://www.bigbyte.cc/copy-of-connectivity"
    }
   },
   {
@@ -472,8 +472,8 @@
     "sqft": "",
     "tier": 3,
     "tier_rationale": "Local ISP / hosting facility",
-    "notes": "",
-    "source_urls": "https://www.peeringdb.com/fac/8874; https://www.openstreetmap.org/node/1825907839"
+    "notes": "Regional ISP offering colocated servers; company address 5021 Indian School Rd NE, Suite 600. Facility MW not published.",
+    "source_urls": "https://www.peeringdb.com/fac/8874; https://www.openstreetmap.org/node/1825907839; https://www.swcp.com/"
    }
   },
   {
