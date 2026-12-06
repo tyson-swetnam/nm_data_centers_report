@@ -1,0 +1,78 @@
+{
+ "title": "New Mexico data centers: typology inventory",
+ "data_as_of": "2026-12-06",
+ "built": "2026-12-06",
+ "license": "CC BY 4.0 (curated inventory); ODbL, (c) OpenStreetMap contributors (osm_features, infra_*); public domain (counties, US Census)",
+ "tables": [
+  {
+   "table": "facilities",
+   "rows": 33,
+   "file": "parquet/facilities.parquet",
+   "sha256": "c1ca15eff4f5b0830d25b381ec514dd01f0b7ec5a196a8a937de7abd2d8c473f"
+  },
+  {
+   "table": "local_measures",
+   "rows": 9,
+   "file": "parquet/local_measures.parquet",
+   "sha256": "f4d5a38343e1fa36a7f6f00562f993d110f57867295b96a207394c37714a7961"
+  },
+  {
+   "table": "counties",
+   "rows": 33,
+   "file": "parquet/counties.parquet",
+   "sha256": "acbede2030bef9527aac4e7be055fa6dcb6712972f31a7be8f55db4644df9ce1"
+  },
+  {
+   "table": "osm_features",
+   "rows": 18,
+   "file": "parquet/osm_features.parquet",
+   "sha256": "cdac19b2ee6dc38284c48e5cea6ce3371e10d9d1ef4002dc85c6a406cdcc9302"
+  },
+  {
+   "table": "grid_context",
+   "rows": 7,
+   "file": "parquet/grid_context.parquet",
+   "sha256": "a98a03860ad1b7dfac150aca5232f8963241a30b681256b3a6ed43562668128b"
+  },
+  {
+   "table": "water_comparison",
+   "rows": 19,
+   "file": "parquet/water_comparison.parquet",
+   "sha256": "c50cba709d60f67399276ba8f2482776c5a80b5676e261bc5b951ef3022692ca"
+  },
+  {
+   "table": "thresholds",
+   "rows": 6,
+   "file": "parquet/thresholds.parquet",
+   "sha256": "9a4afd147d25191166c8c4f74003fed2760b3c6d882c3b4fab5de0213ca56dc1"
+  },
+  {
+   "table": "tiers",
+   "rows": 5,
+   "file": "parquet/tiers.parquet",
+   "sha256": "64114d32aca272b3b33528a712e3414c34ceb826b3b414e71749df676bf876a0"
+  },
+  {
+   "table": "infra_power_plants",
+   "rows": 216,
+   "file": "parquet/infra_power_plants.parquet",
+   "sha256": "cc3ddcc771d80ead8682e61d6825c815b6c083ba14dcd0c546604ed1f1c74371"
+  },
+  {
+   "table": "infra_substations",
+   "rows": 859,
+   "file": "parquet/infra_substations.parquet",
+   "sha256": "fe9ce8a0fb07e5d16cbe7159d51dd53a163accc77566c8504273ac5e398b94bd"
+  },
+  {
+   "table": "infra_power_lines",
+   "rows": 2568,
+   "file": "parquet/infra_power_lines.parquet",
+   "sha256": "fa2b01c3e5430ef9412f248b43f441da36638d4748edefc2c7c9f1343339ffa0"
+  }
+ ],
+ "duckdb": {
+  "file": "nm_data_centers.duckdb",
+  "sha256": "e92b1a18c85763406087c8bcd151114ec1ee0c6b6bc3906cd1314df698e58c06"
+ }
+}

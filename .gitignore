@@ -1,0 +1,11 @@
+# DuckLake store of record (rebuilt by scripts/build_lake.py; published to CyVerse)
+db/
+# MESA publish staging
+.mesa_publish/
+.mesa_publish_avus.json
+# Python / OS
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+data/raw/osm_infra/_tiles/

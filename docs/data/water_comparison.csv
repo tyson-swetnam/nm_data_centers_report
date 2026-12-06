@@ -1,0 +1,20 @@
+user,short,group,scope,measure,acre_feet,land_acres,basis,source_url
+"Google Project Rancho, two buildings in operation",Google Rancho (max),hyperscale,facility,maximum operating use,56,1890,up to 28 AF/yr per building,https://www.abqjournal.com/news/lea-county-approves-130-billion-google-data-center-deal/3166583
+"LANL data-center cooling, FY2023",LANL DC cooling '23,lab,data-center share of site,consumption,230,,~25% of LANL's 300 M gal (FY2023),https://www.osti.gov/servlets/purl/2433993
+"LANL new supercomputing complex, evaporative cooling",LANL new complex (max),lab,facility,maximum (draft SWEIS),497,,162 M gal/yr maximum,https://www.energy.gov/sites/default/files/2025-02/expanded-operations-eis-0552-lanl-site-wide-2025-02.pdf
+"Meta Los Lunas, permitted",Meta Los Lunas,hyperscale,facility,permitted,500,750,163 M gal/yr permitted,https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/
+"LANL site-wide, FY2023",LANL site '23,lab,whole site,consumption,921,,300 M gal (FY2023),https://www.osti.gov/servlets/purl/2433993
+"Project Jupiter, share of Oracle's proposed water right",Project Jupiter,hyperscale,facility,"proposed water right (≈half of 2,400 AF)",1200,1400,"roughly half of a proposed 2,400 AF right",https://www.abqjournal.com/news/oracle-pitches-new-investments-for-project-jupiter-utility-connection/3172827
+"LANL site-wide, projected",LANL site (proj.),lab,whole site,projected (2026 SWEIS),1547,,504 M gal/yr projected,https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/
+"Golf courses, statewide (~75 courses)","Golf, statewide",turf,statewide,estimate,23400,5600,"~5,600 ac × 4.18 AF/ac (GCSAA SW median)",https://gcsaa.org/docs/default-source/environment/22_waterreport_web.pdf?sfvrsn=862fcd3e_0
+"Green and red chile, statewide","Chile, statewide",agriculture,statewide,estimate,24000,8000,"8,000 ac × 3.0 AF/ac",https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf
+Bernalillo County irrigated agriculture,Bernalillo Co. ag,agriculture,county,withdrawal (2020),42286,5557,NMOSE TR-56,https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf
+"Commercial self-supplied, statewide","Commercial, statewide",other,statewide,withdrawal (2020),56627,,NMOSE TR-56,https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf
+"Power (thermoelectric), statewide","Power plants, statewide",other,statewide,withdrawal (2020),65420,,NMOSE TR-56,https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf
+Bernalillo County public water supply,Bernalillo Co. public supply,other,county,withdrawal (2020),101835,,NMOSE TR-56,https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf
+MRGCD crop consumptive use,MRGCD crop use,agriculture,district,consumption,150000,60000,MRGCD Drought Contingency Plan,https://www.mrgcd.com/wp-content/uploads/2021/01/MRGCD_Drought_Contingency_Plan_Final_11_19_19.pdf
+"Pecans, statewide","Pecans, statewide",agriculture,statewide,estimate,212500,50000,"50,000 ac × 4.25 AF/ac",https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf
+MRGCD average diversion (2013–2017),MRGCD diversion,agriculture,district,withdrawal,276000,60000,MRGCD Drought Contingency Plan,https://www.mrgcd.com/wp-content/uploads/2021/01/MRGCD_Drought_Contingency_Plan_Final_11_19_19.pdf
+"Public water supply, statewide","Public supply, statewide",other,statewide,withdrawal (2020),299803,,NMOSE TR-56,https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf
+"Alfalfa, statewide","Alfalfa, statewide",agriculture,statewide,estimate,630000,150000,"150,000 ac × 4.2 AF/ac",https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf
+"Irrigated agriculture, statewide",All irrigated ag,agriculture,statewide,withdrawal (2020),2966697,786192,NMOSE TR-56,https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf

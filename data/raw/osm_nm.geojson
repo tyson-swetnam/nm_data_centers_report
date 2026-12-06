@@ -1,0 +1,412 @@
+{
+ "type": "FeatureCollection",
+ "attribution": "(c) OpenStreetMap contributors, ODbL",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.5893487,
+     35.1032925
+    ]
+   },
+   "properties": {
+    "osm_id": "node/1825907839",
+    "addr:city": "Albuquerque",
+    "addr:housename": "Tech Commons Office Complex",
+    "addr:housenumber": "5021",
+    "addr:postcode": "87110",
+    "addr:state": "NM",
+    "addr:street": "Indian School Road Northeast",
+    "addr:suite": "600",
+    "name": "Southwest Cyberport",
+    "phone": "+1-505-232-7975",
+    "short_name": "SWCP",
+    "telecom": "data_center",
+    "website": "https://www.swcp.com/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.6536712,
+     35.0925015
+    ]
+   },
+   "properties": {
+    "osm_id": "node/6625492701",
+    "addr:city": "Albuquerque",
+    "addr:housenumber": "725",
+    "addr:postcode": "87102",
+    "addr:state": "NM",
+    "addr:street": "6th Street Northwest",
+    "addr:unit": "C",
+    "name": "Oso Grande",
+    "operator": "Oso Grande",
+    "ref": "OSO",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.6526456,
+     35.0886289
+    ]
+   },
+   "properties": {
+    "osm_id": "node/9808044830",
+    "addr:city": "Albuquerque",
+    "addr:housenumber": "505",
+    "addr:postcode": "87102",
+    "addr:state": "NM",
+    "addr:street": "Marquette Avenue Northwest",
+    "name": "505 Marquette",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.6489853,
+     35.0844494
+    ]
+   },
+   "properties": {
+    "osm_id": "node/9808044840",
+    "addr:city": "Albuquerque",
+    "addr:housenumber": "123",
+    "addr:state": "NM",
+    "addr:street": "Central Avenue Northwest",
+    "name": "123 Central",
+    "operator": "bigbyte.cc",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.6153476,
+     35.0867385
+    ]
+   },
+   "properties": {
+    "osm_id": "node/12387534800",
+    "addr:city": "Albuquerque",
+    "addr:housenumber": "2701",
+    "addr:postcode": "87106",
+    "addr:state": "NM",
+    "addr:street": "Campus Boulevard Northeast",
+    "name": "UNM Data Center",
+    "operator": "UNM",
+    "ref": "UNM",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.6190669,
+     35.0896825
+    ]
+   },
+   "properties": {
+    "osm_id": "node/14086231277",
+    "operator": "UNMH",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.6180334,
+     34.9954515
+    ]
+   },
+   "properties": {
+    "osm_id": "way/169170979",
+    "addr:city": "Albuquerque",
+    "addr:housenumber": "5610",
+    "addr:postcode": "87106",
+    "addr:state": "NM",
+    "addr:street": "Turing Road Southeast",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Molina Healthcare",
+    "operator": "Molina Healthcare",
+    "ref": "MHDC",
+    "telecom": "data_center",
+    "year_of_construction": "2010"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.9565798,
+     35.6724585
+    ]
+   },
+   "properties": {
+    "osm_id": "way/318069356",
+    "addr:city": "Santa Fe",
+    "addr:housenumber": "715",
+    "addr:postcode": "87501",
+    "addr:state": "NM",
+    "addr:street": "Alta Vista Street",
+    "building": "government_office",
+    "building:levels": "2",
+    "government": "it",
+    "name": "John F. Simms Building",
+    "name_1": "Simms Building",
+    "note": "State office, not to be confused with the privately owned  Albuquerque Skyscraper",
+    "operator": "SONM",
+    "ref": "Simms",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.7889725,
+     34.8275444
+    ]
+   },
+   "properties": {
+    "osm_id": "way/578412815",
+    "addr:city": "Los Lunas",
+    "addr:housenumber": "4250",
+    "addr:postcode": "87031",
+    "addr:state": "NM",
+    "addr:street": "Messenger Loop Northwest",
+    "building": "no",
+    "industrial": "data_centre",
+    "landuse": "industrial",
+    "name": "Meta Los Lunas Data Center",
+    "operator": "Meta",
+    "operator:wikidata": "Q380",
+    "operator:wikipedia": "en:Meta Platforms"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.7838124,
+     34.8302421
+    ]
+   },
+   "properties": {
+    "osm_id": "way/626785488",
+    "addr:city": "Los Lunas",
+    "addr:housenumber": "4250",
+    "addr:postcode": "87031",
+    "addr:state": "NM",
+    "addr:street": "Messenger Loop NW",
+    "addr:unit": "C",
+    "building": "yes",
+    "name": "Meta",
+    "operator": "Meta",
+    "operator:wikidata": "Q380",
+    "ref": "3",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.5421546,
+     35.0483475
+    ]
+   },
+   "properties": {
+    "osm_id": "way/706081342",
+    "addr:street": "M Street Southeast",
+    "building": "yes",
+    "ref": "725",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.7801283,
+     34.8302786
+    ]
+   },
+   "properties": {
+    "osm_id": "way/756778306",
+    "addr:city": "Los Lunas",
+    "addr:housenumber": "4250",
+    "addr:postcode": "87031",
+    "addr:state": "NM",
+    "addr:street": "Messenger Loop NW",
+    "addr:unit": "B",
+    "building": "yes",
+    "name": "Meta",
+    "operator": "Meta",
+    "operator:wikidata": "Q380",
+    "ref": "2",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.7764607,
+     34.83028
+    ]
+   },
+   "properties": {
+    "osm_id": "way/777679751",
+    "addr:city": "Los Lunas",
+    "addr:housenumber": "4250",
+    "addr:postcode": "87031",
+    "addr:state": "NM",
+    "addr:street": "Messenger Loop NW",
+    "addr:unit": "A",
+    "building": "yes",
+    "name": "Meta",
+    "operator": "Meta",
+    "operator:wikidata": "Q380",
+    "ref": "1",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.7788983,
+     34.825868
+    ]
+   },
+   "properties": {
+    "osm_id": "way/1191496040",
+    "addr:city": "Los Lunas",
+    "addr:housenumber": "4250",
+    "addr:postcode": "87031",
+    "addr:state": "NM",
+    "addr:street": "Messenger Loop NW",
+    "addr:unit": "D",
+    "building": "yes",
+    "name": "Meta",
+    "operator": "Meta",
+    "operator:wikidata": "Q380",
+    "ref": "4",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.7291929,
+     32.3096657
+    ]
+   },
+   "properties": {
+    "osm_id": "way/1235255415",
+    "building": "yes",
+    "not:operator:wikidata": "Q5063092",
+    "operator": "CenturyLink",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4810659,
+     32.3805057
+    ]
+   },
+   "properties": {
+    "osm_id": "way/1519367009",
+    "addr:city": "White Sands",
+    "addr:housenumber": "120",
+    "addr:postcode": "88002",
+    "addr:state": "NM",
+    "addr:street": "Aberdeen Avenue",
+    "building": "yes",
+    "fixme": "confirm ref?",
+    "name": "Information Systems Facility",
+    "operator": "WSMR",
+    "ref": "120-123",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.7824883,
+     34.8258417
+    ]
+   },
+   "properties": {
+    "osm_id": "way/1548035623",
+    "addr:city": "Los Lunas",
+    "addr:housenumber": "4250",
+    "addr:postcode": "87031",
+    "addr:state": "NM",
+    "addr:street": "Messenger Loop NW",
+    "addr:unit": "E",
+    "building": "yes",
+    "name": "Meta",
+    "operator": "Meta",
+    "operator:wikidata": "Q380",
+    "ref": "4",
+    "telecom": "data_center"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.542801,
+     35.0499451
+    ]
+   },
+   "properties": {
+    "osm_id": "relation/14930068",
+    "addr:street": "14th Street Southeast",
+    "building": "yes",
+    "name": "HPC",
+    "operator": "Sandia National Laboratories",
+    "ref": "880",
+    "telecom": "data_center",
+    "type": "multipolygon"
+   }
+  }
+ ]
+}

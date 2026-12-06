@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Mexico Data Centers: A Typology for Policymakers</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #ffffff; --surface-2: #f6f6f4; --border: #e2e2de;
+    --text-primary: #191919; --text-secondary: #666666; --link: #1757ac;
+    --hyperscale: #f47230; --commercial: #257de0; --public: #00b894;
+    --grid: #e5e5e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1: #191919; --surface-2: #222222; --border: #333333;
+      --text-primary: #efefef; --text-secondary: #9c9c9c; --link: #84b9f3;
+      --hyperscale: #e76624; --commercial: #338ced; --public: #00a888;
+      --grid: #333333;
+    }
+  }
+  * { box-sizing: border-box; }
+  body.viz-root { margin: 0; background: var(--surface-1); color: var(--text-primary);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin-top: 0.5rem; }
+  h2 { margin-top: 2.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+  a { color: var(--link); }
+  img { max-width: 100%; height: auto; background: #fff; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin: 1rem 0; display: block; overflow-x: auto; }
+  th, td { border-bottom: 1px solid var(--border); padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); position: sticky; top: 0; }
+  blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 4px solid var(--border); color: var(--text-secondary); background: var(--surface-2); }
+  code { font-size: 0.9em; }
+  #map { height: 560px; border-radius: 6px; border: 1px solid var(--border); margin: 1rem 0 0.5rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: var(--text-primary); margin-bottom: 1rem; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; font-size: 0.85rem; }
+  .filters label { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+  .chart { position: relative; margin: 1rem 0; }
+  .chart svg text { fill: var(--text-primary); font-size: 11px; }
+  .chart svg .muted { fill: var(--text-secondary); }
+  .chart svg .gridline { stroke: var(--grid); }
+  .tip { position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; max-width: 320px; }
+  .leaflet-popup-content { font-size: 13px; }
+  nav.tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; position: sticky; top: 0; background: var(--surface-1); z-index: 1000; padding-top: 0.5rem; }
+  nav.tabs button { font: inherit; font-size: 0.95rem; padding: 0.55rem 1rem; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; background: none; color: var(--text-secondary); cursor: pointer; }
+  nav.tabs a.tab-link { margin-left: auto; align-self: center; padding: 0.55rem 1rem; font-size: 0.95rem; }
+  nav.tabs button[aria-selected="true"] { color: var(--text-primary); border-color: var(--border); background: var(--surface-1); margin-bottom: -1px; font-weight: 600; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+<nav class="tabs" role="tablist"><button role="tab" data-tab="report" aria-selected="true">Data center typology report</button><button role="tab" data-tab="water" aria-selected="false">Water: data centers vs. agriculture</button><a class="tab-link" href="map/">Web map &amp; database ↗</a></nav>
+<section role="tabpanel" id="tab-report" data-tab="report"><h1 id="new-mexico-data-centers-a-typology-for-policymakers">New Mexico Data Centers: A Typology for Policymakers</h1>
+<p><em>How 100 MW to multi-gigawatt hyperscale and AI campuses differ from telecom carrier hotels, national-laboratory supercomputers, local commercial data centers, and university and government computing.</em></p>
+<p><strong>Status:</strong> working draft, data as of 6 December 2026 · <a href="https://tyson-swetnam.github.io/nm_data_centers_report/">Interactive version with map</a> · <a href="https://tyson-swetnam.github.io/nm_data_centers_report/map/">Web map &amp; SQL database</a> · <a href="data/">Data (CSV/GeoJSON)</a> · <a href="AGRICULTURE_WATER.md">Agricultural water context</a></p>
+<hr />
+<h2 id="executive-summary">Executive summary</h2>
+<p><strong>"Data center" covers facilities that differ by more than four orders of magnitude.</strong> In New Mexico, the term spans:</p>
+<ul>
+<li>a 1,200 sq ft university research room with a 0.27 MW UPS</li>
+<li>downtown Albuquerque carrier hotels where the state's internet networks interconnect</li>
+<li>national-laboratory supercomputers drawing tens of megawatts</li>
+<li>proposed AI campuses that would generate 0.7–7 GW of their own power on thousands of acres</li>
+</ul>
+<p><strong>This report sorts 33 existing, proposed and withdrawn New Mexico facilities into five tiers.</strong> The tiers are based on scale, ownership, purpose and how each facility gets its power and water.</p>
+<p><strong>Key findings</strong></p>
+<ol>
+<li><strong>The gigawatt-scale load is all <em>proposed</em>, and nearly all of it is outside Albuquerque.</strong></li>
+<li>Tier 1 projects with published figures add up to about <strong>12.4 GW</strong> of announced or onsite generating capacity. Their stated power bases differ, so this is an approximate total.</li>
+<li>That is more than five times PNM's all-time system peak (<strong>2,264 MW</strong>, August 2026). It is roughly equal to <em>all</em> generating capacity in New Mexico (<strong>11,887 MW</strong>, EIA 2024).</li>
+<li>The projects are in Doña Ana, Lea, Chaves, San Juan and Grant counties.</li>
+<li>New Mexico's only operating hyperscale campus is Meta in Los Lunas (Valencia County). Meta does not publish its load.</li>
+<li><strong>Albuquerque's existing data centers are overwhelmingly small and network-critical.</strong> Inside the city:</li>
+<li>Downtown carrier hotels and colocation (H5/505 Marquette, Csquare, Oso Grande, bigbyte.cc). These host the Albuquerque internet exchange (ABQIX) and UNM's research-network GigaPoP.</li>
+<li>A few enterprise sites, such as Molina Healthcare (6 MW design).</li>
+<li>University computing at UNM.</li>
+<li>Sandia's supercomputers. These sit on Kirtland Air Force Base, which is federal land.</li>
+<li>No confirmed proposal of 50 MW or more has been reported in Albuquerque or Bernalillo County. A 10 MW speculative building (Connect Albuquerque) has city approval.</li>
+<li><strong>Size thresholds alone do not separate hyperscale from public-mission computing.</strong></li>
+<li>LANL's Strategic Computing Complex requires <strong>80 MVA</strong>.</li>
+<li>A second LANL supercomputing complex was approved in March 2026, planned for 60–100 MVA.</li>
+<li>Both would be caught by the 20, 50 and 75 MW thresholds used elsewhere. The new complex would also be caught at 100 MW.</li>
+<li>Conversely, the two largest private campuses that have been approved or built (Meta Los Lunas and Google's Project Rancho) <strong>publish no MW figure at all</strong>. A MW threshold therefore needs a disclosure requirement to be enforceable.</li>
+<li><strong>Water and power profiles differ by tier, not just by size.</strong></li>
+<li>The Tier 1 proposals rely on self-built gas generation: Project Jupiter, Roswell, Hachita, NTUA, and New Era (gas plus nuclear). They raise air-quality, gas-supply and water questions that a 1 MW downtown colocation room does not.</li>
+<li>The national labs report specific mitigation. LANL's supercomputer runs on 100% reclaimed effluent. Sandia's thermosyphon coolers saved 554,000 gallons in their first six months.</li>
+<li><strong>Policy drafts so far leave "data center" undefined, or define it very broadly.</strong></li>
+<li>Albuquerque's pending <strong>R-26-91</strong> (on the 7 December 2026 council agenda) applies to "Data Center Facilities" with no "large-scale" qualifier in its title.</li>
+<li>Santa Fe County set its moratorium threshold at <strong>1 MW</strong>.</li>
+<li>The other county moratoria (Socorro, Sierra, Grant, Colfax) and the proposed 2027 state moratorium give no MW figure.</li>
+</ol>
+<p>Section 7 shows, without recommending any option, which New Mexico facilities each common definition would capture.</p>
+<hr />
+<h2 id="1-why-this-report">1. Why this report</h2>
+<ul>
+<li><strong>Albuquerque:</strong> the City Council has before it <strong>R-26-91</strong>, sponsored by Councilor Nichole Rogers. Its title reads: <em>"Imposing A Moratorium On Development, Approvals, Or Issuance Of Permits For Data Center Facilities; Directing City Staff To Evaluate And Create Land Use And Zoning Regulations For Data Centers."</em> It was introduced with immediate action requested and listed for possible final action on 7 December 2026 (<a href="https://www.cabq.gov/council/documents/12-7-26-letter-of-introduction-final.pdf">letter of introduction</a>, <a href="https://www.cabq.gov/council/documents/12-7-26-council-agenda-final.pdf">agenda</a>).</li>
+<li><em>The resolution text was not available for review.</em> Legistar was unreachable while this report was prepared, so its definition, duration and any exemptions are not described here.</li>
+<li><strong>State:</strong> lawmakers are drafting 2027-session "ground rules" (<a href="https://searchlightnm.org/new-mexico-lawmakers-draft-data-center-ground-rules-for-2027-session/">Searchlight New Mexico, 29 Nov 2026</a>). The proposals include:</li>
+<li>an 18-month moratorium on "large-scale" data centers</li>
+<li>a "hyperscale" accountability bill</li>
+<li>a short outright ban</li>
+<li>limits on industrial revenue bonds</li>
+<li><strong>Governor-elect:</strong> Deb Haaland has pledged a day-one executive order pausing new large-scale projects.</li>
+<li><strong>The gap:</strong> none of these proposals yet defines "large-scale" or "hyperscale." Rep. Micaela Lara Cadena called the definition "a pretty wonky thing to figure out."</li>
+</ul>
+<p>This report aims to make that definitional choice concrete, using New Mexico's actual facilities.</p>
+<h2 id="2-five-tiers-of-data-centers">2. Five tiers of data centers</h2>
+<p><img alt="Published power by facility" src="figures/fig1_power_by_facility.png" /></p>
+<p><em>Figure 1. Published power figures, log scale. Each bar is colored by tier family. Hatched bars are not yet operating. The power basis varies between facilities: IT load, utility service, onsite generation or announced capacity (see the inventory). Facilities with no published figure are not shown: Meta Los Lunas, Google Project Rancho, Teraplex, the carrier hotels, and several university and government sites.</em></p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>What it is</th>
+<th>Typical NM scale</th>
+<th>Ownership and purpose</th>
+<th>Power and water profile</th>
+<th>NM examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Hyperscale / AI campus</strong></td>
+<td>Purpose-built campuses for cloud and AI training and inference, usually for one tenant (Meta, Google, Oracle/OpenAI)</td>
+<td><strong>Hundreds of MW to multiple GW</strong>, on 300–10,000 acres</td>
+<td>Private; serves global markets. Often financed with very large IRBs ($130–165 B)</td>
+<td>Many proposals self-generate with gas (turbines, engines, fuel cells) through "microgrids." Water use ranges from closed-loop systems to multi-million-gallon water rights</td>
+<td>Project Jupiter, Meta Los Lunas, Google Project Rancho, New Era Lea, Roswell Information Park, Zenith Volts, NTUA Nenahnezad, Site Layer 1</td>
+</tr>
+<tr>
+<td><strong>2. Commercial colocation &amp; enterprise</strong></td>
+<td>Multi-tenant colocation, or a single company's own data center</td>
+<td><strong>About 5–55 MW</strong></td>
+<td>Private; serves regional businesses or one firm's operations</td>
+<td>Grid-served, with diesel backup</td>
+<td>Csquare ABQ1 (8.6 MW), Molina Healthcare (6 MW), Connect Albuquerque (10 MW planned), Atterix Raton (35–55 MW phased, paused)</td>
+</tr>
+<tr>
+<td><strong>3. Telecom / carrier hotel / network edge</strong></td>
+<td>Buildings where carriers, ISPs and research networks physically interconnect</td>
+<td><strong>Under ~5 MW</strong> (rarely published)</td>
+<td>Private, co-op or tribal utility; the network backbone for everyone else</td>
+<td>Grid-served; small footprint, often in repurposed downtown buildings</td>
+<td>H5/505 Marquette (ABQIX, UNM GigaPoP), Oso Grande, bigbyte.cc, Lumen Santa Teresa and Las Cruces, Plateau Clovis, NTUA Shiprock</td>
+</tr>
+<tr>
+<td><strong>4. DOE/NNSA national laboratory HPC</strong></td>
+<td>Federal supercomputing centers for national-security science</td>
+<td><strong>14 MW to 100 MVA</strong></td>
+<td>Federal (NNSA); on federal land; mission-driven</td>
+<td>Grid-served, with federal environmental review (EA/EIS) and published water data</td>
+<td>LANL Strategic Computing Complex (80 MVA), LANL new supercomputing complex (60–100 MVA, approved 2026), Sandia Bldg 725 (14 MW design), WSMR Information Systems Facility</td>
+</tr>
+<tr>
+<td><strong>5. Academic, tribal &amp; government IT/HPC</strong></td>
+<td>University research computing, enterprise IT, and state government systems</td>
+<td><strong>Under ~0.5 MW where published</strong></td>
+<td>Public institutions; teaching, research, health care and state services</td>
+<td>Grid-served; small rooms within campus buildings</td>
+<td>UNM CARC (270 kVA UPS), UNM IT, UNM Hospital, NMSU (282 kW peak), NM Tech, State Data Center (Simms Building)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How the tiers map to standard industry categories</strong></p>
+<ul>
+<li><strong>LBNL classes:</strong> the tiers follow Lawrence Berkeley National Laboratory's national space-type classes (<a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf">Shehabi et al. 2024</a>, Table 4.1):</li>
+<li>telco edge</li>
+<li>enterprise/internal</li>
+<li>communications service provider</li>
+<li>colocation (small/medium and large)</li>
+<li>hyperscale</li>
+<li><strong>No size cutoffs:</strong> LBNL notes that these types are "not explicitly defined by size." Industry "hyperscale" labels are also informal. One often-cited rule is at least 5,000 servers and at least 10,000 sq ft. Synergy Research counts only the facilities of about 19 large operators.</li>
+<li><strong>Why this report adds more criteria:</strong> for these reasons, the typology also uses ownership, purpose and power source, not MW alone.</li>
+<li><strong>Comparison with the US Data Center Map:</strong> it classifies New Mexico's 32 tracked facilities as 17 colocation, 9 hyperscale, 3 research/HPC and 1 other (<a href="https://dcmap.us/states/new-mexico/">US Data Center Map, data as of Dec 2026</a>). This report places more facilities in public-mission tiers (4 and 5), and it separates carrier hotels (Tier 3) from commercial colocation (Tier 2).</li>
+</ul>
+<!-- BEGIN:tier_summary -->
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th style="text-align: right;">Facilities</th>
+<th style="text-align: right;">Operating</th>
+<th style="text-align: right;">Proposed / under construction / paused</th>
+<th style="text-align: right;">With a published MW figure</th>
+<th style="text-align: right;">Published MW, operating</th>
+<th style="text-align: right;">Published MW, proposed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T1</strong> Hyperscale / AI campus</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">12,400.8</td>
+</tr>
+<tr>
+<td><strong>T2</strong> Commercial colocation &amp; enterprise</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: right;">65.0</td>
+</tr>
+<tr>
+<td><strong>T3</strong> Telecom, carrier hotel &amp; network edge</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr>
+<td><strong>T4</strong> DOE / NNSA national laboratory HPC</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td><strong>T5</strong> Academic, tribal &amp; government IT / HPC</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+</tbody>
+</table>
+<!-- END:tier_summary -->
+
+<p><em>Table 1. Facility counts and published power by tier, including withdrawn and inactive projects in the counts. MW totals add only published figures, whose bases differ; facilities with no published figure count as zero. Inactive or withdrawn projects are excluded from the MW totals.</em></p>
+<p><img alt="Published power by tier" src="figures/fig2_power_by_tier.png" /></p>
+<h2 id="3-where-they-are">3. Where they are</h2>
+<p><img alt="Map of New Mexico data centers" src="figures/fig3_map.png" /></p>
+<blockquote>
+<p><strong>Web map:</strong> the <a href="https://tyson-swetnam.github.io/nm_data_centers_report/map/">interactive web map</a> adds county and city measures, plus the state's energy and telecom infrastructure from OpenStreetMap. That infrastructure is the same data <a href="https://openinframap.org">OpenInfraMap</a> renders: transmission lines of 69 kV and above (animated to show the inferred direction from generation toward load), substations and power plants by type, pipelines and telecom. Data-center icons can be sized by power or by water. The map also has a threshold explorer and an in-browser SQL console over the full database.</p>
+</blockquote>
+<ul>
+<li><strong>Hyperscale proposals are clustered</strong> in the southeast oil-and-gas region (Lea and Chaves counties), on the border at Santa Teresa, in the Four Corners (San Juan County) and in the Bootheel (Grant County).</li>
+<li><strong>These places share three features:</strong></li>
+<li>access to natural gas</li>
+<li>cheap land</li>
+<li>in several cases, the possibility of operating "behind the meter," off the PNM, Xcel/SPS or El Paso Electric grids</li>
+<li><strong>Albuquerque's facilities are small and concentrated downtown.</strong> Most sit around the 505 Marquette / 400 Tijeras / 725 6th St corridor, where fiber routes meet.</li>
+</ul>
+<h2 id="4-scale-in-context">4. Scale in context</h2>
+<table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Figure</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PNM all-time system peak (Aug 2026)</td>
+<td>2,264 MW</td>
+<td><a href="https://www.abqjournal.com/business/new-mexicos-power-grid-hits-all-time-high-amid-punishing-heat/3098905">Albuquerque Journal, 7 Aug 2026</a></td>
+</tr>
+<tr>
+<td>PNM 2025 peak</td>
+<td>2,053 MW</td>
+<td><a href="https://www.abqjournal.com/business/pnm-is-charting-a-path-to-100-clean-energy-its-not-a-straight-line/3118846">Albuquerque Journal, 12 Sep 2026</a></td>
+</tr>
+<tr>
+<td>All NM generating capacity (summer, 2024)</td>
+<td>11,887 MW</td>
+<td><a href="https://www.eia.gov/electricity/state/newmexico/">EIA State Electricity Profile</a></td>
+</tr>
+<tr>
+<td>All NM retail electricity sales (2024)</td>
+<td>30,296 GWh</td>
+<td>EIA (same)</td>
+</tr>
+<tr>
+<td>PNM large-load requests received in 2025</td>
+<td>5,321 MW (47% data centers)</td>
+<td><a href="https://www.pnm.com/documents/d/pnm.com/forecasts-demand-markets-">PNM 2026 IRP Workshop 2</a></td>
+</tr>
+<tr>
+<td><strong>Project Jupiter onsite generation (proposed)</strong></td>
+<td><strong>2,450 MW</strong></td>
+<td><a href="https://www.abqjournal.com/business/project-jupiter-developers-revise-plan-swapping-gas-turbines-for-fuel-cell-system/3031145">Albuquerque Journal, 28 Apr 2026</a></td>
+</tr>
+<tr>
+<td>LANL site import capacity after the planned transmission upgrade</td>
+<td>116 → 200 MW</td>
+<td><a href="https://www.energy.gov/sites/default/files/2024-09/LANL%20EPCU%20Factsheet_final.pdf">NNSA EPCU fact sheet</a>; LANL SWEIS summary (2026)</td>
+</tr>
+<tr>
+<td>Sandia Bldg 725E IT design capacity</td>
+<td>14 MW</td>
+<td><a href="https://datacenters.lbl.gov/sites/default/files/2023-02/Sandia%20Labs_Holistic%20Data%20Center%20Design.pdf">LBNL/FEMP case study</a></td>
+</tr>
+<tr>
+<td>Csquare ABQ1 utility service</td>
+<td>8.6 MW</td>
+<td><a href="https://csquare.com/data-centers/albuquerque">Csquare</a></td>
+</tr>
+<tr>
+<td>UNM CARC UPS capacity</td>
+<td>0.27 MW (270 kVA)</td>
+<td><a href="https://carc.unm.edu/about-carc/facilities-description.html">UNM CARC</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Jupiter vs. PNM:</strong> Project Jupiter's proposed generation alone is about <strong>108%</strong> of PNM's all-time system peak.</li>
+<li><strong>Jupiter vs. the state's electricity sales:</strong> assume, for illustration only, that it ran at 80% of capacity on average. It would then produce about 17,000 GWh a year, more than half of New Mexico's total 2024 retail sales. Jupiter's actual IT load has not been disclosed.</li>
+<li><strong>Jupiter vs. smaller facilities:</strong></li>
+<li>about 175 times Sandia's 725E design capacity</li>
+<li>about 285 times Csquare's utility service</li>
+<li>about 9,000 times UNM CARC's UPS capacity</li>
+</ul>
+<h2 id="5-energy-and-water-profiles-by-tier">5. Energy and water profiles by tier</h2>
+<p><strong>Tier 1, hyperscale and AI</strong></p>
+<ul>
+<li><strong>Self-generation through microgrids is the defining feature</strong> of the 2025–26 proposals:</li>
+<li>Project Jupiter: up to 2.45 GW of gas fuel cells. Its earlier plan was 41 turbines, "upward of 2.8 GW."</li>
+<li>Roswell Information Park: 700 MW of gas.</li>
+<li>Site Layer 1: 32 gas engines, about 301 MW.</li>
+<li>New Era: 2 GW of gas plus at least 5 GW of nuclear.</li>
+<li>NTUA Nenahnezad: about 700 MW onsite.</li>
+<li><strong>The legal basis:</strong> the 2025 HB 93 "qualified microgrid" provision covers self-generation of at least 20 MW. It exempts these sales from renewable-portfolio counting until 2035 and requires net-zero carbon by 2045 (<a href="https://www.nmlegis.gov/Sessions/25%20Regular/final/HB0093.pdf">HB 93 enrolled text</a>).</li>
+<li><strong>Water varies widely:</strong></li>
+<li><strong>Google Project Rancho:</strong> up to 28 acre-feet (AF) per year per building in operation (<a href="https://www.abqjournal.com/news/lea-county-approves-130-billion-google-data-center-deal/3166583">ABQ Journal, 20 Nov 2026</a>).</li>
+<li><strong>Meta Los Lunas:</strong> permitted for 163 million gal/yr, about 500 AF (<a href="https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/">High Country News, 30 Apr 2026</a>).</li>
+<li><strong>Oracle at Project Jupiter:</strong> in December 2026 Oracle proposed a 2,400 AF water right, keeping roughly half for the project (<a href="https://www.abqjournal.com/news/oracle-pitches-new-investments-for-project-jupiter-utility-connection/3172827">ABQ Journal, 1 Dec 2026</a>).</li>
+</ul>
+<p><strong>Tiers 2–3, commercial and telecom</strong></p>
+<ul>
+<li>These facilities are grid-served, with diesel backup.</li>
+<li>Load and water data are rarely published. Their scale is bounded by the capacity of the building and its feeder: 8.6 MW at Csquare, and a 1,500 kVA suite feed at Oso Grande.</li>
+</ul>
+<p><strong>Tier 4, national laboratories</strong></p>
+<ul>
+<li><strong>Sandia Bldg 725E (Albuquerque):</strong></li>
+<li>designed for 14 MW of IT load</li>
+<li>goal of capturing at least 85% of heat in liquid cooling</li>
+<li>a 250 kW onsite solar array</li>
+<li>thermosyphon dry coolers: the first unit saved 554,000 gallons of water and more than 195,000 kWh in its first six months. Each unit is projected to save more than 4.2 million gal/yr at full load.</li>
+<li>Sources: <a href="https://datacenters.lbl.gov/sites/default/files/2023-02/Sandia%20Labs_Holistic%20Data%20Center%20Design.pdf">LBNL/FEMP</a>, <a href="https://newsreleases.sandia.gov/supercomputing_water/">Sandia news</a></li>
+<li><strong>LANL:</strong></li>
+<li>used 300 million gallons of water lab-wide in FY2023, about 25% of it for data-center cooling</li>
+<li>the Strategic Computing Complex cools entirely with reclaimed effluent: about 47 million gallons in 2023 (<a href="https://www.osti.gov/servlets/purl/2433993">LA-UR-24-28928</a>)</li>
+<li>the site's power supply "will reach capacity in 2027," which drives the 14-mile, about 200 MW transmission upgrade (<a href="https://www.energy.gov/sites/default/files/2024-09/LANL%20EPCU%20Factsheet_final.pdf">EPCU fact sheet</a>)</li>
+<li>the 2026 Site-Wide EIS projects site water use of about 504 million gal/yr, roughly 1.4 million gal/day, including a new 100,000 sq ft AI supercomputing complex (<a href="https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/">HCN</a>)</li>
+<li>A full verification log for these figures is in <a href="data/notes/lab_hpc_verification.md"><code>data/notes/lab_hpc_verification.md</code></a>.</li>
+</ul>
+<p><strong>Tier 5, academic and government</strong></p>
+<ul>
+<li>These facilities are rooms within campus buildings. Published loads are a fraction of a megawatt (UNM CARC and NMSU), and their water use is part of campus utilities.</li>
+</ul>
+<h3 id="data-center-water-in-the-context-of-new-mexico-water-use">Data center water in the context of New Mexico water use</h3>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Annual water</th>
+<th>≈ acres of alfalfa at 4.2 AF/acre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Irrigated agriculture, statewide withdrawals (2020)</td>
+<td>2,966,697 AF</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Middle Rio Grande Conservancy District, average diversion</td>
+<td>~276,000 AF</td>
+<td>—</td>
+</tr>
+<tr>
+<td>LANL site-wide, projected (2026 SWEIS)</td>
+<td>~1,547 AF (504 M gal)</td>
+<td>~370</td>
+</tr>
+<tr>
+<td>Project Jupiter, share of Oracle's proposed water right</td>
+<td>~1,200 AF (roughly half of 2,400 AF)</td>
+<td>~290</td>
+</tr>
+<tr>
+<td>LANL site-wide, FY2023</td>
+<td>~921 AF (300 M gal)</td>
+<td>~220</td>
+</tr>
+<tr>
+<td>Meta Los Lunas, permitted</td>
+<td>~500 AF (163 M gal)</td>
+<td>~120</td>
+</tr>
+<tr>
+<td>LANL new supercomputing complex, evaporative cooling (maximum)</td>
+<td>~497 AF (162 M gal)</td>
+<td>~120</td>
+</tr>
+<tr>
+<td>Google Project Rancho, two buildings in operation (maximum)</td>
+<td>~56 AF</td>
+<td>~13</td>
+</tr>
+</tbody>
+</table>
+<p><em>Conversions use 325,851 gallons per acre-foot. Agricultural figures come from the <a href="AGRICULTURE_WATER.md">Agricultural water use</a> companion page (NM OSE Technical Report 56; MRGCD).</em></p>
+<ul>
+<li><strong>Statewide, these numbers are small.</strong> Taken together, the disclosed data-center figures above total about <strong>0.1%</strong> of statewide irrigated-agriculture withdrawals. Figures for one facility mix site-wide and data-center-only scope.</li>
+<li><strong>That does not settle local impact.</strong> Three points matter:</li>
+<li><strong>Location and source.</strong> A new groundwater draw in a declining aquifer can matter locally regardless of the statewide share. Examples include Los Alamos wells falling 1–2 ft per year and the Ogallala under Lea County.</li>
+<li><strong>Water at the power plant.</strong> Water used by gas generation built <em>for</em> a campus is not counted in the facility's own figures.</li>
+<li><strong>Consumption vs. withdrawal.</strong> Many data-center figures are consumptive (evaporated). Agricultural withdrawals partly return to rivers and aquifers.</li>
+</ul>
+<h2 id="6-albuquerque-specifically">6. Albuquerque specifically</h2>
+<p><strong>What exists within Albuquerque and its immediate area today</strong></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Facilities</th>
+<th>Published scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carrier hotels and colocation (Tier 3/2)</td>
+<td>H5/505 Marquette, Csquare ABQ1, Oso Grande, bigbyte.cc, Southwest Cyberport</td>
+<td>8.6 MW (Csquare); others not published</td>
+</tr>
+<tr>
+<td>Enterprise (Tier 2)</td>
+<td>Molina Healthcare</td>
+<td>6 MW design (scalable to 12)</td>
+</tr>
+<tr>
+<td>Planned (Tier 2)</td>
+<td>Connect Albuquerque (Oppidan, Westpointe)</td>
+<td>10 MW site plan approved July 2024</td>
+</tr>
+<tr>
+<td>University and health (Tier 5)</td>
+<td>UNM CARC, UNM IT, UNM Hospital</td>
+<td>0.27 MW (CARC UPS)</td>
+</tr>
+<tr>
+<td>State government (Tier 5)</td>
+<td>NM DoIT's Albuquerque data center (location not published)</td>
+<td>not published</td>
+</tr>
+<tr>
+<td>Federal (Tier 4, on Kirtland AFB)</td>
+<td>Sandia Bldg 725 and other Sandia computing</td>
+<td>14 MW design (725E)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>No proposal of 50 MW or more has been confirmed</strong> in Albuquerque or Bernalillo County.</li>
+<li><strong>Public concern focuses on a possible site near Kirtland AFB</strong> at 10401 Pocono Rd SE, which a petition opposes. No developer filing for it was found.</li>
+<li><strong>Bernalillo County's February 2026 resolution is a set of incentive conditions, not a moratorium.</strong> It applies only to projects seeking county incentives such as IRBs. It requires:</li>
+<li>100% renewable power (within 2 years of connection)</li>
+<li>full water offsets</li>
+<li>in-state hiring floors</li>
+<li>a wage floor</li>
+<li>The version as introduced exempted facilities dedicated entirely to research or education (<a href="https://citydesk.org/?p=1756383">City Desk ABQ</a>; <a href="https://www.abqjournal.com/news/bernalillo-county-leaders-pass-regulations-for-artificial-intelligence-data-centers/2978906">ABQ Journal</a>).</li>
+</ul>
+<h2 id="7-definitional-options-and-what-they-would-capture">7. Definitional options and what they would capture</h2>
+<p>This section presents options with their tradeoffs and makes <strong>no recommendation</strong>. "Caught" means a facility's <em>published</em> MW figure meets the threshold. Inactive and withdrawn projects are excluded.</p>
+<!-- BEGIN:thresholds -->
+<table>
+<thead>
+<tr>
+<th>Size threshold (single facility, published MW)</th>
+<th>Precedent</th>
+<th>Facilities caught</th>
+<th>Operating facilities caught</th>
+<th>Public-mission (T4–T5) facilities caught</th>
+<th>Tier 1 facilities NOT testable (no published MW)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ 1 MW</td>
+<td>Santa Fe County moratorium (Ord. 2026-06)</td>
+<td>13: Project Jupiter (Stargate), New Era Lea, Roswell Info Park, Zenith Volts Roswell, NTUA Nenahnezad, Site Layer 1 (Hachita), Atterix Raton, Molina Healthcare ABQ, Connect Albuquerque, Csquare ABQ1, LANL Strategic Computing Complex, LANL new supercomputing complex, Sandia Bldg 725</td>
+<td>Molina Healthcare ABQ, Csquare ABQ1, LANL Strategic Computing Complex, Sandia Bldg 725</td>
+<td>LANL Strategic Computing Complex, LANL new supercomputing complex, Sandia Bldg 725</td>
+<td>Meta Los Lunas, Google Project Rancho</td>
+</tr>
+<tr>
+<td>≥ 10 MW</td>
+<td>El Paso Electric NM Rate 51 large-load tariff</td>
+<td>11: Project Jupiter (Stargate), New Era Lea, Roswell Info Park, Zenith Volts Roswell, NTUA Nenahnezad, Site Layer 1 (Hachita), Atterix Raton, Connect Albuquerque, LANL Strategic Computing Complex, LANL new supercomputing complex, Sandia Bldg 725</td>
+<td>LANL Strategic Computing Complex, Sandia Bldg 725</td>
+<td>LANL Strategic Computing Complex, LANL new supercomputing complex, Sandia Bldg 725</td>
+<td>Meta Los Lunas, Google Project Rancho</td>
+</tr>
+<tr>
+<td>≥ 20 MW</td>
+<td>Maine LD 307 (vetoed); Oregon POWER Act; NM HB 93 'qualified microgrid' generation floor</td>
+<td>9: Project Jupiter (Stargate), New Era Lea, Roswell Info Park, Zenith Volts Roswell, NTUA Nenahnezad, Site Layer 1 (Hachita), Atterix Raton, LANL Strategic Computing Complex, LANL new supercomputing complex</td>
+<td>LANL Strategic Computing Complex</td>
+<td>LANL Strategic Computing Complex, LANL new supercomputing complex</td>
+<td>Meta Los Lunas, Google Project Rancho</td>
+</tr>
+<tr>
+<td>≥ 50 MW</td>
+<td>Arizona SB 1380 (proposed); PJM-area model tariffs</td>
+<td>9: Project Jupiter (Stargate), New Era Lea, Roswell Info Park, Zenith Volts Roswell, NTUA Nenahnezad, Site Layer 1 (Hachita), Atterix Raton, LANL Strategic Computing Complex, LANL new supercomputing complex</td>
+<td>LANL Strategic Computing Complex</td>
+<td>LANL Strategic Computing Complex, LANL new supercomputing complex</td>
+<td>Meta Los Lunas, Google Project Rancho</td>
+</tr>
+<tr>
+<td>≥ 75 MW</td>
+<td>Texas SB 6 (2025) large load</td>
+<td>8: Project Jupiter (Stargate), New Era Lea, Roswell Info Park, Zenith Volts Roswell, NTUA Nenahnezad, Site Layer 1 (Hachita), LANL Strategic Computing Complex, LANL new supercomputing complex</td>
+<td>LANL Strategic Computing Complex</td>
+<td>LANL Strategic Computing Complex, LANL new supercomputing complex</td>
+<td>Meta Los Lunas, Google Project Rancho</td>
+</tr>
+<tr>
+<td>≥ 100 MW</td>
+<td>Georgia PSC rule (2025); NC, MO definitions</td>
+<td>7: Project Jupiter (Stargate), New Era Lea, Roswell Info Park, Zenith Volts Roswell, NTUA Nenahnezad, Site Layer 1 (Hachita), LANL new supercomputing complex</td>
+<td>—</td>
+<td>LANL new supercomputing complex</td>
+<td>Meta Los Lunas, Google Project Rancho</td>
+</tr>
+</tbody>
+</table>
+<!-- END:thresholds -->
+
+<p><em>Table 2. Single-facility size thresholds applied to published figures. Precedents come from the NM PRC's <a href="https://www.prc.nm.gov/wp-content/uploads/2026/08/Large-Load-Policy-Technical-Analysis-Survey-v-3.0.pdf">2026 Large Load Policy &amp; Technical Analysis Survey</a>, the bills cited, and <a href="https://www.nmlegis.gov/handouts/ERDPC%20090826%20Item%204%20EPE%20-%20%20Powering%20Responsible%20and%20Innovative%20Growth%20in%20Southern%20New%20Mexico.pdf">El Paso Electric's NM tariffs</a>.</em></p>
+<p><strong>Design levers beyond a single MW number</strong>, with tradeoffs:</p>
+<table>
+<thead>
+<tr>
+<th>Lever</th>
+<th>What it does</th>
+<th>Captures / avoids</th>
+<th>Tradeoffs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No threshold</strong> (any "data center facility")</td>
+<td>Applies to all facilities</td>
+<td>Captures everything, including carrier-hotel upgrades, university server rooms, hospital IT and enterprise sites</td>
+<td>Simplest to write. It may halt routine network and institutional upgrades that are unrelated to hyperscale growth</td>
+</tr>
+<tr>
+<td><strong>Low MW threshold</strong> (≥1 MW; Santa Fe County)</td>
+<td>Excludes only the smallest rooms</td>
+<td>Captures commercial colocation, enterprise, and lab HPC</td>
+<td>Santa Fe chose 1 MW so a "99 MW" facility could not slip under a 100 MW line. Most Albuquerque colocation would still be covered</td>
+</tr>
+<tr>
+<td><strong>Mid / high MW threshold</strong> (20–100 MW)</td>
+<td>Targets large loads, in line with utility large-load tariffs</td>
+<td>Captures Tier 1 proposals <strong>and</strong> LANL HPC; avoids most Tier 2–3 and all Tier 5</td>
+<td>Facilities that publish no MW (Meta, Google) cannot be tested without a disclosure rule. Phased projects can stay under a line building by building</td>
+</tr>
+<tr>
+<td><strong>Campus aggregation</strong></td>
+<td>Counts all buildings and phases on contiguous or commonly owned parcels together (as in Maine LD 307)</td>
+<td>Closes phasing and segmentation gaps, e.g. Atterix's 5 + 10–30 + 20 MW phases or multi-building campuses</td>
+<td>Requires definitions of common ownership and contiguity</td>
+</tr>
+<tr>
+<td><strong>Self-generation trigger</strong></td>
+<td>Applies to facilities with onsite generation ≥ X MW (HB 93 uses ≥20 MW for "qualified microgrids")</td>
+<td>Captures Project Jupiter, Roswell, Site Layer 1, NTUA and New Era; avoids grid-served colocation, labs and campuses</td>
+<td>Does not reach grid-served hyperscale such as Meta Los Lunas</td>
+</tr>
+<tr>
+<td><strong>Purpose / ownership carve-outs</strong></td>
+<td>Exempts telecom interconnection facilities, accredited universities, public hospitals, state and local government, and/or federal facilities</td>
+<td>Protects Tiers 3–5 regardless of size</td>
+<td>Requires careful definitions. Federal installations on federal land (Sandia on Kirtland AFB, LANL) are generally outside local land-use authority, so legal review is advised</td>
+</tr>
+<tr>
+<td><strong>Existing-facility treatment</strong></td>
+<td>Grandfathers operating facilities, or caps their expansion</td>
+<td>Avoids stranding existing network and institutional infrastructure</td>
+<td>Expansion caps need a baseline, usually the existing utility service</td>
+</tr>
+<tr>
+<td><strong>Disclosure requirement</strong></td>
+<td>Requires the MW (IT and utility), water source and volume, and generation plan before approval</td>
+<td>Makes every other lever enforceable</td>
+<td>Meets resistance where NDAs are common, a practice the governor-elect proposes to ban</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-data-and-limitations">8. Data and limitations</h2>
+<ul>
+<li><strong>Mixed power bases.</strong> Published figures include IT load, utility service, onsite generation and developer "capacity." Tier totals are approximate and are <em>not</em> electricity demand forecasts.</li>
+<li><strong>Missing figures.</strong> Meta, Google, Teraplex, the carrier hotels and several public facilities publish no MW. Their absence understates the totals.</li>
+<li><strong>Approximate locations.</strong> Coordinates for proposed projects are estimates at the level of the project area.</li>
+<li><strong>The Albuquerque resolution text (R-26-91) was not reviewed.</strong> It was unavailable from Legistar during preparation, and its outcome on 7 December 2026 is not reflected here.</li>
+<li><strong>Reconciliation with the US Data Center Map.</strong> That map counts 32 New Mexico facilities. This inventory has 33 entries: it adds federal, university and withdrawn projects, and it omits aggregator-only figures that could not be confirmed (e.g. a 4,960 MW figure for Roswell, and Meta "Buildings 11/12").</li>
+<li>Following the map's <a href="https://dcmap.us/cite/">reuse terms</a>, its facility data are not republished here. It is cited only for statewide statistics.</li>
+<li><strong>Infrastructure layers.</strong> Transmission lines, substations, power plants, pipelines and telecom on the web map come from OpenStreetMap (© OpenStreetMap contributors, ODbL), queried through Overpass. OpenInfraMap renders the same data. Volunteers map it, so it can be incomplete or out of date. Plant "output" tags may record nameplate or planned capacity; use EIA-860 for official generation figures.</li>
+<li><strong>Sources.</strong> Facility rows use primary documents (DOE/NNSA environmental reviews, utility filings, company releases, county and city records), reputable news, PeeringDB and OpenStreetMap. Every row lists its sources. Research notes, including items that could not be verified, are in <a href="data/notes/"><code>data/notes/</code></a>.</li>
+</ul>
+<h2 id="full-inventory">Full inventory</h2>
+<!-- BEGIN:inventory -->
+
+<p><strong>Tier 1: Hyperscale / AI campus</strong></p>
+<table>
+<thead>
+<tr>
+<th>Facility</th>
+<th>Operator</th>
+<th>Location</th>
+<th>Status</th>
+<th>Published power (basis)</th>
+<th>Why this tier</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta Los Lunas Data Center</td>
+<td>Meta (Greater Kudu LLC)</td>
+<td>Los Lunas, Valencia Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Hyperscale cloud/AI campus (~750 acres, 7+ buildings) with AI expansion under construction. Meta publishes no MW figure; third-party estimates range ~87–400 MW. PNM contracted 290 MW solar + 268 MW storage for 'ongoing expansion load' (PRC Case 25-00048-UT). Permitted water use 163 M gal/yr (HCN).</td>
+<td><a href="https://www.pnm.com/documents/d/pnm.com/2-executive-summary">1</a> <a href="https://www.news-bulletin.com/news/los-lunas-meta-data-center-introduces-expansion-dedicated-to-artificial-intelligence/331733">2</a> <a href="https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/">3</a></td>
+</tr>
+<tr>
+<td>Project Jupiter (Stargate New Mexico)</td>
+<td>BorderPlex Digital Assets &amp; STACK Infrastructure; Oracle tenant; OpenAI end user</td>
+<td>Santa Teresa, Doña Ana Co.</td>
+<td>Under construction</td>
+<td>2,450 MW (proposed onsite generation (natural-gas fuel cells); IT load not disclosed)</td>
+<td>Multi-GW AI campus on ~1,400 acres with its own gas-fired microgrid; $165B IRB. Earlier plan: 41 gas turbines, ~2.8 GW. Air-quality permit not yet issued (hearing vacated Nov 2026). Location approximate.</td>
+<td><a href="https://www.abqjournal.com/business/project-jupiter-developers-revise-plan-swapping-gas-turbines-for-fuel-cell-system/3031145">1</a> <a href="https://www.abqjournal.com/business/doa-ana-county-approves-historic-165b-bond-for-data-center/680373">2</a> <a href="https://www.abqjournal.com/news/project-jupiter-air-permit-faces-new-delay/3157572">3</a> <a href="https://openai.com/index/five-new-stargate-sites/">4</a> <a href="https://searchlightnm.org/new-mexico-lawmakers-draft-data-center-ground-rules-for-2027-session/">5</a></td>
+</tr>
+<tr>
+<td>New Era Lea AI campus</td>
+<td>New Era Energy &amp; Digital</td>
+<td>near Caprock, Lea Co.</td>
+<td>Planned</td>
+<td>7,000 MW (announced generation (≥2 GW gas + ≥5 GW nuclear))</td>
+<td>Announced 'up to 7 GW' campus on ~3,500-acre land option. Land option only; no county action reported. Location approximate.</td>
+<td><a href="https://www.businesswire.com/news/home/20251106765936/en">1</a> <a href="https://www.abqjournal.com/business/texas-company-eyes-lea-county-for-data-center-campus/2902150">2</a></td>
+</tr>
+<tr>
+<td>Zenith Volts Roswell Data Center</td>
+<td>Zenith Volts Corp.</td>
+<td>south of Roswell, Chaves Co.</td>
+<td>Planned</td>
+<td>1,250 MW (announced power capacity (off-grid solar + battery + gas))</td>
+<td>County-approved off-grid campus, 1.25 GW+, $11.7B. County approval Aug 2025; target Nov 2027; no tenant. ABQJ reports 1.3 GW. Location approximate.</td>
+<td><a href="https://www.newswire.ca/news-releases/zenith-volts-corp-secures-county-approval-for-scalable-data-center-20-miles-south-of-roswell-nm-targeting-operation-by-november-2027-822035978.html">1</a> <a href="https://www.abqjournal.com/business/chaves-county-approves-data-center-project-amid-rising-demand-for-computing-infrastructure/2896546">2</a></td>
+</tr>
+<tr>
+<td>Roswell Information Park</td>
+<td>Roswell Information Park LLC</td>
+<td>Roswell, Chaves Co.</td>
+<td>Planned</td>
+<td>700 MW (planned phase-1 gas generation (developer cites ~6 GW eventual))</td>
+<td>Developer-proposed gas-powered campus; 700 MW first phase. No tenants named; IRB not finalized. Aggregator figure of 4,960 MW not found in primary sources. Location approximate.</td>
+<td><a href="https://www.abqjournal.com/business/data-center-developers-are-eyeing-new-mexico-will-they-be-welcomed/3147510">1</a></td>
+</tr>
+<tr>
+<td>NTUA Nenahnezad Energy Park data center</td>
+<td>Navajo Tribal Utility Authority &amp; Lion Point Capital</td>
+<td>near Fruitland, San Juan Co.</td>
+<td>Planned</td>
+<td>700 MW (proposed data center load on onsite generation)</td>
+<td>~700 MW data center proposed within a 599-acre energy park. Navajo Nation Naabik'íyáti' Committee rejected the lease 4-12 on Nov 12, 2026; full Council vote pending. Location approximate.</td>
+<td><a href="https://searchlightnm.org/navajo-nation-council-to-weigh-data-center-in-san-juan-county/">1</a></td>
+</tr>
+<tr>
+<td>Site Layer 1 (Hachita)</td>
+<td>Site Layer 1 LLC / Granite Renewables</td>
+<td>near Hachita, Grant Co.</td>
+<td>Planned</td>
+<td>301 MW (onsite generation in public notice (32 × 9.4 MW gas engines))</td>
+<td>Proposed gas-powered campus on an ~8,000-acre ranch. Prompted Grant County's 1-year moratorium (Oct 2026). MW figure reported via news summary; spot-check. Location approximate.</td>
+<td><a href="https://searchlightnm.org/grant-county-residents-raise-alarm-over-secretive-proposed-data-center/">1</a> <a href="https://www.abqjournal.com/news/grant-county-enacts-new-mexicos-latest-data-center-moratorium/3147278">2</a></td>
+</tr>
+<tr>
+<td>Google Project Rancho</td>
+<td>Google</td>
+<td>near Hobbs, Lea Co.</td>
+<td>Planned</td>
+<td>not published</td>
+<td>Hyperscale campus: 2 × 900,000 sq ft buildings on ~1,890 acres; $130B IRB. MW not disclosed. IRB approved Nov 19, 2026; NM AG inquiry opened Nov 23, 2026. Operations 2H 2029. Up to 28 AF/yr water per building in operation. Location approximate.</td>
+<td><a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/lea-county-new-mexico/">1</a> <a href="https://www.abqjournal.com/news/lea-county-approves-130-billion-google-data-center-deal/3166583">2</a> <a href="https://www.abqjournal.com/news/ag-opens-inquiry-into-googles-data-center-in-lea-county/3168116">3</a></td>
+</tr>
+<tr>
+<td>Green Data Socorro campus</td>
+<td>Green Data (with NM Tech, withdrawn)</td>
+<td>Socorro–Magdalena, Socorro Co.</td>
+<td>Inactive</td>
+<td>2,000 MW (developer claim ('2 gigawatts'))</td>
+<td>Proposed ~10,000-acre solar + data center campus. Halted June 2, 2026; Socorro County adopted a 1-year moratorium June 9, 2026. Location approximate.</td>
+<td><a href="https://www.abqjournal.com/news/developer-plans-worlds-largest-green-data-center-in-socorro/3023420">1</a> <a href="https://www.newsfromthestates.com/article/new-mexico-county-adopts-yearlong-data-center-moratorium">2</a></td>
+</tr>
+<tr>
+<td>Teraplex Gallup Tradeport</td>
+<td>Teraplex Data Centers</td>
+<td>Gallup, McKinley Co.</td>
+<td>Inactive</td>
+<td>not published</td>
+<td>Proposed ~330-acre self-powered campus (gas + solar). Withdrawn; MW never disclosed. Location approximate.</td>
+<td><a href="https://www.abqjournal.com/news/nm-counties-pass-data-center-moratoriums-what-next/3146749">1</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tier 2: Commercial colocation &amp; enterprise</strong></p>
+<table>
+<thead>
+<tr>
+<th>Facility</th>
+<th>Operator</th>
+<th>Location</th>
+<th>Status</th>
+<th>Published power (basis)</th>
+<th>Why this tier</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Csquare ABQ1</td>
+<td>Csquare (formerly Cyxtera)</td>
+<td>Albuquerque, Bernalillo Co.</td>
+<td>Operational</td>
+<td>8.6 MW (utility service capacity (1.8 MW UPS))</td>
+<td>Downtown multi-tenant colocation. 12 networks on PeeringDB.</td>
+<td><a href="https://csquare.com/data-centers/albuquerque">1</a> <a href="https://www.peeringdb.com/fac/4047">2</a></td>
+</tr>
+<tr>
+<td>Molina Healthcare data center</td>
+<td>Molina Healthcare</td>
+<td>Albuquerque, Bernalillo Co.</td>
+<td>Operational</td>
+<td>6 MW (design capacity (scalable to 12 MW))</td>
+<td>Single-company enterprise data center. 10,300 sq ft raised floor; LEED Gold.</td>
+<td><a href="https://www.arconational.com/molina-healthcare-albuquerque-new-mexico/">1</a></td>
+</tr>
+<tr>
+<td>Connect Albuquerque (Westpointe)</td>
+<td>Oppidan</td>
+<td>Albuquerque, Bernalillo Co.</td>
+<td>Planned</td>
+<td>10 MW (approved site plan)</td>
+<td>Speculative colocation/enterprise building on ~8 acres. Site plan approved July 2024; last city inspection record Dec 2025; operating status unconfirmed. Location approximate.</td>
+<td><a href="https://documents.cabq.gov/planning/development-facilitation-team/PR-2020-004747_SI-2024-00451_July_24_2024_Notice_of_Decision.pdf">1</a></td>
+</tr>
+<tr>
+<td>Atterix Raton Data Center</td>
+<td>Atterix LLC</td>
+<td>Raton, Colfax Co.</td>
+<td>Paused</td>
+<td>55 MW (maximum of phased plan (5 + 10–30 + 20 MW))</td>
+<td>Mid-scale AI/commercial proposal reusing a former retail building. Feasibility MOU (Feb 2026) appears to have lapsed; 'paused' per trackers.</td>
+<td><a href="https://www.santafenewmexican.com/news/business/ai-data-center-proposal-in-raton-draws-opposition/article_605c80c8-0a7f-4726-b790-3e2d96f882ed.html">1</a></td>
+</tr>
+<tr>
+<td>Green Data / Aetherion at Spaceport America</td>
+<td>Green Data / Aetherion</td>
+<td>Spaceport America, Sierra Co.</td>
+<td>Inactive</td>
+<td>5 MW (proposed (~4–5 MW))</td>
+<td>Small proposal on state trust land. Rejected by the State Land Commissioner Sept 3, 2026; prompted Sierra County's 18-month moratorium.</td>
+<td><a href="https://www.abqjournal.com/news/sierra-county-enacts-18-month-data-center-moratorium/3086595">1</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tier 3: Telecom, carrier hotel &amp; network edge</strong></p>
+<table>
+<thead>
+<tr>
+<th>Facility</th>
+<th>Operator</th>
+<th>Location</th>
+<th>Status</th>
+<th>Published power (basis)</th>
+<th>Why this tier</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H5 Albuquerque (505 Marquette)</td>
+<td>H5 Data Centers</td>
+<td>Albuquerque, Bernalillo Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Main NM carrier hotel: ~20 networks, ABQIX and UNM's Albuquerque GigaPoP. Building is 225,000 sq ft mixed-use; colocation floor area and MW not published.</td>
+<td><a href="https://h5datacenters.com/albuquerque-data-center.html">1</a> <a href="https://www.peeringdb.com/fac/5092">2</a> <a href="https://abqg.unm.edu/">3</a></td>
+</tr>
+<tr>
+<td>Oso Grande</td>
+<td>Oso Grande Technologies</td>
+<td>Albuquerque, Bernalillo Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Local colocation and ABQIX exchange point (since 1984). Total MW not published.</td>
+<td><a href="https://www.osogrande.com/">1</a> <a href="https://www.peeringdb.com/ix/3322">2</a></td>
+</tr>
+<tr>
+<td>bigbyte.cc (123 Central)</td>
+<td>bigbyte.cc Corp.</td>
+<td>Albuquerque, Bernalillo Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Small colocation and ABQIX exchange point.</td>
+<td><a href="https://www.bigbyte.cc/">1</a> <a href="https://www.peeringdb.com/fac/8736">2</a></td>
+</tr>
+<tr>
+<td>Southwest Cyberport</td>
+<td>Southwest Cyberport</td>
+<td>Albuquerque, Bernalillo Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Local ISP / hosting facility.</td>
+<td><a href="https://www.peeringdb.com/fac/8874">1</a> <a href="https://www.openstreetmap.org/node/1825907839">2</a></td>
+</tr>
+<tr>
+<td>Lumen Santa Teresa 1</td>
+<td>Lumen Technologies</td>
+<td>Santa Teresa, Doña Ana Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Carrier network facility (former Level 3) serving the El Paso market. Square footage from a directory listing.</td>
+<td><a href="https://www.peeringdb.com/">1</a> <a href="https://www.openstreetmap.org/">2</a></td>
+</tr>
+<tr>
+<td>Lumen (CenturyLink) Las Cruces facility</td>
+<td>Lumen (CenturyLink)</td>
+<td>Las Cruces, Doña Ana Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Telecom carrier data facility. Mapped in OpenStreetMap as telecom=data_center.</td>
+<td><a href="https://www.openstreetmap.org/way/1235255415">1</a></td>
+</tr>
+<tr>
+<td>Plateau Clovis data center</td>
+<td>Plateau Telecommunications</td>
+<td>Clovis, Curry Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Rural telecom co-op colocation. Announced 2019; current status not published. Location approximate.</td>
+<td><a href="https://www.plateautel.com/itservicestc">1</a></td>
+</tr>
+<tr>
+<td>NTUA Shiprock data center</td>
+<td>Navajo Tribal Utility Authority</td>
+<td>Shiprock, San Juan Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Tribal-utility Tier III colocation and network facility. Not a large-load project.</td>
+<td><a href="https://www.publicpower.org/periodical/article/navajo-tribal-utility-authority-details-data-center-project">1</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tier 4: DOE / NNSA national laboratory HPC</strong></p>
+<table>
+<thead>
+<tr>
+<th>Facility</th>
+<th>Operator</th>
+<th>Location</th>
+<th>Status</th>
+<th>Published power (basis)</th>
+<th>Why this tier</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LANL Strategic Computing Complex (Metropolis Center)</td>
+<td>Los Alamos National Laboratory (NNSA)</td>
+<td>Los Alamos, Los Alamos Co.</td>
+<td>Operational</td>
+<td>80 MW (required electrical service, 80 MVA (draft EA-2199))</td>
+<td>National-security supercomputing (Crossroads, Venado). Cooled entirely with reclaimed SERF effluent (~47 M gal in 2023). Lab-wide data-center cooling ≈25% of LANL's 300 M gal (FY2023). Load could reach 2–4× current within 5–10 years. Gross area reported 290–303k sq ft.</td>
+<td><a href="https://www.energy.gov/sites/default/files/2023-11/draft-ea-2199-epcu-project-2023-11_0.pdf">1</a> <a href="https://www.osti.gov/servlets/purl/2433993">2</a> <a href="https://www.energy.gov/sites/default/files/2024-09/LANL%20EPCU%20Factsheet_final.pdf">3</a></td>
+</tr>
+<tr>
+<td>Sandia National Laboratories Building 725 (725E/725W)</td>
+<td>Sandia National Laboratories (NNSA)</td>
+<td>Albuquerque (Kirtland AFB), Bernalillo Co.</td>
+<td>Operational</td>
+<td>14 MW (725E IT design capacity at full buildout)</td>
+<td>National-security HPC (Astra, Manzano, Attaway). Typical draw: Astra ~1.2 MW, Manzano ~0.72 MW, Attaway ~0.6 MW. LEED v4 Gold; 250 kW on-site PV; thermosyphons saved 554,000 gal in first six months.</td>
+<td><a href="https://datacenters.lbl.gov/sites/default/files/2023-02/Sandia%20Labs_Holistic%20Data%20Center%20Design.pdf">1</a> <a href="https://www.sandia.gov/labnews/2020/06/19/leedv4-gold/">2</a> <a href="https://newsreleases.sandia.gov/supercomputing_water/">3</a></td>
+</tr>
+<tr>
+<td>White Sands Missile Range Information Systems Facility</td>
+<td>U.S. Army, White Sands Missile Range</td>
+<td>White Sands, Doña Ana Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Installation network data center (federal). Construction scheduled 2021–2023; current status not published. Grouped with federal facilities.</td>
+<td><a href="https://www.army.mil/article/246981/wsmr_moves_forward_with_plans_to_build_state_of_the_art_information_systems_facility">1</a> <a href="https://www.openstreetmap.org/way/1519367009">2</a></td>
+</tr>
+<tr>
+<td>LANL additional supercomputing complex (planned)</td>
+<td>Los Alamos National Laboratory (NNSA)</td>
+<td>Los Alamos, Los Alamos Co.</td>
+<td>Planned</td>
+<td>100 MW (planned service, 60 MVA by 2030 rising to 100 MVA (draft SWEIS factsheet))</td>
+<td>Approved ~100,000 sq ft AI/HPC complex. Approved in the March 2026 Site-Wide EIS Record of Decision; up to 162 M gal/yr evaporative cooling. Site location not published (marker approximate).</td>
+<td><a href="https://www.energy.gov/sites/default/files/2025-02/expanded-operations-eis-0552-lanl-site-wide-2025-02.pdf">1</a> <a href="https://www.energy.gov/sites/default/files/2026-03/rod-eis-0552-lanl-site-wide-2026-03.pdf">2</a> <a href="https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/">3</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tier 5: Academic, tribal &amp; government IT / HPC</strong></p>
+<table>
+<thead>
+<tr>
+<th>Facility</th>
+<th>Operator</th>
+<th>Location</th>
+<th>Status</th>
+<th>Published power (basis)</th>
+<th>Why this tier</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NMSU ICT Building data center</td>
+<td>New Mexico State University</td>
+<td>Las Cruces, Doña Ana Co.</td>
+<td>Operational</td>
+<td>0.28 MW (measured peak demand (2012))</td>
+<td>University enterprise IT and research computing (Discovery cluster). Location approximate.</td>
+<td><a href="https://architect.nmsu.edu/documents/NMSU-Data-Center-Master-Plan.pdf">1</a> <a href="https://hpc.nmsu.edu/home/resources/discovery/">2</a></td>
+</tr>
+<tr>
+<td>UNM Center for Advanced Research Computing (CARC)</td>
+<td>University of New Mexico</td>
+<td>Albuquerque, Bernalillo Co.</td>
+<td>Operational</td>
+<td>0.27 MW (UPS capacity (270 kVA))</td>
+<td>University research HPC. Clusters Easley and Hopper; 100 Gbps to ESnet via the Albuquerque GigaPoP. Location approximate.</td>
+<td><a href="https://carc.unm.edu/about-carc/facilities-description.html">1</a></td>
+</tr>
+<tr>
+<td>UNM IT Data Center</td>
+<td>University of New Mexico</td>
+<td>Albuquerque, Bernalillo Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>University enterprise IT and departmental colocation.</td>
+<td><a href="https://it.unm.edu/sla/Datacenter-Server-Colocation-SLA-1605.pdf">1</a> <a href="https://www.openstreetmap.org/node/12387534800">2</a></td>
+</tr>
+<tr>
+<td>UNM Hospital data center</td>
+<td>UNM Hospital</td>
+<td>Albuquerque, Bernalillo Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>Public academic-hospital IT. Mapped in OpenStreetMap.</td>
+<td><a href="https://www.openstreetmap.org/node/14086231277">1</a></td>
+</tr>
+<tr>
+<td>New Mexico Tech data center (NMTHPC)</td>
+<td>New Mexico Institute of Mining and Technology</td>
+<td>Socorro, Socorro Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>University research HPC (NSF MRI award 2320162). Location approximate.</td>
+<td><a href="https://www.nmt.edu/research/computing/nmthpc.php">1</a></td>
+</tr>
+<tr>
+<td>State of New Mexico Data Center (John F. Simms Building)</td>
+<td>NM Department of Information Technology</td>
+<td>Santa Fe, Santa Fe Co.</td>
+<td>Operational</td>
+<td>not published</td>
+<td>State government enterprise IT. DoIT operates two data centers: one in the Simms Building and one in Albuquerque.</td>
+<td><a href="https://www.doit.nm.gov/about-the-department/">1</a> <a href="https://www.openstreetmap.org/way/318069356">2</a></td>
+</tr>
+</tbody>
+</table>
+<!-- END:inventory -->
+
+<h2 id="sources-and-attribution">Sources and attribution</h2>
+<ul>
+<li><strong>US Data Center Map,</strong> data as of Dec 2026. https://dcmap.us (statewide statistics only).</li>
+<li><strong>IM3 Open Source Data Center Atlas:</strong> Mongird, K., Vernon, C., Burleyson, C., Akdemir, K. Z., Rice, J. (2026). v2026.11.02. MSD-LIVE. https://doi.org/10.57931/17054299 (ODbL). This report queried the same upstream OpenStreetMap features directly: <code>scripts/fetch_osm.py</code>.</li>
+<li><strong>IM3 Projected US Data Center Locations:</strong> Mongird, K., Burleyson, C., Akdemir, K. Z., Vernon, C., Rice, J. (2026). v1.1. MSD-LIVE. https://doi.org/10.57931/3020186 (CC BY 4.0). Cited for context; it models future siting under growth scenarios.</li>
+<li><strong>OpenStreetMap:</strong> © OpenStreetMap contributors, ODbL.</li>
+<li><strong>Lawrence Berkeley National Laboratory:</strong> Shehabi, A. et al. (2024). <em>2024 United States Data Center Energy Usage Report.</em> LBNL-2001637.</li>
+<li>Facility- and policy-level sources are linked inline and in the inventory.</li>
+</ul>
+<p><em>Text and figures: CC BY 4.0. OpenStreetMap-derived data: ODbL. See <a href="LICENSE">LICENSE</a>.</em></p></section>
+<section role="tabpanel" id="tab-water" data-tab="water" hidden><h1 id="data-center-water-use-compared-with-agriculture-in-new-mexico">Data Center Water Use Compared With Agriculture in New Mexico</h1>
+<p><em>How much water do New Mexico's data centers use, existing and proposed, compared with irrigated agriculture and other water users? This page puts the disclosed figures side by side, on one scale and in common units.</em></p>
+<blockquote>
+<p><strong>Units:</strong> 1 acre-foot (AF) = 325,851 gallons, about a foot of water over a football field. 1,000 AF/yr ≈ 0.89 million gallons per day.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>Agriculture uses about 900 times more water than all disclosed data-center figures combined.</strong> Irrigated agriculture withdrew <strong>2,966,697 AF</strong> in 2020, 78% of all withdrawals in the state (<a href="https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf">NMOSE TR-56</a>). The disclosed data-center figures total about <strong>3,300 AF/yr</strong>: Meta Los Lunas, Project Jupiter, Google Project Rancho and LANL site-wide. That is about <strong>0.1%</strong> of agricultural withdrawals, and it includes projects not yet built.</li>
+<li><strong>The largest single data-center figure equals about 370 acres of alfalfa.</strong> That figure is LANL's projected site-wide use, about 1,547 AF/yr. Alfalfa alone uses an estimated <strong>630,000 AF/yr</strong> statewide on about 150,000 acres.</li>
+<li><strong>One irrigation district dwarfs every data center.</strong> The Middle Rio Grande Conservancy District diverts about <strong>276,000 AF/yr</strong>. That is roughly 550 times Meta Los Lunas's permitted use and 230 times Project Jupiter's proposed share of a water right.</li>
+<li><strong>Per acre of land, the hyperscale campuses use less water than crops.</strong> Their disclosed water divided by campus area is <strong>0.03–0.9 AF per acre</strong>. Irrigated crops and turf use <strong>1.75–4.25 AF per acre</strong>.</li>
+<li><strong>The statewide share does not settle local impact.</strong> Where the water comes from, whether it is consumed or returned, and the water used by gas plants built to power a campus all matter locally. They are discussed in section 5 below.</li>
+</ul>
+<h2 id="1-all-water-users-on-one-scale">1. All water users on one scale</h2>
+<p><img alt="Annual water use: New Mexico data centers vs. agriculture and other users" src="figures/fig4_water_scale.png" /></p>
+<p>The chart uses a logarithmic scale because the values span five orders of magnitude, from 56 AF for Google's first two buildings to nearly 3 million AF for statewide irrigated agriculture. On a linear scale every data center would be invisible.</p>
+<!-- BEGIN:water_glance -->
+<table>
+<thead>
+<tr>
+<th>Water user</th>
+<th>Type</th>
+<th>What the number measures</th>
+<th style="text-align: right;">Acre-feet / yr</th>
+<th style="text-align: right;">Million gal / yr</th>
+<th style="text-align: right;">Million gal / day</th>
+<th style="text-align: right;">Share of statewide irrigated agriculture</th>
+<th style="text-align: right;">Equivalent acres of alfalfa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Project Rancho, two buildings in operation</strong></td>
+<td>Hyperscale / AI data center</td>
+<td>maximum operating use</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.002%</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td><strong>LANL data-center cooling, FY2023</strong></td>
+<td>National-lab computing</td>
+<td>consumption</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">0.008%</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td><strong>LANL new supercomputing complex, evaporative cooling</strong></td>
+<td>National-lab computing</td>
+<td>maximum (draft SWEIS)</td>
+<td style="text-align: right;">497</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.017%</td>
+<td style="text-align: right;">118</td>
+</tr>
+<tr>
+<td><strong>Meta Los Lunas, permitted</strong></td>
+<td>Hyperscale / AI data center</td>
+<td>permitted</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.017%</td>
+<td style="text-align: right;">119</td>
+</tr>
+<tr>
+<td><strong>LANL site-wide, FY2023</strong></td>
+<td>National-lab computing</td>
+<td>consumption</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">0.031%</td>
+<td style="text-align: right;">219</td>
+</tr>
+<tr>
+<td><strong>Project Jupiter, share of Oracle's proposed water right</strong></td>
+<td>Hyperscale / AI data center</td>
+<td>proposed water right (≈half of 2,400 AF)</td>
+<td style="text-align: right;">1,200</td>
+<td style="text-align: right;">391</td>
+<td style="text-align: right;">1.07</td>
+<td style="text-align: right;">0.040%</td>
+<td style="text-align: right;">286</td>
+</tr>
+<tr>
+<td><strong>LANL site-wide, projected</strong></td>
+<td>National-lab computing</td>
+<td>projected (2026 SWEIS)</td>
+<td style="text-align: right;">1,547</td>
+<td style="text-align: right;">504</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">0.052%</td>
+<td style="text-align: right;">368</td>
+</tr>
+<tr>
+<td>Golf courses, statewide (~75 courses)</td>
+<td>Turf, cities, power &amp; other uses</td>
+<td>estimate</td>
+<td style="text-align: right;">23,400</td>
+<td style="text-align: right;">7,625</td>
+<td style="text-align: right;">20.89</td>
+<td style="text-align: right;">0.8%</td>
+<td style="text-align: right;">5,571</td>
+</tr>
+<tr>
+<td>Green and red chile, statewide</td>
+<td>Agriculture</td>
+<td>estimate</td>
+<td style="text-align: right;">24,000</td>
+<td style="text-align: right;">7,820</td>
+<td style="text-align: right;">21.43</td>
+<td style="text-align: right;">0.8%</td>
+<td style="text-align: right;">5,714</td>
+</tr>
+<tr>
+<td>Bernalillo County irrigated agriculture</td>
+<td>Agriculture</td>
+<td>withdrawal (2020)</td>
+<td style="text-align: right;">42,286</td>
+<td style="text-align: right;">13,779</td>
+<td style="text-align: right;">37.75</td>
+<td style="text-align: right;">1.4%</td>
+<td style="text-align: right;">10,068</td>
+</tr>
+<tr>
+<td>Commercial self-supplied, statewide</td>
+<td>Turf, cities, power &amp; other uses</td>
+<td>withdrawal (2020)</td>
+<td style="text-align: right;">56,627</td>
+<td style="text-align: right;">18,452</td>
+<td style="text-align: right;">50.55</td>
+<td style="text-align: right;">1.9%</td>
+<td style="text-align: right;">13,483</td>
+</tr>
+<tr>
+<td>Power (thermoelectric), statewide</td>
+<td>Turf, cities, power &amp; other uses</td>
+<td>withdrawal (2020)</td>
+<td style="text-align: right;">65,420</td>
+<td style="text-align: right;">21,317</td>
+<td style="text-align: right;">58.40</td>
+<td style="text-align: right;">2.2%</td>
+<td style="text-align: right;">15,576</td>
+</tr>
+<tr>
+<td>Bernalillo County public water supply</td>
+<td>Turf, cities, power &amp; other uses</td>
+<td>withdrawal (2020)</td>
+<td style="text-align: right;">101,835</td>
+<td style="text-align: right;">33,183</td>
+<td style="text-align: right;">90.91</td>
+<td style="text-align: right;">3.4%</td>
+<td style="text-align: right;">24,246</td>
+</tr>
+<tr>
+<td>MRGCD crop consumptive use</td>
+<td>Agriculture</td>
+<td>consumption</td>
+<td style="text-align: right;">150,000</td>
+<td style="text-align: right;">48,878</td>
+<td style="text-align: right;">133.91</td>
+<td style="text-align: right;">5.1%</td>
+<td style="text-align: right;">35,714</td>
+</tr>
+<tr>
+<td>Pecans, statewide</td>
+<td>Agriculture</td>
+<td>estimate</td>
+<td style="text-align: right;">212,500</td>
+<td style="text-align: right;">69,243</td>
+<td style="text-align: right;">189.71</td>
+<td style="text-align: right;">7.2%</td>
+<td style="text-align: right;">50,595</td>
+</tr>
+<tr>
+<td>MRGCD average diversion (2013–2017)</td>
+<td>Agriculture</td>
+<td>withdrawal</td>
+<td style="text-align: right;">276,000</td>
+<td style="text-align: right;">89,935</td>
+<td style="text-align: right;">246.40</td>
+<td style="text-align: right;">9.3%</td>
+<td style="text-align: right;">65,714</td>
+</tr>
+<tr>
+<td>Public water supply, statewide</td>
+<td>Turf, cities, power &amp; other uses</td>
+<td>withdrawal (2020)</td>
+<td style="text-align: right;">299,803</td>
+<td style="text-align: right;">97,691</td>
+<td style="text-align: right;">267.65</td>
+<td style="text-align: right;">10.1%</td>
+<td style="text-align: right;">71,382</td>
+</tr>
+<tr>
+<td>Alfalfa, statewide</td>
+<td>Agriculture</td>
+<td>estimate</td>
+<td style="text-align: right;">630,000</td>
+<td style="text-align: right;">205,286</td>
+<td style="text-align: right;">562.43</td>
+<td style="text-align: right;">21.2%</td>
+<td style="text-align: right;">150,000</td>
+</tr>
+<tr>
+<td>Irrigated agriculture, statewide</td>
+<td>Agriculture</td>
+<td>withdrawal (2020)</td>
+<td style="text-align: right;">2,966,697</td>
+<td style="text-align: right;">966,701</td>
+<td style="text-align: right;">2,648.50</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">706,356</td>
+</tr>
+</tbody>
+</table>
+<!-- END:water_glance -->
+
+<p><em>Data-center rows are in bold. "Equivalent acres of alfalfa" divides each figure by 4.2 AF/acre (the NMSU WTF4 mean of 4.22 AF/acre). Data-center figures are of different kinds: permitted, projected, maximum, consumption and a proposed water right. LANL rows overlap one another, as described in the notes below.</em></p>
+<p><strong>Notes on the data-center figures</strong></p>
+<ul>
+<li><strong>Meta Los Lunas:</strong> 163 million gal/yr permitted (<a href="https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/">High Country News, Apr 2026</a>). Meta publishes no measured use.</li>
+<li><strong>Project Jupiter:</strong> in December 2026 Oracle proposed a 2,400 AF water right and would keep roughly half for the campus (<a href="https://www.abqjournal.com/news/oracle-pitches-new-investments-for-project-jupiter-utility-connection/3172827">ABQ Journal, 1 Dec 2026</a>).</li>
+<li><strong>Google Project Rancho:</strong> up to 28 AF/yr for each building in operation; two buildings are planned (<a href="https://www.abqjournal.com/news/lea-county-approves-130-billion-google-data-center-deal/3166583">ABQ Journal, 20 Nov 2026</a>).</li>
+<li><strong>LANL:</strong> these figures are for the whole laboratory, not only its computing.</li>
+<li>Site-wide use was 300 million gallons in FY2023, about 25% of it for data-center cooling (<a href="https://www.osti.gov/servlets/purl/2433993">LA-UR-24-28928</a>).</li>
+<li>The 2026 Site-Wide EIS projects 504 million gal/yr.</li>
+<li>The new supercomputing complex's evaporative cooling would use up to 162 million gal/yr (<a href="https://www.energy.gov/sites/default/files/2025-02/expanded-operations-eis-0552-lanl-site-wide-2025-02.pdf">draft SWEIS</a>), and that is included in the projection.</li>
+<li>The Strategic Computing Complex is cooled with reclaimed effluent.</li>
+<li><strong>Sandia:</strong> publishes water <em>savings</em> rather than use. Each thermosyphon dry cooler at Building 725E is projected to save more than 4.2 million gal/yr, about 13 AF (<a href="https://newsreleases.sandia.gov/supercomputing_water/">Sandia</a>).</li>
+<li><strong>Commercial, telecom and university data centers in Albuquerque</strong> (Tiers 2, 3 and 5) publish no water figures. Most are small, grid-served rooms, many of them air-cooled.</li>
+</ul>
+<h2 id="2-the-data-center-share-of-new-mexicos-water">2. The data-center share of New Mexico's water</h2>
+<p><img alt="New Mexico water withdrawals, 2020, as 1,000 squares" src="figures/fig5_water_waffle.png" /></p>
+<p>The waffle chart divides all 2020 withdrawals (3,805,077 AF) into 1,000 squares of about 3,805 AF each. Agriculture fills 780 squares. Every disclosed data-center figure in this report, existing and proposed, would fill less than one.</p>
+<!-- BEGIN:water_statewide -->
+<table>
+<thead>
+<tr>
+<th>Category (NMOSE, 2020)</th>
+<th style="text-align: right;">Acre-feet</th>
+<th style="text-align: right;">Share of all withdrawals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Irrigated agriculture</td>
+<td style="text-align: right;">2,966,697</td>
+<td style="text-align: right;">77.97%</td>
+</tr>
+<tr>
+<td>Public water supply</td>
+<td style="text-align: right;">299,803</td>
+<td style="text-align: right;">7.88%</td>
+</tr>
+<tr>
+<td>Reservoir evaporation</td>
+<td style="text-align: right;">282,522</td>
+<td style="text-align: right;">7.42%</td>
+</tr>
+<tr>
+<td>Power (thermoelectric)</td>
+<td style="text-align: right;">65,420</td>
+<td style="text-align: right;">1.72%</td>
+</tr>
+<tr>
+<td>Mining</td>
+<td style="text-align: right;">56,752</td>
+<td style="text-align: right;">1.49%</td>
+</tr>
+<tr>
+<td>Commercial</td>
+<td style="text-align: right;">56,627</td>
+<td style="text-align: right;">1.49%</td>
+</tr>
+<tr>
+<td>Livestock</td>
+<td style="text-align: right;">38,519</td>
+<td style="text-align: right;">1.01%</td>
+</tr>
+<tr>
+<td>Self-supplied domestic</td>
+<td style="text-align: right;">30,151</td>
+<td style="text-align: right;">0.79%</td>
+</tr>
+<tr>
+<td>Industrial</td>
+<td style="text-align: right;">8,586</td>
+<td style="text-align: right;">0.23%</td>
+</tr>
+<tr>
+<td><strong>Total withdrawals</strong></td>
+<td style="text-align: right;"><strong>3,805,077</strong></td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td><em>For scale: all disclosed data-center water in this report (existing + proposed)</em></td>
+<td style="text-align: right;"><em>3,303</em></td>
+<td style="text-align: right;"><em>0.09%</em></td>
+</tr>
+</tbody>
+</table>
+<!-- END:water_statewide -->
+
+<p><em>Source: NMOSE Technical Report 56, Tables 2 and 5. Data centers are not a separate NMOSE category. Depending on how they are supplied, they fall under commercial, industrial or public water supply.</em></p>
+<h3 id="bernalillo-county-albuquerque">Bernalillo County (Albuquerque)</h3>
+<table>
+<thead>
+<tr>
+<th>Category (2020)</th>
+<th style="text-align: right;">Bernalillo County, AF</th>
+<th style="text-align: right;">Share of county withdrawals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public water supply</td>
+<td style="text-align: right;">101,835</td>
+<td style="text-align: right;">65.5%</td>
+</tr>
+<tr>
+<td>Irrigated agriculture (5,557 acres, all MRGCD)</td>
+<td style="text-align: right;">42,286</td>
+<td style="text-align: right;">27.2%</td>
+</tr>
+<tr>
+<td>Commercial</td>
+<td style="text-align: right;">6,317</td>
+<td style="text-align: right;">4.1%</td>
+</tr>
+<tr>
+<td>Industrial</td>
+<td style="text-align: right;">2,610</td>
+<td style="text-align: right;">1.7%</td>
+</tr>
+<tr>
+<td>Power</td>
+<td style="text-align: right;">302</td>
+<td style="text-align: right;">0.2%</td>
+</tr>
+<tr>
+<td><strong>Total withdrawals</strong></td>
+<td style="text-align: right;"><strong>155,537</strong></td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Source: NMOSE TR-56. Other categories were not extracted for the county, so rows do not sum to the total.</em></p>
+<ul>
+<li><strong>No disclosed data center in Bernalillo County approaches these volumes.</strong> The largest computing facility in the county is Sandia's Building 725E. It is designed for 14 MW of IT load and uses dry coolers to <em>reduce</em> water use.</li>
+<li><strong>Meta Los Lunas is next door, in Valencia County.</strong> Its permitted 500 AF would be about 1.2% of Bernalillo County's agricultural withdrawals.</li>
+</ul>
+<h2 id="3-equivalents-how-many-data-centers-fit-inside-agricultural-water-use">3. Equivalents: how many data centers fit inside agricultural water use</h2>
+<!-- BEGIN:water_equivalents -->
+<table>
+<thead>
+<tr>
+<th>This water use…</th>
+<th style="text-align: right;">…equals this many × Meta Los Lunas (500 AF)</th>
+<th style="text-align: right;">…equals this many × Project Jupiter (1,200 AF)</th>
+<th style="text-align: right;">…equals this many × LANL site-wide, projected (1,547 AF)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Golf courses, statewide (~75 courses) (23,400 AF)</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Bernalillo County irrigated agriculture (42,286 AF)</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>MRGCD crop consumptive use (150,000 AF)</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">97</td>
+</tr>
+<tr>
+<td>MRGCD average diversion (2013–2017) (276,000 AF)</td>
+<td style="text-align: right;">552</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">178</td>
+</tr>
+<tr>
+<td>Alfalfa, statewide (630,000 AF)</td>
+<td style="text-align: right;">1,260</td>
+<td style="text-align: right;">525</td>
+<td style="text-align: right;">407</td>
+</tr>
+<tr>
+<td>Irrigated agriculture, statewide (2,966,697 AF)</td>
+<td style="text-align: right;">5,933</td>
+<td style="text-align: right;">2,472</td>
+<td style="text-align: right;">1,918</td>
+</tr>
+</tbody>
+</table>
+<!-- END:water_equivalents -->
+
+<p><em>For example, read the second row across: Bernalillo County's 2020 irrigated agriculture used as much water as about 85 Meta Los Lunas campuses at their permitted level.</em></p>
+<h2 id="4-water-per-acre-of-land">4. Water per acre of land</h2>
+<p><img alt="Water per acre of land: irrigated crops and turf vs. data-center campuses" src="figures/fig6_water_per_acre.png" /></p>
+<!-- BEGIN:water_per_acre -->
+<table>
+<thead>
+<tr>
+<th>Land use</th>
+<th style="text-align: right;">Water per acre of land (AF / acre / yr)</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pecans (mature)</td>
+<td style="text-align: right;">4.25</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td>Alfalfa</td>
+<td style="text-align: right;">4.20</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td>Golf course turf</td>
+<td style="text-align: right;">4.18</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td>Sports turf, cool-season</td>
+<td style="text-align: right;">4.00</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td>Sports turf, warm-season</td>
+<td style="text-align: right;">3.25</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td>Corn</td>
+<td style="text-align: right;">3.00</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td>Chile</td>
+<td style="text-align: right;">3.00</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td>Other hay / pasture</td>
+<td style="text-align: right;">3.00</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td>Cotton</td>
+<td style="text-align: right;">2.50</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td>Winter wheat (irrigated)</td>
+<td style="text-align: right;">2.00</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td>Wine grapes</td>
+<td style="text-align: right;">1.75</td>
+<td>applied irrigation water (NMSU, GCSAA)</td>
+</tr>
+<tr>
+<td><strong>Project Jupiter campus</strong></td>
+<td style="text-align: right;">0.86</td>
+<td>1,200 AF ÷ ~1,400 campus acres (proposed water right (≈half of 2,400 AF))</td>
+</tr>
+<tr>
+<td><strong>Meta Los Lunas campus</strong></td>
+<td style="text-align: right;">0.67</td>
+<td>500 AF ÷ ~750 campus acres (permitted)</td>
+</tr>
+<tr>
+<td><strong>Google Rancho (max) campus</strong></td>
+<td style="text-align: right;">0.03</td>
+<td>56 AF ÷ ~1,890 campus acres (maximum operating use)</td>
+</tr>
+</tbody>
+</table>
+<!-- END:water_per_acre -->
+
+<p><em>Crop and turf rates are typical applied irrigation water in New Mexico:</em></p>
+<ul>
+<li><em><a href="https://pubs.nmsu.edu/water/WTF4/index.html">NMSU WTF4</a>, the mean of 2001 EBID surface-water deliveries</em></li>
+<li><em><a href="https://pubs.nmsu.edu/_h/H636/index.html">NMSU H-636</a> for pecans</em></li>
+<li><em><a href="https://pubs.nmsu.edu/_h/H504/index.html">NMSU H-504</a> for turf ET</em></li>
+<li><em>the <a href="https://gcsaa.org/docs/default-source/environment/22_waterreport_web.pdf?sfvrsn=862fcd3e_0">GCSAA</a> Southwest median of 4.18 AF/acre for golf</em></li>
+</ul>
+<p><em>Campus acreage comes from the facility inventory (approximate) and includes buildings, solar, setbacks and undeveloped land.</em></p>
+<ul>
+<li><strong>Land planning:</strong> this view matters when a campus replaces or retires irrigated farmland. On its disclosed figures, a hyperscale campus uses far less water per acre than the alfalfa or pecans it might replace.</li>
+<li><strong>The caveat:</strong> campus water figures do not include water used at power plants built to serve the campus (see below).</li>
+</ul>
+<h2 id="5-what-the-comparison-does-and-does-not-show">5. What the comparison does and does not show</h2>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Agriculture</th>
+<th>Data centers</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Withdrawal vs. consumption</strong></td>
+<td>Withdrawals partly return to rivers and aquifers. MRGCD diverts ~276,000 AF, delivers ~210,000 AF to farms, and crops consume ~150,000 AF.</td>
+<td>Evaporative cooling consumes most of what it uses. Dry and closed-loop cooling uses little.</td>
+<td>Comparing data-center consumption with agricultural <em>withdrawals</em> overstates agriculture's net impact by roughly 1.8× for MRGCD. Even on a consumption basis, MRGCD crop use alone is ~45× all disclosed data-center water.</td>
+</tr>
+<tr>
+<td><strong>Source</strong></td>
+<td>Rio Grande surface water plus groundwater; about half of statewide agricultural water is groundwater.</td>
+<td>Mostly new groundwater wells or municipal supply; LANL uses reclaimed effluent at the SCC.</td>
+<td>A new draw on a declining aquifer can matter locally regardless of the statewide share. Examples are the Ogallala under Lea County and the Los Alamos aquifer, where well levels are falling 1–2 ft per year.</td>
+</tr>
+<tr>
+<td><strong>Timing</strong></td>
+<td>Seasonal. It can be fallowed or deficit-irrigated in drought, though pecans cannot be.</td>
+<td>Constant, year-round, with peak demand in summer heat.</td>
+<td>A data center's demand does not drop in drought years, when agricultural use is curtailed.</td>
+</tr>
+<tr>
+<td><strong>Water for power</strong></td>
+<td>Counted separately (power: 65,420 AF statewide).</td>
+<td>Not counted. Gas plants and fuel cells built for a campus use water that is not in the campus figure.</td>
+<td>For self-powered campuses (Jupiter, New Era, Roswell), total water depends on the generation technology.</td>
+</tr>
+<tr>
+<td><strong>Disclosure</strong></td>
+<td>Reported by category in NMOSE TR-56 every five years.</td>
+<td>Voluntary and inconsistent; Meta and the commercial facilities publish no measured use.</td>
+<td>The comparison rests on permits, projections and maximums, not metered use.</td>
+</tr>
+<tr>
+<td><strong>Water rights</strong></td>
+<td>Senior adjudicated and acequia rights.</td>
+<td>Typically purchased or transferred rights, or new permits.</td>
+<td>Transfers from agriculture to data centers move existing use rather than adding new use. They raise their own questions about rural economies and return flows.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-agricultural-water-use-for-context">6. Agricultural water use for context</h2>
+<h3 id="by-reach-of-the-rio-grande">By reach of the Rio Grande</h3>
+<table>
+<thead>
+<tr>
+<th>Reach</th>
+<th>Key counties</th>
+<th>Manager(s)</th>
+<th style="text-align: right;">Irrigated acres (approx.)</th>
+<th>Annual water (AF)</th>
+<th>Dominant crops</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North of Albuquerque</td>
+<td>Taos, Rio Arriba, Santa Fe, Sandoval, N. Bernalillo</td>
+<td>Acequias, Pueblos, MRGCD (Cochiti and Albuquerque divisions)</td>
+<td style="text-align: right;">~45,000–55,000</td>
+<td>~130,000–180,000</td>
+<td>Grass hay, alfalfa, pasture, orchards</td>
+</tr>
+<tr>
+<td>Middle Rio Grande (Belen, Socorro)</td>
+<td>S. Bernalillo, Valencia, Socorro</td>
+<td><a href="https://www.mrgcd.com/wp-content/uploads/2021/01/MRGCD_Drought_Contingency_Plan_Final_11_19_19.pdf">MRGCD</a> (~60,000 active acres total)</td>
+<td style="text-align: right;">~45,000–50,000</td>
+<td>~210,000 farm delivery; 276,000 total MRGCD diversion</td>
+<td>Alfalfa, other hay, corn silage, chile</td>
+</tr>
+<tr>
+<td>Lower Rio Grande</td>
+<td>Sierra, Doña Ana</td>
+<td><a href="https://pubs.nmsu.edu/_circulars/CR590/index.html">EBID</a> (90,640 water-righted acres) and private wells</td>
+<td style="text-align: right;">~85,000–90,640</td>
+<td>~300,000–380,000 (surface + groundwater)</td>
+<td>Pecans, alfalfa, chile, cotton, onions</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Drought cuts surface water in the south.</strong> In 2026 the Rio Grande Project supply fell to about 236,000 AF, and EBID ended its surface season in early July (<a href="https://www.organmountainnews.com/ebid-critically-low-water-supply-2027-planning-2026/">Organ Mountain News</a>).</li>
+<li><strong>Groundwater fills the gap.</strong> Pecan growers pump groundwater to meet a demand of 4.0–4.5+ AF/acre.</li>
+</ul>
+<h3 id="largest-water-users-by-crop-and-turf-statewide-estimates">Largest water users by crop and turf, statewide estimates</h3>
+<table>
+<thead>
+<tr>
+<th>Crop / land use</th>
+<th style="text-align: right;">Irrigated acres</th>
+<th style="text-align: right;">AF / acre</th>
+<th style="text-align: right;">Total AF / yr</th>
+<th style="text-align: right;">Billion gal / yr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alfalfa</td>
+<td style="text-align: right;">150,000</td>
+<td style="text-align: right;">4.20</td>
+<td style="text-align: right;">630,000</td>
+<td style="text-align: right;">205.3</td>
+</tr>
+<tr>
+<td>Other hay / pasture</td>
+<td style="text-align: right;">120,000</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">360,000</td>
+<td style="text-align: right;">117.3</td>
+</tr>
+<tr>
+<td>Pecans</td>
+<td style="text-align: right;">~50,000</td>
+<td style="text-align: right;">4.25</td>
+<td style="text-align: right;">212,500</td>
+<td style="text-align: right;">69.2</td>
+</tr>
+<tr>
+<td>Corn (grain and silage)</td>
+<td style="text-align: right;">70,000</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">210,000</td>
+<td style="text-align: right;">68.4</td>
+</tr>
+<tr>
+<td>Winter wheat (irrigated subset)</td>
+<td style="text-align: right;">~60,000</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">120,000</td>
+<td style="text-align: right;">39.1</td>
+</tr>
+<tr>
+<td>Cotton</td>
+<td style="text-align: right;">35,000</td>
+<td style="text-align: right;">2.50</td>
+<td style="text-align: right;">87,500</td>
+<td style="text-align: right;">28.5</td>
+</tr>
+<tr>
+<td>Green and red chile</td>
+<td style="text-align: right;">8,000</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">24,000</td>
+<td style="text-align: right;">7.8</td>
+</tr>
+<tr>
+<td>Golf courses (~75)†</td>
+<td style="text-align: right;">~5,600</td>
+<td style="text-align: right;">4.18</td>
+<td style="text-align: right;">~23,400</td>
+<td style="text-align: right;">7.6</td>
+</tr>
+<tr>
+<td><em>All disclosed data-center water (for scale)</em></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><em>~3,300</em></td>
+<td style="text-align: right;"><em>~1.1</em></td>
+</tr>
+</tbody>
+</table>
+<p><em>Acreage is from <a href="https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf">NM Agricultural Statistics 2024</a>:</em></p>
+<ul>
+<li><em>Hay: 270,000 acres were harvested in 2024, 150,000 of them alfalfa. Some hay is dryland, so the totals are upper bounds.</em></li>
+<li><em>Pecans: the figure is NASS bearing acreage.</em></li>
+<li><em>Wheat: about 60,000 of 145,000 harvested acres are estimated to be irrigated.</em></li>
+</ul>
+<p><em>Totals are estimates (acres × typical rate) and need not sum to the NMOSE total.</em></p>
+<p><em>†Golf courses are classified as commercial or public supply in NMOSE data. Many New Mexico courses use reclaimed effluent. A statewide sports-turf figure (~12,000 acres) circulates but has no source, so it is omitted here.</em></p>
+<h2 id="7-method-and-limitations">7. Method and limitations</h2>
+<ul>
+<li><strong>One source file.</strong> Every number in the tables and charts on this page comes from <a href="data/water_comparison.csv"><code>data/water_comparison.csv</code></a>. <code>scripts/water.py</code> generates the tables and figures from it. The same table is in the <a href="https://tyson-swetnam.github.io/nm_data_centers_report/map/#/sql">web map database</a> as <code>water_comparison</code>.</li>
+<li><strong>No double counting.</strong> The "all disclosed data-center water" total counts each facility or site once: Meta (500), Jupiter (1,200), Google (56) and LANL projected site-wide (1,547). The LANL FY2023, data-center-cooling and new-complex rows sit inside the LANL projection and are not added again.</li>
+<li><strong>Mixed kinds of figure.</strong> Data-center figures are permits, proposals, projections and maximums, not metered use. Agricultural figures are 2020 withdrawals (NMOSE), district averages (MRGCD) or acreage × typical-rate estimates.</li>
+<li><strong>What was dropped.</strong> Items from an earlier draft that could not be verified were removed:</li>
+<li>a 21,000 AF agriculture-to-municipal transfer figure</li>
+<li>a 700–735 AF figure for a single Albuquerque golf course</li>
+<li>the statewide sports-turf acreage</li>
+<li>The verification log is in <a href="data/notes/agriculture_verification.md"><code>data/notes/agriculture_verification.md</code></a>.</li>
+</ul>
+<h2 id="references">References</h2>
+<ol>
+<li>NMOSE. <em>New Mexico Water Use by Categories 2020 (Technical Report 56).</em> <a href="https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf">PDF</a></li>
+<li>MRGCD. <em>Drought Contingency Plan (Final), 2019.</em> <a href="https://www.mrgcd.com/wp-content/uploads/2021/01/MRGCD_Drought_Contingency_Plan_Final_11_19_19.pdf">PDF</a></li>
+<li>NMSU Cooperative Extension. <em>Circular 590 (EBID)</em>, <em>Water Task Force Report 4</em>, <em>Guide H-636 (pecans)</em>, <em>Guide H-504 (turf).</em> <a href="https://pubs.nmsu.edu/_circulars/CR590/index.html">CR590</a> · <a href="https://pubs.nmsu.edu/water/WTF4/index.html">WTF4</a> · <a href="https://pubs.nmsu.edu/_h/H636/index.html">H-636</a> · <a href="https://pubs.nmsu.edu/_h/H504/index.html">H-504</a></li>
+<li>USDA NASS / NMDA. <em>New Mexico Agricultural Statistics 2024.</em> <a href="https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf">PDF</a></li>
+<li>GCSAA. <em>Golf Course Environmental Profile: Water Use and Conservation Practices (2022).</em> <a href="https://gcsaa.org/docs/default-source/environment/22_waterreport_web.pdf?sfvrsn=862fcd3e_0">PDF</a></li>
+<li>High Country News. <em>Nukes and AI require 1.4 million gallons of water a day at New Mexico lab</em> (Apr 2026). <a href="https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/">Article</a></li>
+<li>Los Alamos National Laboratory. <em>LA-UR-24-28928.</em> <a href="https://www.osti.gov/servlets/purl/2433993">OSTI</a>; DOE, <em>LANL Site-Wide EIS (draft), 2025.</em> <a href="https://www.energy.gov/sites/default/files/2025-02/expanded-operations-eis-0552-lanl-site-wide-2025-02.pdf">PDF</a></li>
+<li>Albuquerque Journal. <em>Lea County approves $130 billion Google data center deal</em> (20 Nov 2026); <em>Oracle pitches new investments for Project Jupiter utility connection</em> (1 Dec 2026).</li>
+<li>Sandia National Laboratories. <em>Supercomputing water savings.</em> <a href="https://newsreleases.sandia.gov/supercomputing_water/">News release</a></li>
+<li>Organ Mountain News. <em>EBID told to expect "critically low" water supply in 2027</em> (Aug 2026). <a href="https://www.organmountainnews.com/ebid-critically-low-water-supply-2027-planning-2026/">Article</a></li>
+</ol></section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const D = {"rows": [{"name": "Project Jupiter (Stargate New Mexico)", "short_name": "Project Jupiter (Stargate)", "operator": "BorderPlex Digital Assets & STACK Infrastructure; Oracle tenant; OpenAI end user", "city": "Santa Teresa", "county": "Do\u00f1a Ana", "status": "Under construction", "power_mw": 2450.0, "power_basis": "proposed onsite generation (natural-gas fuel cells); IT load not disclosed", "tier": 1, "lat": 31.83, "lon": -106.69, "notes": "Earlier plan: 41 gas turbines, ~2.8 GW. Air-quality permit not yet issued (hearing vacated Nov 2026). Location approximate.", "source_urls": "https://www.abqjournal.com/business/project-jupiter-developers-revise-plan-swapping-gas-turbines-for-fuel-cell-system/3031145; https://www.abqjournal.com/business/doa-ana-county-approves-historic-165b-bond-for-data-center/680373; https://www.abqjournal.com/news/project-jupiter-air-permit-faces-new-delay/3157572; https://openai.com/index/five-new-stargate-sites/; https://searchlightnm.org/new-mexico-lawmakers-draft-data-center-ground-rules-for-2027-session/"}, {"name": "Meta Los Lunas Data Center", "short_name": "Meta Los Lunas", "operator": "Meta (Greater Kudu LLC)", "city": "Los Lunas", "county": "Valencia", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 1, "lat": 34.829, "lon": -106.782, "notes": "Meta publishes no MW figure; third-party estimates range ~87\u2013400 MW. PNM contracted 290 MW solar + 268 MW storage for 'ongoing expansion load' (PRC Case 25-00048-UT). Permitted water use 163 M gal/yr (HCN).", "source_urls": "https://www.pnm.com/documents/d/pnm.com/2-executive-summary; https://www.news-bulletin.com/news/los-lunas-meta-data-center-introduces-expansion-dedicated-to-artificial-intelligence/331733; https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/"}, {"name": "New Era Lea AI campus", "short_name": "New Era Lea", "operator": "New Era Energy & Digital", "city": "near Caprock", "county": "Lea", "status": "Planned", "power_mw": 7000.0, "power_basis": "announced generation (\u22652 GW gas + \u22655 GW nuclear)", "tier": 1, "lat": 33.4, "lon": -103.7, "notes": "Land option only; no county action reported. Location approximate.", "source_urls": "https://www.businesswire.com/news/home/20251106765936/en; https://www.abqjournal.com/business/texas-company-eyes-lea-county-for-data-center-campus/2902150"}, {"name": "Roswell Information Park", "short_name": "Roswell Info Park", "operator": "Roswell Information Park LLC", "city": "Roswell", "county": "Chaves", "status": "Planned", "power_mw": 700.0, "power_basis": "planned phase-1 gas generation (developer cites ~6 GW eventual)", "tier": 1, "lat": 33.35, "lon": -104.45, "notes": "No tenants named; IRB not finalized. Aggregator figure of 4,960 MW not found in primary sources. Location approximate.", "source_urls": "https://www.abqjournal.com/business/data-center-developers-are-eyeing-new-mexico-will-they-be-welcomed/3147510"}, {"name": "Zenith Volts Roswell Data Center", "short_name": "Zenith Volts Roswell", "operator": "Zenith Volts Corp.", "city": "south of Roswell", "county": "Chaves", "status": "Planned", "power_mw": 1250.0, "power_basis": "announced power capacity (off-grid solar + battery + gas)", "tier": 1, "lat": 33.1, "lon": -104.5, "notes": "County approval Aug 2025; target Nov 2027; no tenant. ABQJ reports 1.3 GW. Location approximate.", "source_urls": "https://www.newswire.ca/news-releases/zenith-volts-corp-secures-county-approval-for-scalable-data-center-20-miles-south-of-roswell-nm-targeting-operation-by-november-2027-822035978.html; https://www.abqjournal.com/business/chaves-county-approves-data-center-project-amid-rising-demand-for-computing-infrastructure/2896546"}, {"name": "Google Project Rancho", "short_name": "Google Project Rancho", "operator": "Google", "city": "near Hobbs", "county": "Lea", "status": "Planned", "power_mw": null, "power_basis": "", "tier": 1, "lat": 32.79, "lon": -103.27, "notes": "MW not disclosed. IRB approved Nov 19, 2026; NM AG inquiry opened Nov 23, 2026. Operations 2H 2029. Up to 28 AF/yr water per building in operation. Location approximate.", "source_urls": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/lea-county-new-mexico/; https://www.abqjournal.com/news/lea-county-approves-130-billion-google-data-center-deal/3166583; https://www.abqjournal.com/news/ag-opens-inquiry-into-googles-data-center-in-lea-county/3168116"}, {"name": "NTUA Nenahnezad Energy Park data center", "short_name": "NTUA Nenahnezad", "operator": "Navajo Tribal Utility Authority & Lion Point Capital", "city": "near Fruitland", "county": "San Juan", "status": "Planned", "power_mw": 700.0, "power_basis": "proposed data center load on onsite generation", "tier": 1, "lat": 36.7, "lon": -108.44, "notes": "Navajo Nation Naabik'\u00edy\u00e1ti' Committee rejected the lease 4-12 on Nov 12, 2026; full Council vote pending. Location approximate.", "source_urls": "https://searchlightnm.org/navajo-nation-council-to-weigh-data-center-in-san-juan-county/"}, {"name": "Site Layer 1 (Hachita)", "short_name": "Site Layer 1 (Hachita)", "operator": "Site Layer 1 LLC / Granite Renewables", "city": "near Hachita", "county": "Grant", "status": "Planned", "power_mw": 300.8, "power_basis": "onsite generation in public notice (32 \u00d7 9.4 MW gas engines)", "tier": 1, "lat": 31.6, "lon": -108.4, "notes": "Prompted Grant County's 1-year moratorium (Oct 2026). MW figure reported via news summary; spot-check. Location approximate.", "source_urls": "https://searchlightnm.org/grant-county-residents-raise-alarm-over-secretive-proposed-data-center/; https://www.abqjournal.com/news/grant-county-enacts-new-mexicos-latest-data-center-moratorium/3147278"}, {"name": "Green Data Socorro campus", "short_name": "Green Data Socorro", "operator": "Green Data (with NM Tech, withdrawn)", "city": "Socorro\u2013Magdalena", "county": "Socorro", "status": "Inactive", "power_mw": 2000.0, "power_basis": "developer claim ('2 gigawatts')", "tier": 1, "lat": 34.1, "lon": -107.1, "notes": "Halted June 2, 2026; Socorro County adopted a 1-year moratorium June 9, 2026. Location approximate.", "source_urls": "https://www.abqjournal.com/news/developer-plans-worlds-largest-green-data-center-in-socorro/3023420; https://www.newsfromthestates.com/article/new-mexico-county-adopts-yearlong-data-center-moratorium"}, {"name": "Teraplex Gallup Tradeport", "short_name": "Teraplex Gallup", "operator": "Teraplex Data Centers", "city": "Gallup", "county": "McKinley", "status": "Inactive", "power_mw": null, "power_basis": "", "tier": 1, "lat": 35.5, "lon": -108.8, "notes": "Withdrawn; MW never disclosed. Location approximate.", "source_urls": "https://www.abqjournal.com/news/nm-counties-pass-data-center-moratoriums-what-next/3146749"}, {"name": "Atterix Raton Data Center", "short_name": "Atterix Raton", "operator": "Atterix LLC", "city": "Raton", "county": "Colfax", "status": "Paused", "power_mw": 55.0, "power_basis": "maximum of phased plan (5 + 10\u201330 + 20 MW)", "tier": 2, "lat": 36.89, "lon": -104.44, "notes": "Feasibility MOU (Feb 2026) appears to have lapsed; 'paused' per trackers.", "source_urls": "https://www.santafenewmexican.com/news/business/ai-data-center-proposal-in-raton-draws-opposition/article_605c80c8-0a7f-4726-b790-3e2d96f882ed.html"}, {"name": "Molina Healthcare data center", "short_name": "Molina Healthcare ABQ", "operator": "Molina Healthcare", "city": "Albuquerque", "county": "Bernalillo", "status": "Operational", "power_mw": 6.0, "power_basis": "design capacity (scalable to 12 MW)", "tier": 2, "lat": 34.9955, "lon": -106.618, "notes": "10,300 sq ft raised floor; LEED Gold.", "source_urls": "https://www.arconational.com/molina-healthcare-albuquerque-new-mexico/"}, {"name": "Connect Albuquerque (Westpointe)", "short_name": "Connect Albuquerque", "operator": "Oppidan", "city": "Albuquerque", "county": "Bernalillo", "status": "Planned", "power_mw": 10.0, "power_basis": "approved site plan", "tier": 2, "lat": 35.09, "lon": -106.74, "notes": "Site plan approved July 2024; last city inspection record Dec 2025; operating status unconfirmed. Location approximate.", "source_urls": "https://documents.cabq.gov/planning/development-facilitation-team/PR-2020-004747_SI-2024-00451_July_24_2024_Notice_of_Decision.pdf"}, {"name": "Csquare ABQ1", "short_name": "Csquare ABQ1", "operator": "Csquare (formerly Cyxtera)", "city": "Albuquerque", "county": "Bernalillo", "status": "Operational", "power_mw": 8.6, "power_basis": "utility service capacity (1.8 MW UPS)", "tier": 2, "lat": 35.086183, "lon": -106.651864, "notes": "12 networks on PeeringDB.", "source_urls": "https://csquare.com/data-centers/albuquerque; https://www.peeringdb.com/fac/4047"}, {"name": "Green Data / Aetherion at Spaceport America", "short_name": "Spaceport proposal", "operator": "Green Data / Aetherion", "city": "Spaceport America", "county": "Sierra", "status": "Inactive", "power_mw": 5.0, "power_basis": "proposed (~4\u20135 MW)", "tier": 2, "lat": 32.99, "lon": -106.97, "notes": "Rejected by the State Land Commissioner Sept 3, 2026; prompted Sierra County's 18-month moratorium.", "source_urls": "https://www.abqjournal.com/news/sierra-county-enacts-18-month-data-center-moratorium/3086595"}, {"name": "H5 Albuquerque (505 Marquette)", "short_name": "H5 / 505 Marquette", "operator": "H5 Data Centers", "city": "Albuquerque", "county": "Bernalillo", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 3, "lat": 35.088555, "lon": -106.652284, "notes": "Building is 225,000 sq ft mixed-use; colocation floor area and MW not published.", "source_urls": "https://h5datacenters.com/albuquerque-data-center.html; https://www.peeringdb.com/fac/5092; https://abqg.unm.edu/"}, {"name": "Oso Grande", "short_name": "Oso Grande", "operator": "Oso Grande Technologies", "city": "Albuquerque", "county": "Bernalillo", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 3, "lat": 35.09252, "lon": -106.653315, "notes": "Total MW not published.", "source_urls": "https://www.osogrande.com/; https://www.peeringdb.com/ix/3322"}, {"name": "bigbyte.cc (123 Central)", "short_name": "bigbyte.cc", "operator": "bigbyte.cc Corp.", "city": "Albuquerque", "county": "Bernalillo", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 3, "lat": 35.084508, "lon": -106.648933, "notes": "", "source_urls": "https://www.bigbyte.cc/; https://www.peeringdb.com/fac/8736"}, {"name": "Southwest Cyberport", "short_name": "Southwest Cyberport", "operator": "Southwest Cyberport", "city": "Albuquerque", "county": "Bernalillo", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 3, "lat": 35.1033, "lon": -106.5893, "notes": "", "source_urls": "https://www.peeringdb.com/fac/8874; https://www.openstreetmap.org/node/1825907839"}, {"name": "Lumen Santa Teresa 1", "short_name": "Lumen Santa Teresa", "operator": "Lumen Technologies", "city": "Santa Teresa", "county": "Do\u00f1a Ana", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 3, "lat": 31.8667, "lon": -106.6992, "notes": "Square footage from a directory listing.", "source_urls": "https://www.peeringdb.com/; https://www.openstreetmap.org/"}, {"name": "Lumen (CenturyLink) Las Cruces facility", "short_name": "Lumen Las Cruces", "operator": "Lumen (CenturyLink)", "city": "Las Cruces", "county": "Do\u00f1a Ana", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 3, "lat": 32.3097, "lon": -106.7292, "notes": "Mapped in OpenStreetMap as telecom=data_center.", "source_urls": "https://www.openstreetmap.org/way/1235255415"}, {"name": "Plateau Clovis data center", "short_name": "Plateau Clovis", "operator": "Plateau Telecommunications", "city": "Clovis", "county": "Curry", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 3, "lat": 34.45, "lon": -103.2, "notes": "Announced 2019; current status not published. Location approximate.", "source_urls": "https://www.plateautel.com/itservicestc"}, {"name": "NTUA Shiprock data center", "short_name": "NTUA Shiprock", "operator": "Navajo Tribal Utility Authority", "city": "Shiprock", "county": "San Juan", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 3, "lat": 36.79, "lon": -108.69, "notes": "Not a large-load project.", "source_urls": "https://www.publicpower.org/periodical/article/navajo-tribal-utility-authority-details-data-center-project"}, {"name": "LANL Strategic Computing Complex (Metropolis Center)", "short_name": "LANL Strategic Computing Complex", "operator": "Los Alamos National Laboratory (NNSA)", "city": "Los Alamos", "county": "Los Alamos", "status": "Operational", "power_mw": 80.0, "power_basis": "required electrical service, 80 MVA (draft EA-2199)", "tier": 4, "lat": 35.874, "lon": -106.327, "notes": "Cooled entirely with reclaimed SERF effluent (~47 M gal in 2023). Lab-wide data-center cooling \u224825% of LANL's 300 M gal (FY2023). Load could reach 2\u20134\u00d7 current within 5\u201310 years. Gross area reported 290\u2013303k sq ft.", "source_urls": "https://www.energy.gov/sites/default/files/2023-11/draft-ea-2199-epcu-project-2023-11_0.pdf; https://www.osti.gov/servlets/purl/2433993; https://www.energy.gov/sites/default/files/2024-09/LANL%20EPCU%20Factsheet_final.pdf"}, {"name": "LANL additional supercomputing complex (planned)", "short_name": "LANL new supercomputing complex", "operator": "Los Alamos National Laboratory (NNSA)", "city": "Los Alamos", "county": "Los Alamos", "status": "Planned", "power_mw": 100.0, "power_basis": "planned service, 60 MVA by 2030 rising to 100 MVA (draft SWEIS factsheet)", "tier": 4, "lat": 35.86, "lon": -106.3, "notes": "Approved in the March 2026 Site-Wide EIS Record of Decision; up to 162 M gal/yr evaporative cooling. Site location not published (marker approximate).", "source_urls": "https://www.energy.gov/sites/default/files/2025-02/expanded-operations-eis-0552-lanl-site-wide-2025-02.pdf; https://www.energy.gov/sites/default/files/2026-03/rod-eis-0552-lanl-site-wide-2026-03.pdf; https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/"}, {"name": "Sandia National Laboratories Building 725 (725E/725W)", "short_name": "Sandia Bldg 725", "operator": "Sandia National Laboratories (NNSA)", "city": "Albuquerque (Kirtland AFB)", "county": "Bernalillo", "status": "Operational", "power_mw": 14.0, "power_basis": "725E IT design capacity at full buildout", "tier": 4, "lat": 35.0499, "lon": -106.5428, "notes": "Typical draw: Astra ~1.2 MW, Manzano ~0.72 MW, Attaway ~0.6 MW. LEED v4 Gold; 250 kW on-site PV; thermosyphons saved 554,000 gal in first six months.", "source_urls": "https://datacenters.lbl.gov/sites/default/files/2023-02/Sandia%20Labs_Holistic%20Data%20Center%20Design.pdf; https://www.sandia.gov/labnews/2020/06/19/leedv4-gold/; https://newsreleases.sandia.gov/supercomputing_water/"}, {"name": "White Sands Missile Range Information Systems Facility", "short_name": "WSMR Info Systems Facility", "operator": "U.S. Army, White Sands Missile Range", "city": "White Sands", "county": "Do\u00f1a Ana", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 4, "lat": 32.3805, "lon": -106.4811, "notes": "Construction scheduled 2021\u20132023; current status not published. Grouped with federal facilities.", "source_urls": "https://www.army.mil/article/246981/wsmr_moves_forward_with_plans_to_build_state_of_the_art_information_systems_facility; https://www.openstreetmap.org/way/1519367009"}, {"name": "UNM Center for Advanced Research Computing (CARC)", "short_name": "UNM CARC", "operator": "University of New Mexico", "city": "Albuquerque", "county": "Bernalillo", "status": "Operational", "power_mw": 0.27, "power_basis": "UPS capacity (270 kVA)", "tier": 5, "lat": 35.082, "lon": -106.626, "notes": "Clusters Easley and Hopper; 100 Gbps to ESnet via the Albuquerque GigaPoP. Location approximate.", "source_urls": "https://carc.unm.edu/about-carc/facilities-description.html"}, {"name": "UNM IT Data Center", "short_name": "UNM IT Data Center", "operator": "University of New Mexico", "city": "Albuquerque", "county": "Bernalillo", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 5, "lat": 35.0867, "lon": -106.6153, "notes": "", "source_urls": "https://it.unm.edu/sla/Datacenter-Server-Colocation-SLA-1605.pdf; https://www.openstreetmap.org/node/12387534800"}, {"name": "UNM Hospital data center", "short_name": "UNMH data center", "operator": "UNM Hospital", "city": "Albuquerque", "county": "Bernalillo", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 5, "lat": 35.0897, "lon": -106.6191, "notes": "Mapped in OpenStreetMap.", "source_urls": "https://www.openstreetmap.org/node/14086231277"}, {"name": "NMSU ICT Building data center", "short_name": "NMSU data center", "operator": "New Mexico State University", "city": "Las Cruces", "county": "Do\u00f1a Ana", "status": "Operational", "power_mw": 0.28, "power_basis": "measured peak demand (2012)", "tier": 5, "lat": 32.2795, "lon": -106.7477, "notes": "Location approximate.", "source_urls": "https://architect.nmsu.edu/documents/NMSU-Data-Center-Master-Plan.pdf; https://hpc.nmsu.edu/home/resources/discovery/"}, {"name": "New Mexico Tech data center (NMTHPC)", "short_name": "NM Tech data center", "operator": "New Mexico Institute of Mining and Technology", "city": "Socorro", "county": "Socorro", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 5, "lat": 34.066, "lon": -106.906, "notes": "Location approximate.", "source_urls": "https://www.nmt.edu/research/computing/nmthpc.php"}, {"name": "State of New Mexico Data Center (John F. Simms Building)", "short_name": "NM State Data Center (Simms)", "operator": "NM Department of Information Technology", "city": "Santa Fe", "county": "Santa Fe", "status": "Operational", "power_mw": null, "power_basis": "", "tier": 5, "lat": 35.6725, "lon": -105.9566, "notes": "DoIT operates two data centers: one in the Simms Building and one in Albuquerque.", "source_urls": "https://www.doit.nm.gov/about-the-department/; https://www.openstreetmap.org/way/318069356"}], "tiers": {"1": {"label": "Hyperscale / AI campus", "family": "hyperscale"}, "2": {"label": "Commercial colocation & enterprise", "family": "commercial"}, "3": {"label": "Telecom, carrier hotel & network edge", "family": "commercial"}, "4": {"label": "DOE / NNSA national laboratory HPC", "family": "public"}, "5": {"label": "Academic, tribal & government IT / HPC", "family": "public"}}, "family": {"hyperscale": {"label": "Hyperscale / AI (Tier 1)", "light": "#f47230", "dark": "#e76624"}, "commercial": {"label": "Commercial & telecom (Tiers 2\u20133)", "light": "#257de0", "dark": "#338ced"}, "public": {"label": "Public-mission: labs, universities, government (Tiers 4\u20135)", "light": "#00b894", "dark": "#00a888"}}};
+
+/* ---------- tabs (hash-routed: #report, #water) ---------- */
+let leafletMap = null;
+function showTab(slug) {
+  const btns = document.querySelectorAll("nav.tabs button");
+  if (![...btns].some(b => b.dataset.tab === slug)) slug = btns[0].dataset.tab;
+  btns.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === slug)));
+  document.querySelectorAll("section[role=tabpanel]").forEach(s => s.hidden = s.dataset.tab !== slug);
+  if (leafletMap) setTimeout(() => leafletMap.invalidateSize(), 0);
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
+  history.replaceState(null, "", "#" + b.dataset.tab); showTab(b.dataset.tab); window.scrollTo(0, 0);
+}));
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1));
+const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+const famColor = f => css("--" + f);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const links = s => (s || "").split(/\s*;\s*/).filter(Boolean).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ");
+
+/* ---------- interactive map (replaces the static map figure) ---------- */
+(function () {
+  const img = document.querySelector('img[src*="fig3_map"]');
+  if (!img || typeof L === "undefined") return;
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<div class="legend">${Object.entries(D.family).map(([k, v]) => `<span style="--c:var(--${k})">${esc(v.label)}</span>`).join("")}</div>
+    <div class="filters">${Object.entries(D.tiers).map(([t, v]) => `<label><input type="checkbox" data-tier="${t}" checked> T${t} ${esc(v.label)}</label>`).join("")}</div>
+    <div id="map" role="img" aria-label="Map of New Mexico data centers by tier"></div>
+    <p style="font-size:.8rem;color:var(--text-secondary)">Circle area is proportional to published MW (facilities without a published figure are drawn at minimum size). Hatched/dashed outline = not yet operational. Locations are approximate (city or project-area level for proposed projects). Basemap © OpenStreetMap contributors.</p>`;
+  img.closest("p").replaceWith(wrap);
+  const map = leafletMap = L.map("map", { scrollWheelZoom: false }).setView([34.4, -106.1], 6);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18, attribution: "© OpenStreetMap contributors" }).addTo(map);
+  const layers = {};
+  D.rows.filter(r => r.lat != null).sort((a, b) => (b.power_mw || 0) - (a.power_mw || 0)).forEach(r => {
+    const fam = D.tiers[r.tier].family;
+    const radius = 5 + 1.1 * Math.sqrt(r.power_mw || 1);
+    const op = r.status === "Operational";
+    const m = L.circleMarker([r.lat, r.lon], {
+      radius, color: op ? "#ffffff" : famColor(fam), weight: op ? 2 : 2.5, dashArray: op ? null : "4 3",
+      fillColor: famColor(fam), fillOpacity: op ? 0.85 : 0.35 });
+    m.bindPopup(`<strong>${esc(r.name)}</strong><br>${esc(r.operator)} · ${esc(r.city)}, ${esc(r.county)} Co.<br>
+      Tier ${r.tier}: ${esc(D.tiers[r.tier].label)}<br>Status: ${esc(r.status)}<br>
+      Power: ${r.power_mw != null ? r.power_mw.toLocaleString() + " MW (" + esc(r.power_basis) + ")" : "not published"}<br>
+      ${r.notes ? `<em>${esc(r.notes)}</em><br>` : ""}Sources: ${links(r.source_urls)}`);
+    (layers[r.tier] ||= L.layerGroup().addTo(map)).addLayer(m);
+  });
+  wrap.querySelectorAll("input[data-tier]").forEach(cb => cb.addEventListener("change", e => {
+    const g = layers[e.target.dataset.tier]; if (!g) return;
+    e.target.checked ? g.addTo(map) : map.removeLayer(g);
+  }));
+})();
+
+/* ---------- interactive log-scale bar chart (replaces fig1) ---------- */
+(function () {
+  const img = document.querySelector('img[src*="fig1_power"]');
+  if (!img) return;
+  const rows = D.rows.filter(r => r.power_mw).sort((a, b) => b.power_mw - a.power_mw);
+  const W = 900, rowH = 22, left = 230, right = 150, top = 30, H = top + rows.length * rowH + 30;
+  const max = Math.max(...rows.map(r => r.power_mw)) * 1.5, min = 0.5;
+  const x = v => left + (Math.log10(v) - Math.log10(min)) / (Math.log10(max) - Math.log10(min)) * (W - left - right);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Published power by facility, log scale">`;
+  [1, 10, 100, 1000, 10000].filter(v => v < max).forEach(v => {
+    s += `<line class="gridline" x1="${x(v)}" x2="${x(v)}" y1="${top - 6}" y2="${H - 26}" stroke-width="1"/>
+          <text class="muted" x="${x(v)}" y="${H - 10}" text-anchor="middle">${v >= 1000 ? v / 1000 + " GW" : v + " MW"}</text>`;
+  });
+  rows.forEach((r, i) => {
+    const fam = D.tiers[r.tier].family, y = top + i * rowH, op = r.status === "Operational";
+    const w = Math.max(2, x(r.power_mw) - left);
+    s += `<g class="bar" data-i="${i}">
+      <rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>
+      <text x="${left - 8}" y="${y + 15}" text-anchor="end">${esc(r.short_name)} (T${r.tier})</text>
+      <rect x="${left}" y="${y + 4}" width="${w}" height="${rowH - 8}" rx="4" fill="var(--${fam})" fill-opacity="${op ? 1 : 0.35}" stroke="var(--${fam})" stroke-width="${op ? 0 : 1.5}" stroke-dasharray="${op ? "" : "4 3"}"/>
+      <text class="muted" x="${left + w + 6}" y="${y + 15}">${r.power_mw.toLocaleString()} MW · ${esc(r.status.toLowerCase())}</text></g>`;
+  });
+  s += `</svg>`;
+  const div = document.createElement("div");
+  div.className = "chart";
+  div.innerHTML = `<div class="legend">${Object.entries(D.family).map(([k, v]) => `<span style="--c:var(--${k})">${esc(v.label)}</span>`).join("")}<span style="--c:transparent;border:1px dashed var(--text-secondary);border-radius:3px;padding:0 4px">faded/dashed = not yet operational</span></div>${s}<div class="tip"></div>`;
+  img.closest("p").replaceWith(div);
+  const tip = div.querySelector(".tip");
+  div.querySelectorAll("g.bar").forEach(g => {
+    g.addEventListener("mousemove", e => {
+      const r = rows[+g.dataset.i], b = div.getBoundingClientRect();
+      tip.innerHTML = `<strong>${esc(r.name)}</strong><br>${esc(r.operator)} · ${esc(r.city)}<br>${r.power_mw.toLocaleString()} MW (${esc(r.power_basis)})<br>Status: ${esc(r.status)}<br>Tier ${r.tier}: ${esc(D.tiers[r.tier].label)}`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(e.clientX - b.left + 14, b.width - 330) + "px";
+      tip.style.top = (e.clientY - b.top + 14) + "px";
+    });
+    g.addEventListener("mouseleave", () => tip.style.display = "none");
+  });
+})();
+</script>
+</body>
+</html>

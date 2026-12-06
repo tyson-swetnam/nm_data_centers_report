@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Mexico Data Centers: Web Map</title>
+  <meta name="description" content="Interactive map of New Mexico data centers by tier, local moratoria, and energy infrastructure, with a threshold explorer and in-browser SQL (DuckDB-Wasm).">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="./src/styles.css">
+  <!-- Same engine pins as tyson-swetnam/geri-kmap: duckdb-wasm 1.33.1-dev65.0 embeds DuckDB 1.5.x.
+       Keep browser SQL to DuckDB 1.5 syntax. No build step: ES modules + importmap. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "maplibre-gl": "https://esm.sh/maplibre-gl@4.7.1",
+      "@duckdb/duckdb-wasm": "https://esm.sh/@duckdb/duckdb-wasm@1.33.1-dev65.0"
+    }
+  }
+  </script>
+</head>
+<body class="viz-root">
+  <header id="topbar">
+    <button id="sidebar-toggle" aria-label="Toggle panel" aria-controls="sidebar" aria-expanded="true">☰</button>
+    <div class="brand">NM Data Centers <span class="brand-sub">· typology map</span></div>
+    <nav class="tabs" role="tablist">
+      <a href="#/map" data-view="map" role="tab">Map</a>
+      <a href="#/sql" data-view="sql" role="tab">SQL</a>
+      <a href="#/data" data-view="data" role="tab">Data</a>
+      <a href="../" class="ext">Report ↗</a>
+    </nav>
+    <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle light/dark">◐</button>
+  </header>
+
+  <div id="app">
+    <aside id="sidebar">
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search facilities, operators, counties…" autocomplete="off" aria-label="Search">
+        <div id="q-results" class="q-results" role="listbox"></div>
+      </div>
+      <div id="sidebar-scroll">
+        <section class="panel">
+          <h3>Layers</h3>
+          <div id="layer-toggles" class="toggles"></div>
+          <div class="sub">Size data centers by</div>
+          <div id="size-toggle" class="chips"></div>
+        </section>
+        <section class="panel">
+          <h3>Filter facilities</h3>
+          <div class="sub">Tier</div>
+          <div id="tier-filters" class="chips"></div>
+          <div class="sub">Status</div>
+          <div id="status-filters" class="chips"></div>
+        </section>
+        <section class="panel threshold">
+          <h3>Threshold explorer</h3>
+          <p class="hint">Which facilities would a size-based definition capture? Uses each facility's <em>published</em> MW (bases differ). Withdrawn projects excluded.</p>
+          <label class="slider-row">
+            <span>Threshold</span>
+            <input id="mw" type="range" min="0" max="8" step="1" value="0" aria-describedby="mw-val">
+            <output id="mw-val">off</output>
+          </label>
+          <div class="presets" id="mw-presets"></div>
+          <div class="sub">Carve-outs</div>
+          <div id="carveouts" class="toggles"></div>
+          <div id="threshold-result" class="threshold-result" aria-live="polite"></div>
+        </section>
+        <section class="panel">
+          <h3>In view <span id="inview-count" class="count">0</span></h3>
+          <div id="inview" class="inview"></div>
+        </section>
+      </div>
+      <footer>
+        <span id="db-status" aria-live="polite">Loading data…</span>
+        · <a href="https://github.com/tyson-swetnam/nm_data_centers_report" target="_blank" rel="noopener">Source</a>
+      </footer>
+    </aside>
+
+    <main id="viewport">
+      <section id="view-map" class="view active">
+        <div id="map" role="region" aria-label="Map of New Mexico data centers"></div>
+        <div id="legend" class="legend"></div>
+        <aside id="details" class="details" hidden></aside>
+      </section>
+      <section id="view-sql" class="view">
+        <div class="pane">
+          <h2>SQL explorer</h2>
+          <p>Query the database in your browser with <a href="https://duckdb.org/docs/api/wasm/overview" target="_blank" rel="noopener">DuckDB-Wasm</a>. The Parquet tables are read over HTTP range requests.</p>
+          <div id="starters" class="presets"></div>
+          <textarea id="sql" spellcheck="false" rows="7" aria-label="SQL query"></textarea>
+          <div class="row"><button id="run">Run ▸</button><button id="csv" disabled>Download CSV</button><span id="sql-msg" class="hint"></span></div>
+          <div id="sql-out" class="table-wrap"></div>
+        </div>
+      </section>
+      <section id="view-data" class="view">
+        <div class="pane" id="data-pane"></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
