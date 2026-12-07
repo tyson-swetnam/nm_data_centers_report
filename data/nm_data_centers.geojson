@@ -42,13 +42,13 @@
     "city": "Los Lunas",
     "county": "Valencia",
     "status": "Operational",
-    "power_mw": null,
-    "power_basis": "",
+    "power_mw": 130.0,
+    "power_basis": "average load implied by Meta-reported 2024 electricity use: 1,143,067 MWh \u00f7 8,784 h; capacity and peak not published, so peak is at least this",
     "sqft": "",
     "tier": 1,
     "tier_rationale": "Hyperscale cloud/AI campus (~750 acres per third-party trackers, 7+ buildings); AI expansion announced 2024",
-    "notes": "Meta publishes no MW figure; third-party trackers give ~87 MW (new AI buildings only, Epoch AI) to ~400 MW (dcmap, flagged as estimated). Meta reports annual electricity use at Los Lunas (1,143 GWh in 2024, a ~130 MW average) and water withdrawal (252 megaliters in 2024, ~204 AF). PNM contracted 290 MW solar + 268 MW storage for 'ongoing expansion load' (PRC Case 25-00048-UT). Permitted water use 163 M gal/yr (HCN). Electrical contractor PASE reports that the buildings it worked on (over 1.5 M sq ft) 'utilize 120+ MW' (Jan 2025); an investment blog cites ~3.8 M sq ft in eight buildings at ~40 MW each (Mar 2026). Neither is a Meta disclosure.",
-    "source_urls": "https://www.pnm.com/documents/d/pnm.com/2-executive-summary; https://www.news-bulletin.com/news/los-lunas-meta-data-center-introduces-expansion-dedicated-to-artificial-intelligence/331733; https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/; https://www.pase.com/news/pase-celebrates-completion-of-new-mexico-meta-data-centers/; https://www.mmcginvest.com/post/the-desert-becomes-a-data-center-meta-s-3-3-billion-bet-on-los-lunas-new-mexico; https://sustainability.atmeta.com/asset/2025-environmental-data-index; https://epoch.ai/data/ai-data-centers/directory/meta-los-lunas"
+    "notes": "Meta publishes no capacity or peak MW figure; the 130 MW shown is the average implied by its reported 2024 electricity use. Third-party trackers give ~87 MW (new AI buildings only, Epoch AI) to ~400 MW (dcmap, flagged as estimated). Meta also reports water withdrawal (252 megaliters in 2024, ~204 AF). PNM contracted 290 MW solar + 268 MW storage for 'ongoing expansion load' (PRC Case 25-00048-UT). Permitted water use 163 M gal/yr (HCN). Electrical contractor PASE reports that the buildings it worked on (over 1.5 M sq ft) 'utilize 120+ MW' (Jan 2025); an investment blog cites ~3.8 M sq ft in eight buildings at ~40 MW each (Mar 2026). Neither is a Meta disclosure. Contracted power at buildout: PNM has contracted 1,175 MW of renewables and 368 MW of storage for Meta (PRC Case 25-00048-UT; Meta's fact sheet lists 1,465 MW and 488 MW). Matching annual energy at typical wind/solar capacity factors implies roughly 360 MW average and ~425 MW peak at buildout (this report's estimate, not a Meta figure).",
+    "source_urls": "https://www.pnm.com/documents/d/pnm.com/2-executive-summary; https://www.news-bulletin.com/news/los-lunas-meta-data-center-introduces-expansion-dedicated-to-artificial-intelligence/331733; https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/; https://www.pase.com/news/pase-celebrates-completion-of-new-mexico-meta-data-centers/; https://www.mmcginvest.com/post/the-desert-becomes-a-data-center-meta-s-3-3-billion-bet-on-los-lunas-new-mexico; https://sustainability.atmeta.com/asset/2025-environmental-data-index; https://epoch.ai/data/ai-data-centers/directory/meta-los-lunas; https://www.nmlegis.gov/handouts/WNR%20071326%20Item%207%20PRC%20Data%20Centers%20Large%20Load%20Energy%20Use.pdf; https://datacenters.atmeta.com/asset/los-lunas"
    }
   },
   {
@@ -417,12 +417,12 @@
     "city": "Albuquerque",
     "county": "Bernalillo",
     "status": "Operational",
-    "power_mw": null,
-    "power_basis": "",
+    "power_mw": 1.0,
+    "power_basis": "utility service capacity: redundant 1,000 kVA utility inputs, per the operator's site flyer",
     "sqft": "",
     "tier": 3,
     "tier_rationale": "Local colocation and ABQIX exchange point (company founded 1984)",
-    "notes": "725 6th St NW. The operator publishes no facility MW total, but its site flyer lists redundant 1,000 kVA utility inputs, 750 kW and 350 kW generators and more than 750 kVA of UPS. Third-party listings give 600 kW (datacenterhawk) and 1 MW 'fully built-out'.",
+    "notes": "725 6th St NW. The operator's site flyer lists redundant 1,000 kVA utility inputs (shown here as 1.0 MW of utility service, the rule used for Csquare and UNM CARC), 750 kW and 350 kW generators and more than 750 kVA of UPS; it publishes no IT-load figure. Third-party listings give 600 kW (datacenterhawk) and 1 MW 'fully built-out'.",
     "source_urls": "https://www.osogrande.com/; https://osogrande.com/wp-content/uploads/2025/02/Oso-Grande-Site-Flyer-20241202v6.pdf; https://www.peeringdb.com/ix/3322"
    }
   },

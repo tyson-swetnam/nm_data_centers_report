@@ -8,7 +8,7 @@
    "table": "facilities",
    "rows": 33,
    "file": "parquet/facilities.parquet",
-   "sha256": "d56ff4b87acfaa4355b1c7ae1f008a0521bd45618a0e6882c6e5250ac810975e"
+   "sha256": "b157b8b23596f2d265af9d1c275a33fb3428e5b1c7f1c104d94aae43f7fb05f6"
   },
   {
    "table": "local_measures",
@@ -97,6 +97,6 @@
  ],
  "duckdb": {
   "file": "nm_data_centers.duckdb",
-  "sha256": "5edc2bdb0e6ac9929d78675091e243c87255e4b897c896de49231e7377ca1d93"
+  "sha256": "b88f9d44e3602a1fe40a87451b91771c5b4d23d9aeb1a1cd6d0f8cce03607801"
  }
 }

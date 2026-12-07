@@ -12,7 +12,7 @@
 
 ## Summary
 
-- **Claims checked:** 422 in the text and data, plus 13 best-guess power estimates.
+- **Claims checked:** 422 in the text and data, plus 11 best-guess power estimates.
 - **Verdicts:** supported 291, partly 106, corrected 15, unsupported 5, contradicted 3, blocked 2.
 - **Actions:** 21 corrected, 90 clarified (attribution, hedging or scope), 14 resolved by author decision, 6 open, 291 supported as written.
 
@@ -30,7 +30,7 @@
 | C78 | Reach table replaced with 2020 county totals from TR-56 Appendix B Table 9 (checked). |
 | D47 | Atterix: '55 MW maximum' → largest single site up to 30 MW; three sites total 55 MW (Santa Fe New Mexican, checked). |
 | D78 | Atterix's power_mw set to 30 MW, so it drops out of the ≥50 MW row (9 → 8); ≥20 MW unchanged. |
-| E07 | Oso Grande: operator flyer lists 1,000 kVA utility inputs, 750 + 350 kW generators, >750 kVA UPS (checked). Note corrected; whether to treat this as a published figure is an open author decision. |
+| E07 | Oso Grande: operator flyer lists 1,000 kVA utility inputs, 750 + 350 kW generators, >750 kVA UPS (checked). Note corrected. Author decision (6 Dec 2026): shown as a published 1.0 MW utility-service figure, the rule used for Csquare and UNM CARC; the ≈0.8 MW estimate was removed. |
 | E16 | Plateau: dead link replaced; operator page markets colocation (checked), so 'Operational' stands. |
 | D21 | Roswell operator: 'Roswell Information Park LLC' → E2B4 (ABQ Journal, checked). |
 | A88 | Grant County instrument: 'Not stated' → ordinance approved 4–1. |
@@ -52,8 +52,8 @@ These findings do not show a clear error with a single correct replacement, but 
 - **LANL double counting.** The SWEIS does not itemize its 504 million gal/yr projection, so the new complex's ~100 million gallons of non-potable water may lie outside it. If so, the de-duplicated total is ~3,610 AF and the ratio ~820×. (C55, C87)
 - **Jupiter vs. state electricity sales.** "More than half" assumed 80% of 2,450 MW, above the proposed 1,600 MW operating cap; the text now uses the cap (~46%). (B34, B42)
 - **Mixed bases.** Hero tiles, Table 1, Table 2 and the Albuquerque GWh illustration add figures of different kinds (onsite generation, utility service, MVA ratings, transformer ratings). Labels now say so. (B22, D79, E68–E70, E79)
-- **Meta: testable or not?** Meta publishes no capacity or peak MW, but its 2025 Environmental Data Index reports 1,143,067 MWh used at Los Lunas in 2024 (units checked), an average of about 130 MW. Its peak must be at least that, so on Meta's own disclosure it would exceed every threshold in Table 2 (up to 100 MW). Table 2 still lists Meta as not testable (no published MW); the caption and Findings 1 and 3 now say this. The author should decide whether to treat the implied average as a published figure. (found during consolidation)
-- **Oso Grande: published or estimated?** The operator's flyer lists redundant 1,000 kVA utility inputs. By the rule used for Csquare (utility service) and UNM CARC (transformer rating), that could be a published 1.0 MW figure; it is currently shown as an estimate (≈0.8 MW). (E07)
+- **Meta: testable or not? (decided)** Meta publishes no capacity or peak MW, but its 2025 Environmental Data Index reports 1,143,067 MWh used at Los Lunas in 2024 (units checked), an average of about 130 MW (÷ 8,784 h). Author decision (6 Dec 2026): that average is used as Meta's power figure, labeled as an average and a lower bound on peak. Meta is now tested in Table 2 and shown in Figure 1; its contracted-power buildout estimate (≈400 MW) moved to the inventory notes.
+- **Oso Grande: published or estimated? (decided)** The operator's flyer lists redundant 1,000 kVA utility inputs. Author decision (6 Dec 2026): shown as a published 1.0 MW utility-service figure, by the rule used for Csquare and UNM CARC. (E07)
 
 ## Flagged items: author decisions (6 December 2026)
 
@@ -65,7 +65,7 @@ These claims lacked support in the first pass. The author reviewed each one; the
 | E48 | §8 Adacen | Adacen markets 'pre-grid' power | Adacen "pre-grid" power: phrase not found in any source. | Kept and cited: Adacen's website says "pre-grid electricity for uninterrupted data center operations" (adacen.com/vision); quoted verbatim, not paraphrased. |
 | C70 | §4 per-acre table | Corn 3.00, chile 3.00, other hay 3.00, winter wheat 2.00, wine grapes 1.75 AF/ac | Per-acre rates for corn, chile, other hay, winter wheat and wine grapes have no cited source (now labeled as rough values). | Replaced: all crop rates now come from USDA NASS's 2023 Irrigation and Water Management Survey, Table 39 (NM average water applied per acre): corn 1.4, other hay 1.3, wheat 1.3, vegetables (used for chile) 3.2. Wine grapes dropped (USDA reports only a combined orchards/vineyards/nut-tree category). |
 | D42 | Teraplex Gallup/tier_rationale | ~330-acre self-powered campus (gas + solar) | Teraplex "~330-acre" campus: no source found (a radio report mentions 2,400 acres discussed, seen only in search results). | Kept with citation and asterisk: ~330 acres as reported by the Navajo Times (May 2026) and Source NM (Apr 2026); no Teraplex website states it. |
-| E03 | H5 / 505 Marquette: tier_rationale | UNM's Albuquerque GigaPoP is at 505 Marquette | H5 hosts "UNM's Albuquerque GigaPoP": the cited ABQG page does not give the location. | Kept with citation: UNM's ABQG brief (Aug 2021) lists 505 Marquette (cross-connect via landlord H5) and 400 Tijeras (Csquare) as GigaPoP locations. A further location the author named is not stated in any public source found, so it is not added. |
+| E03 | H5 / 505 Marquette: tier_rationale | UNM's Albuquerque GigaPoP is at 505 Marquette | H5 hosts "UNM's Albuquerque GigaPoP": the cited ABQG page does not give the location. | Kept with citation: UNM's ABQG brief (Aug 2021) lists 505 Marquette (cross-connect via landlord H5) and 400 Tijeras (Csquare) as GigaPoP locations. A further location the author named is not stated in any public source; the author confirmed (6 Dec 2026) that no public page documents it, so it is not added. |
 | C66 | §4 per-acre table | Pecans (mature) 4.25 AF/ac | Pecans at 4.25 AF/acre: no direct source (an analyst midpoint of 4.0–4.5). | Replaced: orchards, vineyards and nut trees at the USDA 2023 NM average of 3.5 AF/acre (mostly pecans); NMSU H-652 (mature orchard ET 57 in, 4.75 AF/acre) cited for context. |
 | C69 | §4 per-acre table | Sports turf warm-season 3.25 AF/ac | Warm-season turf at 3.25 AF/acre exceeds NMSU H-504 ET (2.4–2.8). | Replaced: warm-season turf at 2.44 AF/acre (29.25 in ET, Albuquerque) and cool-season at 3.82 (45.8 in), NMSU Circular 660. |
 | C96 | row: Chile statewide | 24,000 AF; 8,000 ac x 3.0 AF/ac | Chile rate (3.0 AF/acre) has no source. | Replaced: chile at the USDA vegetable average (3.2 AF/acre), within NMSU H-230's 2.5–4 AF/acre for furrow-irrigated chile. |
@@ -93,10 +93,8 @@ These figures size map icons only (with a ≈ badge) and appear in the inventory
 
 | Facility | Estimate (range) | Confidence | Basis |
 |---|---|---|---|
-| Meta Los Lunas | ≈400 MW (230–430) | medium | Contracted power at buildout: PNM has contracted 1,175 MW of renewables and 368 MW of storage for Meta through PRC Case 25-00048-UT (Meta's own fact sheet lists 1,465 MW and 488 MW). Matching annual energy at typical win… |
 | Google Project Rancho | ≈700 MW (450–1000) | low | Floor-area analog only: Google's two ~900,000 sq ft buildings (~1.8 M sq ft) scaled by Meta's Hyperion campus in Louisiana (announced as ~4 M sq ft for more than 2 GW), giving ~900 MW; range widened for unknown density a… |
 | H5 / 505 Marquette | ≈1.5 MW (1.0–3.0) | low | Floor area x density: a third-party listing reports ~10,000 sq ft of raised floor, more than doubled in 2020; assumed 10,000-20,000 sq ft at 100-150 W/sq ft. The 225,000 sq ft figure is the gross space across two buildin… |
-| Oso Grande | ≈0.8 MW (0.4–1.7) | medium | Operator flyer lists more than 750 kVA of UPS (5 x 150 kVA plus a 150 kVA system), redundant 1,000 kVA utility inputs and 750 + 350 kW generators; assumed ~50% UPS utilization x PUE 1.6. |
 | Southwest Cyberport | ≈0.05 MW (0.02–0.15) | low | Analog: the ISP's colocation is rack-level service in an office suite (5021 Indian School Rd NE); assumed a few racks. |
 | Lumen Santa Teresa | ≈0.3 MW (0.15–0.5) | low | Floor area x density: ~5,073 sq ft total (directory listing); assumed 50-100 W/sq ft gross for a network point of presence. |
 | Plateau Clovis | ≈0.25 MW (0.1–0.5) | low | Analog: small 'concurrently maintainable' co-op colocation opened 2019, size not published; assumed 2,000-5,000 sq ft at 50-100 W/sq ft. |
