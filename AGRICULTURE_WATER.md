@@ -119,17 +119,17 @@ The waffle chart divides all 2020 withdrawals (3,805,077 AF) into 1,000 squares 
 <!-- BEGIN:water_per_acre -->
 | Land use | Water per acre of land (AF / acre / yr) | Basis |
 |---|---:|---|
-| Pecans (mature) | 4.25 | applied irrigation water (NMSU, GCSAA) |
-| Alfalfa | 4.20 | applied irrigation water (NMSU, GCSAA) |
-| Golf course turf | 4.18 | applied irrigation water (NMSU, GCSAA) |
-| Sports turf, cool-season | 4.00 | applied irrigation water (NMSU, GCSAA) |
-| Sports turf, warm-season | 3.25 | applied irrigation water (NMSU, GCSAA) |
-| Corn | 3.00 | applied irrigation water (NMSU, GCSAA) |
-| Chile | 3.00 | applied irrigation water (NMSU, GCSAA) |
-| Other hay / pasture | 3.00 | applied irrigation water (NMSU, GCSAA) |
-| Cotton | 2.50 | applied irrigation water (NMSU, GCSAA) |
-| Winter wheat (irrigated) | 2.00 | applied irrigation water (NMSU, GCSAA) |
-| Wine grapes | 1.75 | applied irrigation water (NMSU, GCSAA) |
+| Pecans (mature) | 4.25 | applied water, analyst midpoint of 4.0–4.5 (NMSU H-636) |
+| Alfalfa | 4.20 | applied irrigation water (NMSU WTF4) |
+| Golf course turf | 4.18 | applied water (GCSAA Southwest median) |
+| Sports turf, cool-season | 4.00 | applied water (NMSU H-504) |
+| Sports turf, warm-season | 3.25 | applied water (NMSU H-504 ET 2.4–2.8; see FACTCHECK C69) |
+| Corn | 3.00 | typical value; no single source (see FACTCHECK C70) |
+| Chile | 3.00 | typical value; no single source (see FACTCHECK C70) |
+| Other hay / pasture | 3.00 | typical value; no single source (see FACTCHECK C70) |
+| Cotton | 2.50 | applied irrigation water (NMSU) |
+| Winter wheat (irrigated) | 2.00 | typical value; no single source (see FACTCHECK C70) |
+| Wine grapes | 1.75 | typical value; no single source (see FACTCHECK C70) |
 | **Project Jupiter campus** | 0.86 | 1,200 AF ÷ ~1,400 campus acres (proposed water right (≈half of 2,400 AF)) |
 | **Meta Los Lunas campus** | 0.67 | 500 AF ÷ ~750 campus acres (permitted) |
 | **Google Rancho (max) campus** | 0.03 | 56 AF ÷ ~1,890 campus acres (maximum operating use) |
@@ -178,8 +178,8 @@ The waffle chart divides all 2020 withdrawals (3,805,077 AF) into 1,000 squares 
 | --- | ---: | ---: | ---: | ---: |
 | Alfalfa | 150,000 | 4.20 | 630,000 | 205.3 |
 | Other hay / pasture | 120,000 | 3.00 | 360,000 | 117.3 |
-| Pecans | ~50,000 | 4.25 | 212,500 | 69.2 |
 | Corn (grain and silage) | 96,000 | 3.00 | 288,000 | 93.8 |
+| Pecans | ~50,000 | 4.25 | 212,500 | 69.2 |
 | Winter wheat (irrigated subset) | ~60,000 | 2.00 | 120,000 | 39.1 |
 | Cotton | 44,700 | 2.50 | ~111,800 | 36.4 |
 | Green and red chile | 8,000 | 3.00 | 24,000 | 7.8 |

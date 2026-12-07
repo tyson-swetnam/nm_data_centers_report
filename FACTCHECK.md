@@ -7,7 +7,7 @@
 - **Claims ledger.** The text was split into checkable claims: numbers, dates, names, votes, quoted legal text and causal statements. Analysis was checked for whether it follows from cited facts.
 - **Verification.** Each claim was checked against its cited source first. When the cited page failed or did not support the claim, a better public source was sought. Pages that refused automated access were not bypassed; another source was used instead.
 - **Second check.** Every correction that changed a number or name was re-checked by opening the source directly (PeeringDB API, NASS 2024 Agricultural Statistics, NMOSE TR-56 Table 9, Meta's 2025 Environmental Data Index, the Oso Grande site flyer, the Santa Fe New Mexican on Atterix, the ABQ Journal on Teraplex and E2B4, the Army on WSMR, and the posted R-26-91 draft).
-- **Spot check.** Eight randomly chosen SUPPORTED claims were re-opened at their sources (B29, A71, D49, A38, D34, C46, C68 and A36 via the Senate roll call); all were confirmed.
+- **Spot check.** Eight randomly chosen SUPPORTED claims were re-opened at their sources. Six were fully confirmed (B29, A71, D49, A38, D34, C46). Two were only partly confirmed in this pass: for C68 the NMSU H-504 page was reached but the 4.00 AF/acre rate was not located in it, and for A36 the Senate roll call confirms the failed cloture vote but not the bill's provisions.
 - **Policy.** Clear errors were corrected at the source CSV or text, and generated tables were rebuilt. Unsupported claims are **not** removed until the author approves; they are listed under *Flagged for removal*.
 
 ## Summary
@@ -51,6 +51,7 @@ These findings do not show a clear error with a single correct replacement, but 
 - **LANL double counting.** The SWEIS does not itemize its 504 million gal/yr projection, so the new complex's ~100 million gallons of non-potable water may lie outside it. If so, the de-duplicated total is ~3,610 AF and the ratio ~820×. (C55, C87)
 - **Jupiter vs. state electricity sales.** "More than half" assumed 80% of 2,450 MW, above the proposed 1,600 MW operating cap; the text now uses the cap (~46%). (B34, B42)
 - **Mixed bases.** Hero tiles, Table 1, Table 2 and the Albuquerque GWh illustration add figures of different kinds (onsite generation, utility service, MVA ratings, transformer ratings). Labels now say so. (B22, D79, E68–E70, E79)
+- **Meta: testable or not?** Meta publishes no capacity or peak MW, but its 2025 Environmental Data Index reports 1,143,067 MWh used at Los Lunas in 2024 (units checked), an average of about 130 MW. Its peak must be at least that, so on Meta's own disclosure it would exceed every threshold in Table 2 (up to 100 MW). Table 2 still lists Meta as not testable (no published MW); the caption and Findings 1 and 3 now say this. The author should decide whether to treat the implied average as a published figure. (found during consolidation)
 - **Oso Grande: published or estimated?** The operator's flyer lists redundant 1,000 kVA utility inputs. By the rule used for Csquare (utility service) and UNM CARC (transformer rating), that could be a published 1.0 MW figure; it is currently shown as an estimate (≈0.8 MW). (E07)
 
 ## Flagged for removal (awaiting approval)
@@ -87,7 +88,7 @@ Nothing below has been deleted. Each item stays in the text until the author app
 
 ## Best-guess power estimates
 
-These figures size map icons only (with a ≈ badge) and appear in the inventory as estimates. They are never used in the report's threshold tables or Figure 1. Each source URL was checked to load; bases were rewritten where a cited page did not support the stated method (e.g. bare home pages were replaced with specific listings, and Google's analog now cites Meta's announced Hyperion campus).
+These figures size map icons only (with a ≈ badge) and appear in the inventory as estimates. They are never used in the report's threshold tables or Figure 1. Source URLs were checked to load, except the Data Center Map listing for Lumen Santa Teresa, which refused automated access (HTTP 429). Bases were rewritten where a cited page did not support the stated method (e.g. bare home pages were replaced with specific listings, Google's analog now cites Meta's announced Hyperion campus, and Meta's contracted 1,175 MW renewables / 368 MW storage now cites the PRC legislative handout, checked).
 
 | Facility | Estimate (range) | Confidence | Basis |
 |---|---|---|---|

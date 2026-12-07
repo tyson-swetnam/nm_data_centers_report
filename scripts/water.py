@@ -103,7 +103,10 @@ def table_equivalents(rows):
 
 def table_per_acre(rows):
     out = ["| Land use | Water per acre of land (AF / acre / yr) | Basis |", "|---|---:|---|"]
-    items = [(n, v, g, "applied irrigation water (NMSU, GCSAA)") for n, v, g in PER_ACRE]
+    SRC = {"Pecans (mature)": "applied water, analyst midpoint of 4.0–4.5 (NMSU H-636)", "Alfalfa": "applied irrigation water (NMSU WTF4)",
+           "Golf course turf": "applied water (GCSAA Southwest median)", "Sports turf, cool-season": "applied water (NMSU H-504)",
+           "Sports turf, warm-season": "applied water (NMSU H-504 ET 2.4–2.8; see FACTCHECK C69)", "Cotton": "applied irrigation water (NMSU)"}
+    items = [(n, v, g, SRC.get(n, "typical value; no single source (see FACTCHECK C70)")) for n, v, g in PER_ACRE]
     for r in rows:
         if r["group"] in DC_GROUPS and r["land_acres"]:
             items.append((f"**{r['short']} campus**", r["acre_feet"] / r["land_acres"], r["group"],
