@@ -8,7 +8,9 @@ Outputs GeoJSON files in data/raw/osm_infra/ (ODbL, (c) OpenStreetMap contributo
                            (OpenInfraMap draws all of them); build_lake.py splits transmission
                            (>= 69 kV) from local/sub-transmission and distribution lines
   gas_pipelines.geojson    man_made=pipeline + substance=gas|oil|... (geometries)
-  telecom.geojson          telecom=exchange|data_center, man_made=telecommunications nodes
+  telecom.geojson          telecom=exchange|data_center|connection_point, man_made=telecommunications,
+                           and communication masts/towers (man_made=communications_tower, or mast/tower with
+                           tower:type=communication)
 """
 import json, sys, time, urllib.parse, urllib.request
 from pathlib import Path
@@ -32,7 +34,7 @@ Q = {
     # split into 6 tiles; one statewide query times out on the public servers
     **{f"gas_pipelines@{i}": f'[out:json][timeout:200];way["man_made"="pipeline"]({s},{w},{n},{e});out geom tags;'
        for i, (s, w, n, e) in enumerate(TILES)},
-    **{f"telecom@{i}": f'[out:json][timeout:200];(nwr["telecom"~"exchange|data_center|connection_point"]({s},{w},{n},{e});nwr["man_made"="telecommunications"]({s},{w},{n},{e}););out center tags;'
+    **{f"telecom@{i}": f'[out:json][timeout:200];(nwr["telecom"~"exchange|data_center|connection_point"]({s},{w},{n},{e});nwr["man_made"="telecommunications"]({s},{w},{n},{e});nwr["man_made"="communications_tower"]({s},{w},{n},{e});nwr["man_made"~"^(mast|tower)$"]["tower:type"~"communication"]({s},{w},{n},{e}););out center tags;'
        for i, (s, w, n, e) in enumerate(TILES)},
 }
 

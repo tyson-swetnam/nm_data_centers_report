@@ -41,8 +41,8 @@ const LAYERS = {
   plants: { label: 'Power plants by source', swatch: '#e8a700', file: 'infra_power_plants.geojson', on: true },
   subs: { label: 'Substations by type (zoom in)', swatch: 'var(--infra)', sq: true, file: 'infra_substations.geojson', on: true },
   pipes: { label: 'Pipelines', swatch: 'var(--infra)', line: true, file: 'infra_pipelines.geojson' },
-  tel: { label: 'Telecom exchanges & masts', swatch: 'var(--infra)', file: 'infra_telecom.geojson' },
-  osmdc: { label: 'OSM-mapped data center features', swatch: 'var(--text-secondary)', file: null },
+  tel: { label: 'Telecom exchanges & masts', swatch: 'var(--telecom)', file: 'infra_telecom.geojson' },
+  osmdc: { label: 'OSM-mapped data center features', swatch: 'var(--osmdc)', file: null },
 };
 const STYLES = { light: 'https://tiles.openfreemap.org/styles/positron', dark: 'https://tiles.openfreemap.org/styles/dark' };
 
@@ -185,6 +185,7 @@ function prepInfra(key, fc) {
   for (const f of fc.features) {
     if (key === 'plants') f.properties.cat = Icons.plantCategory(f.properties.source);
     if (key === 'subs') f.properties.kind = Icons.substationKind(f.properties);
+    if (key === 'tel') f.properties.kind = f.properties.telecom ? 'exchange' : 'mast';   // masts/towers carry no telecom=* tag
   }
   return fc;
 }
@@ -233,7 +234,12 @@ async function addInfra(key) {
       'icon-size': ['match', ['get', 'kind'], 'transmission', 0.5, 'generation', 0.42, 0.34] },
       { minzoom: 6.2 });
   } else if (key === 'tel') {
-    sym('lyr-tel', { 'icon-image': 'tel', 'icon-size': 0.4 }, { minzoom: 6.5 });
+    // communication masts/towers: small dots (there are many); exchanges & telecom buildings: antenna icon
+    map.addLayer({ id: 'lyr-tel-mast', type: 'circle', source: 'src-tel', filter: ['==', ['get', 'kind'], 'mast'], paint: {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 1.8, 9, 3.2, 13, 5], 'circle-color': css('--telecom'),
+      'circle-opacity': 0.75, 'circle-stroke-color': css('--surface-1'), 'circle-stroke-width': 0.6 } }, below);
+    sym('lyr-tel', { 'icon-image': 'tel', 'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.36, 10, 0.55] },
+      { filter: ['==', ['get', 'kind'], 'exchange'] });
   }
 }
 
@@ -283,9 +289,6 @@ function addLayers() {
       'text-size': 12, 'symbol-placement': 'point', 'text-allow-overlap': false },
       paint: { 'text-color': css('--policy'), 'text-halo-color': css('--surface-1'), 'text-halo-width': 1.6 } });
   }
-  map.addSource('osmdc', { type: 'geojson', data: DB.DATA_BASE + 'osm_datacenters.geojson' });
-  map.addLayer({ id: 'lyr-osmdc', type: 'circle', source: 'osmdc', paint: {
-    'circle-radius': 3, 'circle-color': 'transparent', 'circle-stroke-color': css('--text-secondary'), 'circle-stroke-width': 1.2 } });
   map.addSource('fac', { type: 'geojson', data: facilityGeoJSON() });
   map.addLayer({ id: 'fac-ring', type: 'circle', source: 'fac', filter: ['in', ['get', 'id'], ['literal', []]], paint: {
     'circle-radius': ['+', ['*', sizeExpr(), 15], 5], 'circle-color': 'transparent',
@@ -297,6 +300,15 @@ function addLayers() {
     'text-field': ['get', 'short_name'], 'text-size': 11, 'text-offset': [0, 1.6], 'text-anchor': 'top',
     'text-font': ['Noto Sans Regular'], 'text-optional': true },
     paint: { 'text-color': css('--text-primary'), 'text-halo-color': css('--surface-1'), 'text-halo-width': 1.4 } });
+  // OSM-mapped data-center features sit on top: most mark the same buildings as inventory facilities
+  map.addSource('osmdc', { type: 'geojson', data: DB.DATA_BASE + 'osm_datacenters.geojson' });
+  map.addLayer({ id: 'lyr-osmdc', type: 'circle', source: 'osmdc', paint: {
+    'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 4, 10, 7], 'circle-color': css('--osmdc'), 'circle-opacity': 0.9,
+    'circle-stroke-color': css('--surface-1'), 'circle-stroke-width': 1.5 } });
+  map.addLayer({ id: 'lyr-osmdc-label', type: 'symbol', source: 'osmdc', minzoom: 9, layout: {
+    'text-field': ['coalesce', ['get', 'name'], 'Data center (OSM)'], 'text-size': 10.5, 'text-offset': [0, 1.1], 'text-anchor': 'top',
+    'text-font': ['Noto Sans Italic'], 'text-optional': true },
+    paint: { 'text-color': css('--text-secondary'), 'text-halo-color': css('--surface-1'), 'text-halo-width': 1.3 } });
   for (const k of S.layers) if (LAYERS[k]?.file) addInfra(k).then(applyVisibility);
   applyVisibility();
   refresh();
@@ -315,7 +327,8 @@ function applyVisibility() {
   set('cty-fill', S.layers.includes('cty'));
   for (const id of ['abq-fill', 'abq-halo', 'abq-line', 'abq-label']) set(id, S.layers.includes('abq') || S.abq);
   set('abq-mask', S.abq);
-  set('lyr-osmdc', S.layers.includes('osmdc'));
+  for (const id of ['lyr-osmdc', 'lyr-osmdc-label']) set(id, S.layers.includes('osmdc'));
+  set('lyr-tel-mast', S.layers.includes('tel'));
   for (const id of ['lyr-lines', 'lyr-lines-glow', 'lyr-lines-flow']) set(id, S.layers.includes('lines'));
   for (const id of ['lyr-local', 'lyr-local-dist']) set(id, S.layers.includes('local'));
   for (const k of ['subs', 'plants', 'pipes', 'tel']) set(`lyr-${k}`, S.layers.includes(k));
@@ -352,7 +365,7 @@ map.on('mousemove', 'fac', (e) => {
 map.on('mouseleave', 'fac', () => { map.getCanvas().style.cursor = ''; hover.remove(); });
 map.on('click', 'fac', (e) => showDetails(e.features[0].properties.id));
 const INFRA_TITLES = { plants: 'Power plant', subs: 'Substation', lines: 'Transmission line', local: 'Power line (local)', pipes: 'Pipeline', tel: 'Telecom', osmdc: 'OSM data center feature' };
-for (const [k, lid] of [['plants'], ['subs'], ['tel'], ['lines'], ['local'], ['local', 'lyr-local-dist'], ['pipes'], ['osmdc']].map(([k, l]) => [k, l || `lyr-${k}`])) {
+for (const [k, lid] of [['plants'], ['subs'], ['tel'], ['tel', 'lyr-tel-mast'], ['lines'], ['local'], ['local', 'lyr-local-dist'], ['pipes'], ['osmdc']].map(([k, l]) => [k, l || `lyr-${k}`])) {
   map.on('click', lid, (e) => {
     if (map.queryRenderedFeatures(e.point, { layers: ['fac'].filter((l) => map.getLayer(l)) }).length) return;
     const p = e.features[0].properties;
@@ -561,6 +574,11 @@ function renderLegend() {
       <div class="hint">Moving dashes show the <em>inferred</em> direction from generation toward load (not metered flow).</div>` : ''}
     ${S.layers.includes('plants') && plants ? `<h4>Power plants (size ∝ output)</h4><div class="grid2">${plants}</div>` : ''}
     ${S.layers.includes('subs') ? `<h4>Substations</h4>${subs}` : ''}
+    ${S.layers.includes('tel') ? `<h4>Telecom (OpenStreetMap)</h4>
+      <div class="row">${legendIcon(`tel${theme()}`, Icons.telecomIcon(css('--infra')))}Exchange / telecom building</div>
+      <div class="row"><span class="swatch" style="background:var(--telecom);width:8px;height:8px"></span>Communication mast or tower</div>` : ''}
+    ${S.layers.includes('osmdc') ? `<h4>OSM data-center features</h4>
+      <div class="row"><span class="swatch" style="background:var(--osmdc)"></span>Mapped as a data center in OSM (may not be in the inventory)</div>` : ''}
     ${S.layers.includes('cty') ? `<h4>Local measures</h4>
       <div class="row"><span class="swatch sq" style="background:var(--policy);opacity:.6"></span>County moratorium adopted</div>
       <div class="row"><span class="swatch sq" style="background:var(--policy);opacity:.3"></span>Conditions / pending (Bernalillo, ABQ)</div>` : ''}

@@ -258,6 +258,8 @@ def load_infra(con) -> list[str]:
                 P(x)["osm_id"], P(x).get("name"), P(x).get("operator"), P(x).get("telecom"),
                 P(x).get("man_made"), P(x).get("tower:type"),
                 g(x)["coordinates"][1], g(x)["coordinates"][0]] for x in feats])
+            # tiles were fetched by bounding box: keep only points inside New Mexico
+            con.sql(f"DELETE FROM lake.infra_telecom WHERE NOT ST_Within(ST_Point(lon, lat), (SELECT {nm}))")
         else:  # line layers: keep simplified geometry as GeoJSON text, clip to NM, add length
             feats = [x for x in feats if g(x)["type"] == "LineString"]
             if table in ("infra_power_lines", "infra_power_lines_local"):
