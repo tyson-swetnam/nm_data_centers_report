@@ -15,7 +15,7 @@ const TIERS = {
   2: { label: 'Commercial colocation & enterprise', family: 'commercial' },
   3: { label: 'Telecom, carrier hotel & network edge', family: 'commercial' },
   4: { label: 'DOE / NNSA national lab HPC', family: 'public' },
-  5: { label: 'Academic, tribal & government IT/HPC', family: 'public' },
+  5: { label: 'Academic & government IT/HPC', family: 'public' },
 };
 const FAMILY = {
   hyperscale: 'Hyperscale / AI (T1)',
@@ -27,7 +27,7 @@ const MW_STEPS = [0, 1, 10, 20, 50, 75, 100, 500, 1000];
 const CARVEOUTS = {
   t3: 'Exempt telecom / carrier hotels (T3)',
   t4: 'Exempt federal labs (T4)',
-  t5: 'Exempt universities, tribal & government (T5)',
+  t5: 'Exempt universities & government (T5)',
   existing: 'Exempt operating facilities (grandfather)',
   gen: 'Only facilities with onsite generation',
   est: 'Use best-guess estimates where no MW is published',
@@ -36,7 +36,7 @@ const LAYERS = {
   fac: { label: 'Data centers (shape = type)', swatch: 'var(--hyperscale)', on: true },
   abq: { label: 'Albuquerque city limits (R-26-91 area)', swatch: 'var(--policy)', sq: true, on: true },
   cty: { label: 'County / city measures', swatch: 'var(--policy)', sq: true, on: true },
-  lines: { label: 'Transmission lines ≥ 69 kV, animated flow', swatch: 'linear-gradient(90deg,#f6d55c,#e4572e,#b33dc6)', line: true, file: 'infra_power_lines.geojson', on: true },
+  lines: { label: 'Transmission lines ≥ 69 kV (animated, inferred direction)', swatch: 'linear-gradient(90deg,#f6d55c,#e4572e,#b33dc6)', line: true, file: 'infra_power_lines.geojson', on: true },
   local: { label: 'Local lines < 69 kV & distribution (zoom in)', swatch: 'linear-gradient(90deg,#5b8fd9,#9aa5b1)', line: true, file: 'infra_power_lines_local.geojson', on: true },
   plants: { label: 'Power plants by source', swatch: '#e8a700', file: 'infra_power_plants.geojson', on: true },
   subs: { label: 'Substations by type (zoom in)', swatch: 'var(--infra)', sq: true, file: 'infra_substations.geojson', on: true },
@@ -136,7 +136,7 @@ window.nmdcMap = map;   // handy for debugging in the console
 map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-right');
 map.addControl(new maplibregl.AttributionControl({
   compact: true,
-  customAttribution: 'Data: curated inventory (CC BY 4.0) · infrastructure © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), as rendered by <a href="https://openinframap.org">OpenInfraMap</a> · counties &amp; Albuquerque city limits: US Census',
+  customAttribution: 'Data: curated inventory (CC BY 4.0) · infrastructure © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), the same data rendered by <a href="https://openinframap.org">OpenInfraMap</a> · counties &amp; Albuquerque city limits: US Census',
 }), 'bottom-right');
 
 // Transmission voltage classes (kV) → color. Warm = higher voltage.
@@ -385,7 +385,7 @@ function showDetails(id) {
       <dt>Operator</dt><dd>${esc(f.operator)}</dd>
       <dt>Location</dt><dd>${esc(f.city)}, ${esc(f.county)} County</dd>
       <dt>Status</dt><dd>${esc(f.status)}</dd>
-      ${f.in_abq ? `<dt>Albuquerque</dt><dd>Inside city limits, so within R-26-91's scope if adopted. ${abqEffect(f)}</dd>` : ''}
+      ${f.in_abq ? `<dt>Albuquerque</dt><dd>${f.tier === 5 ? "Inside city limits; may fall within R-26-91 depending on its accessory-use and government-IT provisions." : "Inside city limits, so within R-26-91's scope if adopted."} ${abqEffect(f)}</dd>` : ''}
       <dt>Power</dt><dd>${f.power_mw != null ? `${fmtMW(f.power_mw)}<br><small>${esc(f.power_basis)}</small>` : 'not published'}</dd>
       ${f.power_mw == null && f.est_mw != null ? `<dt>Estimate</dt><dd><b>≈${fmtMW(f.est_mw)}</b> (range ${fmtMW(f.est_low)}–${fmtMW(f.est_high)}; ${esc(f.est_confidence)} confidence)<br>
         <small>${esc(f.est_basis)}</small><br><small>${(f.est_sources || '').split(';').map((u) => u.trim()).filter(Boolean)
@@ -415,7 +415,7 @@ function abqMask() {
 // How the draft resolution would treat a facility; see REPORT.md section 6.
 function abqEffect(f) {
   if (f.status === 'Operational') return 'As an existing operating use it could continue, but not expand or be materially modified, until 1 Jan 2028 (§2(C)(5)).';
-  if (f.status === 'Planned') return 'Not yet built: could proceed only with vested rights (§2(C)(6)).';
+  if (f.status === 'Planned' || f.status === 'Under construction') return 'Not yet operating: could proceed only with vested rights (§2(C)(6)).';
   return 'No new approvals or permits until 1 Jan 2028 (§2(A)).';
 }
 function setAbqFocus(on, animate = true) {
@@ -440,10 +440,10 @@ function renderAbqSummary(ids) {
   el.innerHTML = `<p><b>${list.length}</b> inventory facilities inside the city's ${abqLimits?.features[0].properties.land_sq_mi ?? ''} sq mi.
       Published power: <b>${mw.toLocaleString(undefined, { maximumFractionDigits: 1 })} MW</b> across ${pub.length} of them; the rest publish no figure.</p>
     ${(() => { const op = pub.filter((f) => f.status === 'Operational').reduce((x, f) => x + f.power_mw, 0);
-      return op ? `<p>Operating capacity ${op.toLocaleString(undefined, { maximumFractionDigits: 1 })} MW → illustratively <b>${Math.round(op * 8.76 * 0.5)}–${Math.round(op * 8.76 * 0.7)} GWh/yr</b> at 50–70% average load (≈${(op * 8.76 * 0.6 / 30296 * 100).toFixed(1)}% of NM retail sales). Metered use is not published.</p>` : ''; })()}
+      return op ? `<p>Operating capacity ${op.toLocaleString(undefined, { maximumFractionDigits: 1 })} MW (sum of published figures of different kinds; likely overstates load) → illustratively <b>${Math.round(op * 8.76 * 0.5)}–${Math.round(op * 8.76 * 0.7)} GWh/yr</b> at 50–70% average load (≈${(op * 8.76 * 0.6 / 30296 * 100).toFixed(1)}% of NM retail sales). Metered use is not published.</p>` : ''; })()}
     ${byTier.map(([t, l]) => `<div class="abq-tier"><span class="swatch" style="background:var(--${TIERS[t].family})"></span><b>T${t}</b> ${esc(TIERS[t].label)}
       <ul>${l.map((f) => `<li><a href="#" data-goto="${f.id}">${esc(f.short_name)}</a> · ${f.power_mw != null ? fmtMW(f.power_mw) : '<small>MW n/p</small>'}${f.status !== 'Operational' ? ` <small>(${esc(f.status.toLowerCase())})</small>` : ''}</li>`).join('')}</ul></div>`).join('')}
-    <p class="hint">R-26-91 has no MW threshold: every facility above falls within its definition unless it is an accessory server room. Operating sites may continue without expanding; Sandia (Kirtland AFB) is outside the city limits. <a href="../#6-albuquerque-specifically">Read the analysis ↗</a></p>`;
+    <p class="hint">R-26-91 has no MW threshold: the commercial and telecom facilities above fall within its definition; university, hospital and government rooms may be excluded as accessory uses or government IT. Operating sites may continue without expanding; Sandia (Kirtland AFB) is outside the city limits. <a href="../#6-albuquerque-specifically">Read the analysis ↗</a></p>`;
 }
 
 // ------------------------------------------------------------------ sidebar
@@ -547,7 +547,7 @@ function renderLegend() {
       <div class="hint">${sizeNote}</div>
       ${S.mw ? '<div class="row"><span class="swatch" style="background:transparent;border:2.5px solid var(--text-primary)"></span>Caught by threshold</div>' : ''}` : ''}
     ${S.layers.includes('local') ? `<h4>Local power lines (zoom in)</h4>${LOCAL_CLASSES.map(([, c, l]) => `<div class="row"><span class="swatch line" style="background:${c};height:3px"></span>${l}</div>`).join('')}
-      <div class="hint">From OpenStreetMap, as drawn by OpenInfraMap; coverage of distribution lines is incomplete.</div>` : ''}
+      <div class="hint">From OpenStreetMap, the same data OpenInfraMap renders; coverage of distribution lines is incomplete.</div>` : ''}
     ${S.layers.includes('lines') ? `<h4>Transmission</h4>${kv}
       <div class="hint">Moving dashes show the <em>inferred</em> direction from generation toward load (not metered flow).</div>` : ''}
     ${S.layers.includes('plants') && plants ? `<h4>Power plants (size ∝ output)</h4><div class="grid2">${plants}</div>` : ''}

@@ -8,13 +8,13 @@
    "table": "facilities",
    "rows": 33,
    "file": "parquet/facilities.parquet",
-   "sha256": "0457691f795227e36a08b75139f5ef787f5329791d2fffd467ded08adbe7fd14"
+   "sha256": "608702730f9feba705e12eb329c3d9747604cb14294f59bd4ea02edbafec7136"
   },
   {
    "table": "local_measures",
    "rows": 9,
    "file": "parquet/local_measures.parquet",
-   "sha256": "dd9cdd5d20fa99b976778f924b15fa7e180d7879af0431fd518058243910a954"
+   "sha256": "295cff7cb1831718ea7c6834eb0f22572b28143b7088a3729898409690ac6be6"
   },
   {
    "table": "counties",
@@ -50,13 +50,13 @@
    "table": "thresholds",
    "rows": 6,
    "file": "parquet/thresholds.parquet",
-   "sha256": "9a4afd147d25191166c8c4f74003fed2760b3c6d882c3b4fab5de0213ca56dc1"
+   "sha256": "a6ad9899fdf6f691df3cc553aaa55478a7430af94331a17a265752f97740b4d5"
   },
   {
    "table": "tiers",
    "rows": 5,
    "file": "parquet/tiers.parquet",
-   "sha256": "64114d32aca272b3b33528a712e3414c34ceb826b3b414e71749df676bf876a0"
+   "sha256": "e6346fac83a1ece12367ea79327fc3f59910d05377265381313fe08568e07251"
   },
   {
    "table": "infra_power_plants",
@@ -97,6 +97,6 @@
  ],
  "duckdb": {
   "file": "nm_data_centers.duckdb",
-  "sha256": "2c8c9c553a8ca479c5d559d538a71bf05e5d87103d98d48ff735e029be0fca6f"
+  "sha256": "e08c6f90d51233824653601c31d296fdbc6402398f87c26269ceaffffdd28ca4"
  }
 }

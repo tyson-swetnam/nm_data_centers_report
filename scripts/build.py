@@ -35,7 +35,7 @@ TIERS = {
     2: ("Commercial colocation & enterprise", "commercial"),
     3: ("Telecom, carrier hotel & network edge", "commercial"),
     4: ("DOE / NNSA national laboratory HPC", "public"),
-    5: ("Academic, tribal & government IT / HPC", "public"),
+    5: ("Academic & government IT / HPC", "public"),
 }
 FAMILY = {
     "hyperscale": {"label": "Hyperscale / AI (Tier 1)", "light": "#f47230", "dark": "#e76624"},
@@ -321,12 +321,12 @@ def table_inventory(rows):
 
 
 THRESHOLDS = [
-    ("≥ 1 MW", 1, "Santa Fe County moratorium (Ord. 2026-06)"),
+    ("≥ 1 MW", 1, "Santa Fe County moratorium (2026)"),
     ("≥ 10 MW", 10, "El Paso Electric NM Rate 51 large-load tariff"),
     ("≥ 20 MW", 20, "Maine LD 307 (vetoed); Oregon POWER Act; NM HB 93 'qualified microgrid' generation floor"),
-    ("≥ 50 MW", 50, "Arizona SB 1380 (proposed); PJM-area model tariffs"),
+    ("≥ 50 MW", 50, "Arizona SB 1380 (2026, not enacted); Pennsylvania PUC proposed model tariff (PJM area)"),
     ("≥ 75 MW", 75, "Texas SB 6 (2025) large load"),
-    ("≥ 100 MW", 100, "Georgia PSC rule (2025); NC, MO definitions"),
+    ("≥ 100 MW", 100, "Georgia PSC rule (2025); Missouri definition; NC HB 1002 (proposed)"),
 ]
 
 

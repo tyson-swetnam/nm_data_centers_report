@@ -254,6 +254,7 @@
         <li><a href="#water">Water: data centers vs. agriculture</a></li>
         <li><a href="map/">Web map</a></li>
         <li><a href="map/#/sql">SQL explorer (DuckDB)</a></li>
+        <li><a href="https://github.com/tyson-swetnam/nm_data_centers_report/blob/main/FACTCHECK.md">How this report was fact-checked</a></li>
       </ul>
     </div>
     <div>
@@ -291,18 +292,18 @@ const HERO_TILES = {
     const s = D.stats;
     return [
       { v: fmt(s.facilities), l: "existing, proposed and withdrawn facilities sorted into five tiers" },
-      { v: fmt(s.t1_pipeline_mw / 1000, 1), u: "GW", l: "announced capacity of proposed hyperscale / AI campuses (Tier 1)", hl: true },
-      { v: fmt(s.t1_pipeline_mw / s.pnm_peak_mw, 1), u: "×", l: `PNM's all-time system peak of ${fmt(s.pnm_peak_mw)} MW` },
-      { v: fmt(s.t1_pipeline_mw / s.nm_capacity_mw * 100), u: "%", l: `of all New Mexico generating capacity (${fmt(s.nm_capacity_mw)} MW, EIA 2024)` },
+      { v: fmt(s.t1_pipeline_mw / 1000, 1), u: "GW", l: "announced power figures for proposed hyperscale / AI campuses (Tier 1; mostly proposed onsite generation, mixed bases)", hl: true },
+      { v: fmt(s.t1_pipeline_mw / s.pnm_peak_mw, 1), u: "×", l: `PNM's all-time system peak of ${fmt(s.pnm_peak_mw)} MW (for scale only; mixed bases)` },
+      { v: fmt(s.t1_pipeline_mw / s.nm_capacity_mw * 100), u: "%", l: `of all New Mexico generating capacity (${fmt(s.nm_capacity_mw)} MW, EIA 2024; for scale only)` },
     ];
   },
   water: () => {
     const s = D.stats;
     return [
-      { v: fmt(s.dc_water_af), u: "AF/yr", l: "all disclosed data-center water, existing and proposed", hl: true },
+      { v: fmt(s.dc_water_af), u: "AF/yr", l: "four disclosed data-center water figures, existing and proposed (LANL counted site-wide)", hl: true },
       { v: fmt(s.ag_water_af / 1e6, 2), u: "M AF", l: "irrigated agriculture withdrawals, 2020 (NMOSE)" },
       { v: fmt(s.dc_water_share, 2), u: "%", l: "data-center water as a share of agricultural withdrawals" },
-      { v: "~" + fmt(Math.round(s.ag_water_af / s.dc_water_af / 50) * 50), u: "×", l: "more water used by agriculture than by all disclosed data centers" },
+      { v: "~" + fmt(Math.round(s.ag_water_af / s.dc_water_af / 50) * 50), u: "×", l: "more water used by agriculture than by these disclosed data-center figures" },
     ];
   },
 };
@@ -544,7 +545,7 @@ function scaleChart(fig, o) {
     legend: [["var(--hyperscale)", "Hyperscale / AI data center (T1)"], ["var(--public)", "National-lab computing (T4)"],
              ["#6b6b6b", "Agriculture"], ["#a8a8a8", "Turf, cities, power & other uses"]],
     note: ["On a linear scale, every data center", "is a sliver at the left edge.",
-           `The largest disclosed data-center figure (${fmt(dcMax)} AF)`, `is ${fmt(dcMax / rows[0].acre_feet * 100, 2)}% of the top bar.`],
+           `The largest data-center-related figure (${fmt(dcMax)} AF, LANL site-wide)`, `is ${fmt(dcMax / rows[0].acre_feet * 100, 2)}% of the top bar.`],
     noteX: 0.4, noteRow: Math.round(rows.length * 0.45),
   });
   const p = fig.nextElementSibling;
@@ -588,8 +589,8 @@ function scaleChart(fig, o) {
       layout: { "circle-sort-key": ["-", 0, ["get", "mw"]] } });
     // estimated sizes get a dark ring and a "≈" label so they are never mistaken for published figures
     map.addLayer({ id: "dc-est", type: "circle", source: "dc", filter: ["get", "est"], paint: {
-      "circle-radius": ["+", 3, ["interpolate", ["linear"], ["zoom"], 4, ["+", 3.5, ["*", 0.5, ["sqrt", ["get", "mw"]]]],
-                        9, ["+", 6, ["*", 1.2, ["sqrt", ["get", "mw"]]]]]],
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, ["+", 6.5, ["*", 0.5, ["sqrt", ["get", "mw"]]]],
+                        9, ["+", 9, ["*", 1.2, ["sqrt", ["get", "mw"]]]]],
       "circle-color": "transparent", "circle-stroke-color": css("--text-primary"), "circle-stroke-width": 1, "circle-stroke-opacity": 0.55 } });
     map.addLayer({ id: "dc-est-lbl", type: "symbol", source: "dc", filter: ["get", "est"], layout: {
       "text-field": "≈", "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true },

@@ -22,8 +22,8 @@
     "sqft": "",
     "tier": 1,
     "tier_rationale": "Multi-GW AI campus on ~1,400 acres with its own gas-fired microgrid; $165B IRB",
-    "notes": "Earlier plan: 41 gas turbines, ~2.8 GW. Air-quality permit not yet issued (hearing vacated Nov 2026). Location approximate.",
-    "source_urls": "https://www.abqjournal.com/business/project-jupiter-developers-revise-plan-swapping-gas-turbines-for-fuel-cell-system/3031145; https://www.abqjournal.com/business/doa-ana-county-approves-historic-165b-bond-for-data-center/680373; https://www.abqjournal.com/news/project-jupiter-air-permit-faces-new-delay/3157572; https://openai.com/index/five-new-stargate-sites/; https://searchlightnm.org/new-mexico-lawmakers-draft-data-center-ground-rules-for-2027-session/"
+    "notes": "Earlier plan: 41 gas turbines, ~2.8 GW. Air-quality permit not yet issued (hearing vacated Nov 2026). The revised air-permit application proposes an enforceable operating cap of 1,600 MW. Dec 2026: Oracle proposed buying El Paso Electric grid power (needs an IRB amendment; not approved). Location approximate.",
+    "source_urls": "https://www.abqjournal.com/business/project-jupiter-developers-revise-plan-swapping-gas-turbines-for-fuel-cell-system/3031145; https://www.abqjournal.com/business/doa-ana-county-approves-historic-165b-bond-for-data-center/680373; https://www.abqjournal.com/news/project-jupiter-air-permit-faces-new-delay/3157572; https://openai.com/index/five-new-stargate-sites/; https://searchlightnm.org/new-mexico-lawmakers-draft-data-center-ground-rules-for-2027-session/; https://www.abqjournal.com/business/hearing-officer-rejects-bid-to-toss-revised-project-jupiter-air-permit/3150570; https://www.abqjournal.com/news/oracle-pitches-new-investments-for-project-jupiter-utility-connection/3172827"
    }
   },
   {
@@ -46,9 +46,9 @@
     "power_basis": "",
     "sqft": "",
     "tier": 1,
-    "tier_rationale": "Hyperscale cloud/AI campus (~750 acres, 7+ buildings) with AI expansion under construction",
-    "notes": "Meta publishes no MW figure; third-party estimates range ~87\u2013400 MW. PNM contracted 290 MW solar + 268 MW storage for 'ongoing expansion load' (PRC Case 25-00048-UT). Permitted water use 163 M gal/yr (HCN). Electrical contractor PASE reports that the buildings it worked on (over 1.5 M sq ft) 'utilize 120+ MW' (Jan 2025); an investment blog cites ~3.8 M sq ft in eight buildings at ~40 MW each (Mar 2026). Neither is a Meta disclosure.",
-    "source_urls": "https://www.pnm.com/documents/d/pnm.com/2-executive-summary; https://www.news-bulletin.com/news/los-lunas-meta-data-center-introduces-expansion-dedicated-to-artificial-intelligence/331733; https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/; https://www.pase.com/news/pase-celebrates-completion-of-new-mexico-meta-data-centers/; https://www.mmcginvest.com/post/the-desert-becomes-a-data-center-meta-s-3-3-billion-bet-on-los-lunas-new-mexico"
+    "tier_rationale": "Hyperscale cloud/AI campus (~750 acres per third-party trackers, 7+ buildings); AI expansion announced 2024",
+    "notes": "Meta publishes no MW figure; third-party trackers give ~87 MW (new AI buildings only, Epoch AI) to ~400 MW (dcmap, flagged as estimated). Meta reports annual electricity use at Los Lunas (1,143 GWh in 2024, a ~130 MW average) and water withdrawal (252 megaliters in 2024, ~204 AF). PNM contracted 290 MW solar + 268 MW storage for 'ongoing expansion load' (PRC Case 25-00048-UT). Permitted water use 163 M gal/yr (HCN). Electrical contractor PASE reports that the buildings it worked on (over 1.5 M sq ft) 'utilize 120+ MW' (Jan 2025); an investment blog cites ~3.8 M sq ft in eight buildings at ~40 MW each (Mar 2026). Neither is a Meta disclosure.",
+    "source_urls": "https://www.pnm.com/documents/d/pnm.com/2-executive-summary; https://www.news-bulletin.com/news/los-lunas-meta-data-center-introduces-expansion-dedicated-to-artificial-intelligence/331733; https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/; https://www.pase.com/news/pase-celebrates-completion-of-new-mexico-meta-data-centers/; https://www.mmcginvest.com/post/the-desert-becomes-a-data-center-meta-s-3-3-billion-bet-on-los-lunas-new-mexico; https://sustainability.atmeta.com/asset/2025-environmental-data-index; https://epoch.ai/data/ai-data-centers/directory/meta-los-lunas"
    }
   },
   {
@@ -88,7 +88,7 @@
    "properties": {
     "name": "Roswell Information Park",
     "short_name": "Roswell Info Park",
-    "operator": "Roswell Information Park LLC",
+    "operator": "E2B4 (Roswell Information Park)",
     "city": "Roswell",
     "county": "Chaves",
     "status": "Planned",
@@ -97,7 +97,7 @@
     "sqft": "",
     "tier": 1,
     "tier_rationale": "Developer-proposed gas-powered campus; 700 MW first phase",
-    "notes": "No tenants named; IRB not finalized. Aggregator figure of 4,960 MW not found in primary sources. Location approximate.",
+    "notes": "No tenants named; IRB not finalized. The US Data Center Map's 4,960 MW figure was not found in primary sources. Location approximate.",
     "source_urls": "https://www.abqjournal.com/business/data-center-developers-are-eyeing-new-mexico-will-they-be-welcomed/3147510"
    }
   },
@@ -246,9 +246,9 @@
     "power_basis": "",
     "sqft": "",
     "tier": 1,
-    "tier_rationale": "Proposed ~330-acre self-powered campus (gas + solar)",
-    "notes": "Withdrawn; MW never disclosed. Location approximate.",
-    "source_urls": "https://www.abqjournal.com/news/nm-counties-pass-data-center-moratoriums-what-next/3146749"
+    "tier_rationale": "Proposed ~330-acre self-powered campus (gas + solar) at the Gallup Tradeport",
+    "notes": "Withdrawn: the co-founder said Teraplex is 'no longer engaged' with Gallup. MW never disclosed. Location approximate.",
+    "source_urls": "https://www.abqjournal.com/business/data-center-developers-are-eyeing-new-mexico-will-they-be-welcomed/3147510"
    }
   },
   {
@@ -267,12 +267,12 @@
     "city": "Raton",
     "county": "Colfax",
     "status": "Paused",
-    "power_mw": 55.0,
-    "power_basis": "maximum of phased plan (5 + 10\u201330 + 20 MW)",
+    "power_mw": 30.0,
+    "power_basis": "largest of three separate proposed sites (up to 30 MW at the former municipal power plant; the three phases total 55 MW)",
     "sqft": "45000",
     "tier": 2,
     "tier_rationale": "Mid-scale AI/commercial proposal reusing a former retail building",
-    "notes": "Feasibility MOU (Feb 2026) appears to have lapsed; 'paused' per trackers.",
+    "notes": "Three phases on three separate sites: a former Kmart (up to 5 MW; 40,000\u201350,000 sq ft, midpoint shown), the former municipal power plant (10 MW, expandable to 30 MW) and a speculative airport-area phase (20 MW). Feasibility MOU Feb 2026; no public action found since Aug 2026, so 'Paused' is approximate.",
     "source_urls": "https://www.santafenewmexican.com/news/business/ai-data-center-proposal-in-raton-draws-opposition/article_605c80c8-0a7f-4726-b790-3e2d96f882ed.html"
    }
   },
@@ -316,13 +316,13 @@
     "operator": "Oppidan",
     "city": "Albuquerque",
     "county": "Bernalillo",
-    "status": "Planned",
+    "status": "Under construction",
     "power_mw": 10.0,
     "power_basis": "approved site plan",
     "sqft": "90301",
     "tier": 2,
-    "tier_rationale": "Speculative colocation/enterprise building on ~8 acres",
-    "notes": "Site plan approved July 2024; last city inspection record Dec 2025; operating status unconfirmed. Location approximate.",
+    "tier_rationale": "Speculative colocation/enterprise building on ~8\u201311.5 acres",
+    "notes": "Site plan approved July 2024; city inspection records through Dec 2025 show construction; completion and operating status unconfirmed. Location approximate.",
     "source_urls": "https://documents.cabq.gov/planning/development-facilitation-team/PR-2020-004747_SI-2024-00451_July_24_2024_Notice_of_Decision.pdf"
    }
   },
@@ -347,7 +347,7 @@
     "sqft": "12921",
     "tier": 2,
     "tier_rationale": "Downtown multi-tenant colocation",
-    "notes": "400 Tijeras Ave NW (ABQ1-A and ABQ1-B). 12,921 sq ft raised floor. A third-party listing (datacenterhawk) gives 1,868 kW critical power for both halves. 12 networks on PeeringDB.",
+    "notes": "400 Tijeras Ave NW (ABQ1-A and ABQ1-B). 12,921 sq ft raised floor. A third-party listing (datacenterhawk) gives 1,868 kW critical power for both halves. 3 network records on PeeringDB (Dec 2026).",
     "source_urls": "https://csquare.com/data-centers/albuquerque; https://www.peeringdb.com/fac/4047; https://brightlio.com/albuquerque-data-center-colocation/; https://www.datacenterhawk.com/marketplace/providers/centersquare/400-tijeras-avenue-nw/abq1-a-b"
    }
   },
@@ -397,7 +397,7 @@
     "sqft": "225000",
     "tier": 3,
     "tier_rationale": "Main NM carrier hotel: ~20 networks, ABQIX and UNM's Albuquerque GigaPoP",
-    "notes": "H5 lists '225,000 SF of colocation space across two facilities', 2N UPS and 48-hour diesel backup, but no MW figure. Third-party listings cite figures from 1.5 to 20 MW that could not be confirmed, so none is used here.",
+    "notes": "H5 lists '225,000 SF of colocation space across two facilities', 2N UPS and 48-hour diesel backup, but no MW figure. Third-party listings cite figures from 1.5 to 42 MW that could not be confirmed, so none is used here.",
     "source_urls": "https://h5datacenters.com/albuquerque-data-center.html; https://www.peeringdb.com/fac/5092; https://abqg.unm.edu/"
    }
   },
@@ -421,9 +421,9 @@
     "power_basis": "",
     "sqft": "",
     "tier": 3,
-    "tier_rationale": "Local colocation and ABQIX exchange point (since 1984)",
-    "notes": "725 6th St NW. Operator publishes no MW. A third-party listing (datacenterhawk) gives 600 kW of planned colocation capacity in ~60,000 sq ft; another lists 1 MW 'fully built-out'. Neither is confirmed by the operator.",
-    "source_urls": "https://www.osogrande.com/; https://www.peeringdb.com/ix/3322"
+    "tier_rationale": "Local colocation and ABQIX exchange point (company founded 1984)",
+    "notes": "725 6th St NW. The operator publishes no facility MW total, but its site flyer lists redundant 1,000 kVA utility inputs, 750 kW and 350 kW generators and more than 750 kVA of UPS. Third-party listings give 600 kW (datacenterhawk) and 1 MW 'fully built-out'.",
+    "source_urls": "https://www.osogrande.com/; https://osogrande.com/wp-content/uploads/2025/02/Oso-Grande-Site-Flyer-20241202v6.pdf; https://www.peeringdb.com/ix/3322"
    }
   },
   {
@@ -497,8 +497,8 @@
     "sqft": "5073",
     "tier": 3,
     "tier_rationale": "Carrier network facility (former Level 3) serving the El Paso market",
-    "notes": "Square footage from a directory listing.",
-    "source_urls": "https://www.peeringdb.com/; https://www.openstreetmap.org/"
+    "notes": "Square footage (5,073 total; 836 colocation) from a Data Center Map directory listing; not confirmed by Lumen.",
+    "source_urls": "https://www.datacentermap.com/usa/new-mexico/santa-teresa/"
    }
   },
   {
@@ -522,7 +522,7 @@
     "sqft": "",
     "tier": 3,
     "tier_rationale": "Telecom carrier data facility",
-    "notes": "Mapped in OpenStreetMap as telecom=data_center.",
+    "notes": "Mapped in OpenStreetMap as telecom=data_center; OSM notes it is not Lumen Technologies' own listing. Operator and status from OpenStreetMap only; not confirmed.",
     "source_urls": "https://www.openstreetmap.org/way/1235255415"
    }
   },
@@ -547,8 +547,8 @@
     "sqft": "",
     "tier": 3,
     "tier_rationale": "Rural telecom co-op colocation",
-    "notes": "Announced 2019; current status not published. Location approximate.",
-    "source_urls": "https://www.plateautel.com/itservicestc"
+    "notes": "Operator markets colocation space with redundant generators, UPS and in-row cooling. Opening was planned for 2019. Size not published. Location approximate.",
+    "source_urls": "https://www.plateautel.com/business/datacenter/"
    }
   },
   {
@@ -597,7 +597,7 @@
     "sqft": "300000",
     "tier": 4,
     "tier_rationale": "National-security supercomputing (Crossroads, Venado)",
-    "notes": "Cooled entirely with reclaimed SERF effluent (~47 M gal in 2023). Lab-wide data-center cooling \u224825% of LANL's 300 M gal (FY2023). Load could reach 2\u20134\u00d7 current within 5\u201310 years. Gross area reported 290\u2013303k sq ft.",
+    "notes": "Cooling towers use reclaimed water from the Sanitary Effluent Reclamation Facility (SERF), which reclaimed ~47 M gal in 2023. Lab-wide data-center cooling \u224825% of LANL's 300 M gal (FY2023). Load could reach 2\u20134\u00d7 current within 5\u201310 years. Gross area reported 290\u2013303k sq ft.",
     "source_urls": "https://www.energy.gov/sites/default/files/2023-11/draft-ea-2199-epcu-project-2023-11_0.pdf; https://www.osti.gov/servlets/purl/2433993; https://www.energy.gov/sites/default/files/2024-09/LANL%20EPCU%20Factsheet_final.pdf"
    }
   },
@@ -647,7 +647,7 @@
     "sqft": "14000",
     "tier": 4,
     "tier_rationale": "National-security HPC (Astra, Manzano, Attaway)",
-    "notes": "Typical draw: Astra ~1.2 MW, Manzano ~0.72 MW, Attaway ~0.6 MW. LEED v4 Gold; 250 kW on-site PV; thermosyphons saved 554,000 gal in first six months.",
+    "notes": "Typical draw: Astra ~1.2 MW, Manzano ~0.72 MW, Attaway ~0.6 MW. LEED v4 Gold; 250 kW on-site PV; the first thermosyphon cooler saved 554,000 gal in its first six months. Square footage is the 725E addition only; 725W not published.",
     "source_urls": "https://datacenters.lbl.gov/sites/default/files/2023-02/Sandia%20Labs_Holistic%20Data%20Center%20Design.pdf; https://www.sandia.gov/labnews/2020/06/19/leedv4-gold/; https://newsreleases.sandia.gov/supercomputing_water/"
    }
   },
@@ -672,8 +672,8 @@
     "sqft": "56268",
     "tier": 4,
     "tier_rationale": "Installation network data center (federal)",
-    "notes": "Construction scheduled 2021\u20132023; current status not published. Grouped with federal facilities.",
-    "source_urls": "https://www.army.mil/article/246981/wsmr_moves_forward_with_plans_to_build_state_of_the_art_information_systems_facility; https://www.openstreetmap.org/way/1519367009"
+    "notes": "Ground broken 2021 with completion estimated for Dec 2023 (Army); completion not confirmed in public sources, so 'Operational' is unconfirmed. Grouped with federal facilities.",
+    "source_urls": "https://www.army.mil/article/246981/wsmr_moves_forward_with_plans_to_build_state_of_the_art_information_systems_facility; https://www.openstreetmap.org/way/1519367009; https://www.army.mil/article/249684"
    }
   },
   {
@@ -697,7 +697,7 @@
     "sqft": "1200",
     "tier": 5,
     "tier_rationale": "University research HPC",
-    "notes": "University research HPC. Clusters Easley and Hopper; 100 Gbps to ESnet via the Albuquerque GigaPoP. Transformer rating and peak load provided by UNM (December 2026); the published facilities page lists the 270 kVA UPS. Location approximate.",
+    "notes": "Clusters Easley and Hopper; 100 Gbps to ESnet via the Albuquerque GigaPoP. Transformer rating and peak load provided by UNM (December 2026) and not independently verifiable; the published facilities page lists the 270 kVA UPS. Location approximate.",
     "source_urls": "https://carc.unm.edu/about-carc/facilities-description.html"
    }
   },
@@ -771,8 +771,8 @@
     "power_basis": "measured peak demand (2012)",
     "sqft": "7200",
     "tier": 5,
-    "tier_rationale": "University enterprise IT and research computing (Discovery cluster)",
-    "notes": "Location approximate.",
+    "tier_rationale": "University enterprise IT and research computing (Discovery cluster; location not stated)",
+    "notes": "Floor area 6,530\u20137,200 sq ft in the 2014 master plan. Peak demand measured January 2012. Location approximate.",
     "source_urls": "https://architect.nmsu.edu/documents/NMSU-Data-Center-Master-Plan.pdf; https://hpc.nmsu.edu/home/resources/discovery/"
    }
   },

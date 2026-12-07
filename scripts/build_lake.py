@@ -39,7 +39,7 @@ TIERS = {
     2: ("Commercial colocation & enterprise", "commercial"),
     3: ("Telecom, carrier hotel & network edge", "commercial"),
     4: ("DOE / NNSA national laboratory HPC", "public"),
-    5: ("Academic, tribal & government IT / HPC", "public"),
+    5: ("Academic & government IT / HPC", "public"),
 }
 AF_GAL = 325_851
 
@@ -82,10 +82,10 @@ FACILITY_WATER = {
     "lanl-additional-supercomputing-complex-planned": "LANL new complex (max)",
 }
 THRESHOLDS = [  # (label, mw, precedent, source)
-    ("≥ 1 MW", 1, "Santa Fe County moratorium (Ord. 2026-06)", "https://www.santafecountynm.gov/news/detail/santa-fe-county-approves-18-month-moratorium-on-data-centers"),
+    ("≥ 1 MW", 1, "Santa Fe County moratorium (2026)", "https://www.santafecountynm.gov/news/detail/santa-fe-county-approves-18-month-moratorium-on-data-centers"),
     ("≥ 10 MW", 10, "El Paso Electric NM Rate 51 large-load tariff", "https://www.nmlegis.gov/handouts/ERDPC%20090826%20Item%204%20EPE%20-%20%20Powering%20Responsible%20and%20Innovative%20Growth%20in%20Southern%20New%20Mexico.pdf"),
     ("≥ 20 MW", 20, "Maine LD 307 (vetoed); Oregon POWER Act; NM HB 93 microgrid floor", "https://www.nmlegis.gov/Sessions/25%20Regular/final/HB0093.pdf"),
-    ("≥ 50 MW", 50, "Arizona SB 1380 (proposed)", "https://www.azleg.gov/legtext/57leg/2r/bills/sb1380p.htm"),
+    ("≥ 50 MW", 50, "Arizona SB 1380 (2026, not enacted)", "https://www.azleg.gov/legtext/57leg/2r/bills/sb1380p.htm"),
     ("≥ 75 MW", 75, "Texas SB 6 (2025)", "https://capitol.texas.gov/tlodocs/89R/billtext/pdf/SB00006F.pdf"),
     ("≥ 100 MW", 100, "Georgia PSC large-load rule (2025)", "https://www.prc.nm.gov/wp-content/uploads/2026/08/Large-Load-Policy-Technical-Analysis-Survey-v-3.0.pdf"),
 ]

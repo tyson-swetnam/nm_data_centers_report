@@ -10,7 +10,7 @@ The report separates five kinds of facility that are often grouped under the one
 | T2 | Commercial colocation & enterprise | Csquare ABQ1, Connect Albuquerque, Molina |
 | T3 | Telecom, carrier hotel & network edge | 505 Marquette (H5), Oso Grande, Lumen |
 | T4 | DOE / NNSA national laboratory HPC | LANL Strategic Computing Complex, Sandia |
-| T5 | Academic, tribal & government IT / HPC | UNM CARC, NMSU, NM Tech, State of NM |
+| T5 | Academic & government IT / HPC | UNM CARC, NMSU, NM Tech, State of NM |
 
 It then shows which facilities each definitional threshold (1 to 100 MW, plus carve-outs) would catch. It makes no recommendation.
 
@@ -68,6 +68,10 @@ python3 scripts/publish_to_mesa.py --dry-run        # then without --dry-run to 
 ```
 
 Every `power_mw` value needs a source URL and a stated basis (IT load, utility service, onsite generation, MVA rating). `build.py` and `build_lake.py` both enforce this.
+
+## Fact-check
+
+Every factual statement was checked against public sources to a newspaper standard. The log, corrections, items flagged for removal and the full claims ledger are in [`FACTCHECK.md`](FACTCHECK.md).
 
 ## Disclaimer
 
