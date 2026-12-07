@@ -99,11 +99,18 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .maplibregl-popup-tip { border-top-color: var(--surface-1) !important; border-bottom-color: var(--surface-1) !important; }
 
 @media (max-width: 760px) {
-  #sidebar { position: absolute; z-index: 30; height: calc(100% - 48px); width: 88vw; min-width: 0; }
+  html, body { overflow-x: hidden; }
+  #topbar { gap: 6px; padding: 0 8px; }
+  #sidebar-toggle, #theme-toggle { min-width: 38px; min-height: 36px; }
+  .tabs { margin-left: 0; gap: 0; min-width: 0; }
+  .tabs a { padding: 6px 9px; }
+  #sidebar { position: absolute; z-index: 30; height: calc(100% - 48px); width: min(88vw, 360px); min-width: 0; box-shadow: 6px 0 24px rgba(0,0,0,.18); }
+  #sidebar footer .disclaimer { font-size: 10.5px; }
   .brand-sub { display: none; }
   .details { left: 10px; right: 10px; width: auto; top: auto; bottom: 10px; max-height: 50%; }
   .legend { display: none; }
 }
+@media (max-width: 480px) { #topbar .brand { display: none; } }
 
 .legend summary { cursor: pointer; font-weight: 600; font-size: 12px; }
 .legend img { width: 18px; height: 18px; flex: none; }

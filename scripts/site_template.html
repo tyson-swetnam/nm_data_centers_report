@@ -71,6 +71,7 @@
   nav.tabs button { font: inherit; font-size: .9rem; font-weight: 500; padding: 0 .9rem; border: 0; background: none; color: var(--text-secondary);
     cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; height: 100%; transition: color .15s, border-color .15s; }
   nav.tabs button:hover { color: var(--text-primary); }
+  nav.tabs .short { display: none; }
   nav.tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--accent); font-weight: 600; }
   .header-actions { margin-left: auto; display: flex; align-items: center; gap: .5rem; }
   .btn { display: inline-flex; align-items: center; gap: .4rem; font: 500 .85rem/1 var(--sans); padding: .55rem .85rem; border-radius: 8px;
@@ -89,7 +90,29 @@
   .toc a { display: block; padding: .3rem 0 .3rem .8rem; color: var(--text-secondary); text-decoration: none; border-left: 2px solid var(--border); line-height: 1.35; }
   .toc a:hover { color: var(--text-primary); }
   .toc a.active { color: var(--text-primary); border-left-color: var(--accent); font-weight: 600; }
-  @media (max-width: 1180px) { .page { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } .content { margin: 0 auto; } }
+  @media (max-width: 1180px) { .page { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } .content { margin: 0 auto; width: 100%; } }
+
+  /* mobile "on this page" bar (replaces the side TOC below 1180px) */
+  .mtoc { display: none; }
+  @media (max-width: 1180px) {
+    html { scroll-padding-top: 112px; }
+    .mtoc { display: block; position: sticky; top: 60px; z-index: 990; background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+      backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--border); }
+    .mtoc > button { display: flex; align-items: center; gap: .5rem; width: 100%; max-width: 1340px; margin: 0 auto; min-height: 44px; padding: 0 1.25rem;
+      border: 0; background: none; color: var(--text-primary); font: 500 .86rem/1.3 var(--sans); text-align: left; cursor: pointer; }
+    .mtoc .k { flex: none; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary); }
+    .mtoc #mtocCur { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .mtoc svg { flex: none; width: 16px; height: 16px; color: var(--text-secondary); transition: transform .2s; }
+    .mtoc > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .mtoc nav { display: none; position: absolute; left: 0; right: 0; top: 100%; max-height: min(70vh, 560px); overflow-y: auto; overscroll-behavior: contain;
+      background: var(--surface-1); border-bottom: 1px solid var(--border); box-shadow: 0 12px 28px rgba(0,0,0,.18); padding: .4rem 0 .7rem; }
+    .mtoc nav.open { display: block; }
+    .mtoc nav a { display: block; max-width: 1340px; margin: 0 auto; padding: .7rem 1.25rem; color: var(--text-secondary); text-decoration: none;
+      font-size: .92rem; line-height: 1.35; border-left: 3px solid transparent; }
+    .mtoc nav a.active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent); background: var(--accent-soft); }
+    .mtoc .progress { height: 2px; background: transparent; }
+    .mtoc .progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  }
 
   /* ------------------------------------------------------------ hero */
   .hero { margin: 0 0 2.25rem; padding: 2.75rem 0 2rem; border-bottom: 1px solid var(--border); }
@@ -168,7 +191,10 @@
   .chart svg .note-sub { fill: var(--text-secondary); font-size: 11px; }
   .chart g.bar:hover rect.b { filter: brightness(1.08); }
   .tip { position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
-    border-radius: 10px; padding: .6rem .75rem; font-size: .78rem; line-height: 1.45; box-shadow: var(--shadow); display: none; max-width: 320px; z-index: 5; }
+    border-radius: 10px; padding: .6rem .75rem; font-size: .78rem; line-height: 1.45; box-shadow: var(--shadow); display: none; max-width: min(320px, calc(100% - 16px)); z-index: 5; }
+  .chart-note { display: none; margin: .4rem 0 .2rem; font-size: .8rem; line-height: 1.45; color: var(--text-secondary); transition: opacity .3s; }
+  .chart-note strong { color: var(--text-primary); }
+  figure.fig .frame a { display: block; }
   #map { height: 560px; border-radius: 10px; border: 1px solid var(--border); }
   .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .8rem; font-size: .8rem; }
   .filters label { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; background: var(--surface-1); user-select: none; }
@@ -204,6 +230,67 @@
   }
   @media (max-width: 600px) { .brand span.t { display: none; } .content h2 { font-size: 1.4rem; } }
 
+  /* ------------------------------------------------------------ phones */
+  @media (max-width: 640px) {
+    body { font-size: 16px; line-height: 1.6; }
+    .content { overflow-wrap: break-word; }
+    .site-header .inner { padding: 0 .75rem; gap: .5rem; }
+    nav.tabs { flex: 1; justify-content: center; }
+    nav.tabs .full { display: none; } nav.tabs .short { display: inline; }
+    nav.tabs button { padding: 0 .8rem; font-size: .92rem; }
+    .header-actions { gap: .35rem; }
+    .btn.icon, .header-actions .btn { min-width: 38px; min-height: 38px; justify-content: center; }
+    .page { padding: 0 1rem; }
+    .mtoc > button, .mtoc nav a { padding-left: 1rem; padding-right: 1rem; }
+    .hero { padding: 1.6rem 0 1.4rem; margin-bottom: 1.5rem; }
+    .hero .dek { font-size: 1.06rem; }
+    .meta { gap: .5rem .9rem; }
+    .meta a { padding: .2rem 0; }
+    .stats { gap: .55rem; margin-top: 1.25rem; }
+    .stat { padding: .8rem .8rem .75rem; }
+    .stat .v { font-size: 1.5rem; }
+    .stat .l { font-size: .76rem; }
+    .content h2 { margin: 2.25rem 0 .8rem; padding-top: 1.1rem; }
+    .content h3 { margin: 1.6rem 0 .5rem; }
+    .content ul, .content ol { padding-left: 1.15rem; }
+    .content blockquote { padding: .75rem .9rem; margin: 1.1rem 0; }
+    .summary-card { padding: .25rem 1rem 1rem; border-radius: 12px; }
+    .chart-card { padding: .85rem .85rem .7rem; }
+    .chart-head .seg { width: 100%; }
+    .seg button { flex: 1; min-height: 36px; }
+    .legend { gap: .3rem .9rem; font-size: .76rem; }
+    figure.fig .frame { padding: .5rem; }
+    .caption, figcaption { margin: .5rem 0 1.5rem; }
+    #map { height: min(68vh, 500px); }
+    /* tier filters: one swipeable row instead of five stacked rows */
+    .filters { flex-wrap: nowrap; overflow-x: auto; gap: .35rem; margin: .4rem -.85rem .7rem; padding: 0 .85rem 2px; scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+    .filters::-webkit-scrollbar { display: none; }
+    .filters label { flex: none; white-space: nowrap; padding: .45rem .7rem; font-size: .78rem; }
+    .maplibregl-popup-content { max-height: 52vh; overflow-y: auto; }
+    .to-top { right: .9rem; bottom: .9rem; }
+    .site-footer .inner { padding: 1.5rem 1rem 2rem; gap: 1.25rem; }
+    .site-footer .disclaimer { padding: 1.25rem 1rem 0; }
+    .hero-disclaimer { font-size: .76rem; }
+
+    /* tables: long tables don't trap scrolling; text-heavy tables become one card per row */
+    .table-wrap.long { max-height: none; }
+    .table-wrap.pin1 td:first-child, .table-wrap.pin1 th:first-child { position: sticky; left: 0; background: var(--surface-1);
+      box-shadow: 1px 0 0 var(--border); min-width: 8.5rem; max-width: 10rem; }
+    .table-wrap.pin1 th:first-child { z-index: 2; background: var(--surface-2); }
+    .table-wrap.cards { border: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; margin: 1rem 0 1.25rem; }
+    .table-wrap.cards table, .table-wrap.cards tbody, .table-wrap.cards tr { display: block; width: auto; }
+    .table-wrap.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .table-wrap.cards tr { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: .65rem .85rem .45rem; margin: 0 0 .6rem; box-shadow: var(--shadow); }
+    .table-wrap.cards td { display: grid; grid-template-columns: minmax(5.5rem, 36%) minmax(0, 1fr); gap: .7rem; min-width: 0 !important;
+      padding: .32rem 0; border: 0; text-align: left !important; font-size: .86rem; }
+    .table-wrap.cards td::before { content: attr(data-label); font-size: .72rem; line-height: 1.5; font-weight: 600; color: var(--text-tertiary); }
+    .table-wrap.cards td:first-child { display: block; font-size: .95rem; font-weight: 650; padding: .1rem 0 .5rem; margin-bottom: .2rem; border-bottom: 1px solid var(--border); }
+    .table-wrap.cards td:first-child::before { display: none; }
+    .table-wrap.cards td.empty { display: none; }
+    .table-wrap.cards tbody tr:hover td { background: none; }
+  }
+
   /* ------------------------------------------------------------ print */
   @media print {
     .site-header, .toc, .to-top, .seg, .filters, .site-footer { display: none !important; }
@@ -231,6 +318,12 @@
     </div>
   </div>
 </header>
+<div class="mtoc" id="mtoc">
+  <button id="mtocBtn" aria-expanded="false" aria-controls="mtocList"><span class="k">On this page</span><span id="mtocCur"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <nav id="mtocList" aria-label="On this page"></nav>
+  <div class="progress" aria-hidden="true"><i id="mtocProg"></i></div>
+</div>
 
 <div class="page">
   <main class="content" id="content">
@@ -347,7 +440,8 @@ $$("section[role=tabpanel] h2").forEach(h => {
 $$("section[role=tabpanel] p > img").forEach(img => {
   const p = img.parentElement; if (p.children.length !== 1) return;
   const fig = document.createElement("figure"); fig.className = "fig";
-  fig.innerHTML = `<div class="frame"></div>`; fig.firstChild.appendChild(img);
+  fig.innerHTML = `<div class="frame"><a href="${img.getAttribute("src")}" target="_blank" rel="noopener" title="Open full size"></a></div>`;
+  fig.firstChild.firstChild.appendChild(img);
   img.loading = "lazy";
   const next = p.nextElementSibling;
   if (next && next.tagName === "P" && next.firstElementChild?.tagName === "EM" && next.textContent.trim().startsWith(next.firstElementChild.textContent.trim().slice(0, 20))) {
@@ -366,35 +460,63 @@ $$("section[role=tabpanel] table").forEach(t => {
   if (next && next.tagName === "P" && next.firstElementChild?.tagName === "EM" && next.textContent.trim().length && next.firstElementChild.textContent.length > next.textContent.trim().length * 0.6) next.classList.add("caption");
   // right-align numeric columns that markdown left unaligned
   const cols = t.rows[0]?.cells.length || 0;
+  const body = [...t.tBodies[0]?.rows || []];
+  let textHeavy = cols >= 4, numCols = 0;
   for (let c = 0; c < cols; c++) {
-    const vals = [...t.tBodies[0]?.rows || []].map(r => r.cells[c]?.textContent.trim()).filter(Boolean);
-    if (vals.length && vals.every(v => /^[~<>≈$]?\s?[\d,.]+\s?(%|MW|AF|GW|×)?$/.test(v))) {
-      [...t.rows].forEach(r => { if (r.cells[c]) r.cells[c].style.textAlign = "right"; });
-    }
+    const vals = body.map(r => r.cells[c]?.textContent.trim()).filter(Boolean);
+    const numeric = vals.length && vals.every(v => /^[~<>≈$]?\s?[\d,.]+\s?(%|MW|AF|GW|×)?$/.test(v));
+    if (numeric) { numCols++; [...t.rows].forEach(r => { if (r.cells[c]) r.cells[c].style.textAlign = "right"; }); }
+    else if (c > 0 && vals.reduce((s, v) => s + v.length, 0) / Math.max(1, vals.length) > 28) textHeavy = true;
+  }
+  // phones: text-heavy tables become one card per row (label: value), see CSS .table-wrap.cards
+  // mostly-numeric tables stay tables (scroll sideways with the first column pinned)
+  if (numCols >= (cols - 1) / 2) { textHeavy = false; if (cols >= 4) w.classList.add("pin1"); }
+  if (textHeavy && cols >= 3) {
+    w.classList.add("cards");
+    const heads = [...t.rows[0].cells].map(c => c.textContent.trim());
+    body.forEach(r => [...r.cells].forEach((td, c) => {
+      td.dataset.label = heads[c] || "";
+      if (!td.textContent.trim()) td.classList.add("empty");
+      td.innerHTML = `<div>${td.innerHTML}</div>`;
+    }));
   }
 });
 
 /* ============================================================ tabs, routing, TOC */
 let inlineMap = null;
 const tabSlugs = $$("nav.tabs button").map(b => b.dataset.tab);
+const mtocList = $("#mtocList"), mtocBtn = $("#mtocBtn"), mtocCur = $("#mtocCur");
 function buildTOC(sec) {
-  const toc = $("#toc"); toc.innerHTML = "";
+  const toc = $("#toc"); toc.innerHTML = ""; mtocList.innerHTML = "";
   $$("h2", sec).forEach(h => {
     if (!h.id) h.id = h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const a = document.createElement("a"); a.href = "#" + h.id; a.textContent = h.textContent.replace(/^\d+\.\s*/, "");
     toc.appendChild(a);
+    const m = document.createElement("a"); m.href = "#" + h.id; m.textContent = h.textContent.trim();
+    mtocList.appendChild(m);
   });
+  mtocCur.textContent = sec.dataset.tab === "water" ? "Water: data centers vs. agriculture" : "Data center typology report";
   spy(sec);
 }
 let observer;
 function spy(sec) {
   observer?.disconnect();
-  const links = new Map($$("#toc a").map(a => [a.getAttribute("href").slice(1), a]));
+  const all = [...$$("#toc a"), ...$$("#mtocList a")];
   observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove("active")); links.get(e.target.id)?.classList.add("active"); } });
-  }, { rootMargin: "-80px 0px -70% 0px" });
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      all.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      mtocCur.textContent = e.target.textContent.trim();
+    });
+  }, { rootMargin: "-120px 0px -65% 0px" });
   $$("h2", sec).forEach(h => observer.observe(h));
 }
+function mtocOpen(open) { mtocBtn.setAttribute("aria-expanded", String(open)); mtocList.classList.toggle("open", open);
+  if (open) mtocList.querySelector("a.active")?.scrollIntoView({ block: "nearest" }); }
+mtocBtn.addEventListener("click", () => mtocOpen(mtocBtn.getAttribute("aria-expanded") !== "true"));
+mtocList.addEventListener("click", e => { if (e.target.closest("a")) mtocOpen(false); });
+document.addEventListener("click", e => { if (!e.target.closest("#mtoc")) mtocOpen(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") mtocOpen(false); });
 function showTab(slug, scrollTarget) {
   if (!tabSlugs.includes(slug)) slug = tabSlugs[0];
   $$("nav.tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === slug)));
@@ -424,7 +546,12 @@ $("#theme").addEventListener("click", () => {
   window.dispatchEvent(new Event("themechange"));
 });
 const toTop = $("#toTop");
-addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 900), { passive: true });
+const prog = $("#mtocProg");
+addEventListener("scroll", () => {
+  toTop.classList.toggle("show", scrollY > 900);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + "%";
+}, { passive: true });
 toTop.addEventListener("click", () => scrollTo({ top: 0 }));
 
 /* ============================================================ log ↔ linear bar charts (animated) */
@@ -432,72 +559,107 @@ toTop.addEventListener("click", () => scrollTo({ top: 0 }));
 // between a log and a linear scale, to make differences in scale tangible.
 function scaleChart(fig, o) {
   const rows = o.rows;
-  const W = 900, rowH = o.rowH || 23, left = o.left || 250, right = o.right || 175, top = 14;
-  const plotH = rows.length * rowH, H = top + plotH + 48, span = W - left - right;
+  const card = document.createElement("div"); card.className = "chart-card chart";
+  const sub = matchMedia("(hover: none)").matches ? o.sub.replace(/\bHover (a|over a) bar\b/i, "Tap a bar") : o.sub;
+  card.innerHTML = `<div class="chart-head"><div><p class="chart-title">${esc(o.title)}</p><p class="chart-sub">${esc(sub)}</p></div>
+      <div class="seg" role="group" aria-label="Axis scale"><button aria-pressed="true" data-scale="log">Log scale</button><button aria-pressed="false" data-scale="lin">Linear scale</button></div></div>
+    <div class="legend">${o.legend.map(([c, l, dash]) => `<span><i class="${dash ? "dash" : ""}" style="--c:${c}"></i>${esc(l)}</span>`).join("")}</div>
+    <div class="plot"></div><p class="chart-note">${(o.note || []).length ? `<strong>${esc(o.note[0])} ${esc(o.note[1])}</strong> ${esc(o.note.slice(2).join(" "))}` : ""}</p><div class="tip"></div>`;
+  $(".frame", fig).replaceWith(card);
+  const plot = $(".plot", card), tip = $(".tip", card), cnote = $(".chart-note", card);
   const maxV = Math.max(...rows.map(r => r.v));
   const logMin = o.logMin, logMax = 10 ** Math.ceil(Math.log10(maxV));
   const linStep = o.linStep, linMax = Math.ceil(maxV / linStep) * linStep;
-  const xLog = v => left + (Math.log10(Math.max(v, logMin)) - Math.log10(logMin)) / (Math.log10(logMax) - Math.log10(logMin)) * span;
-  const xLin = v => left + v / linMax * span;
   const logTicks = []; for (let v = logMin; v <= logMax * 1.0001; v *= 10) logTicks.push(v);
   const linTicks = Array.from({ length: Math.round(linMax / linStep) + 1 }, (_, i) => i * linStep);
-  const tick = (v, x) => `<line class="gridline" x1="${x}" x2="${x}" y1="${top - 4}" y2="${top + plotH}"/><text class="muted" x="${x}" y="${top + plotH + 16}" text-anchor="middle">${o.tickFmt(v)}</text>`;
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(o.title)}">
-    <g class="ticks log">${logTicks.map(v => tick(v, xLog(v))).join("")}</g>
-    <g class="ticks lin" opacity="0">${linTicks.map(v => tick(v, xLin(v))).join("")}</g>
-    <text class="axis-title" x="${left + span / 2}" y="${top + plotH + 38}" text-anchor="middle"></text>`;
-  rows.forEach((r, i) => {
-    const y = top + i * rowH;
-    s += `<g class="bar" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>
-      <text x="${left - 10}" y="${y + rowH / 2 + 4}" text-anchor="end" ${r.bold ? 'font-weight="650"' : ""}>${esc(r.label)}${r.tag ? ` <tspan class="muted">${esc(r.tag)}</tspan>` : ""}</text>
-      <rect class="b" x="${left}" y="${y + 4}" height="${rowH - 8}" rx="3" fill="${r.color}" fill-opacity="${r.faded ? 0.3 : 1}"
-        stroke="${r.color}" stroke-width="${r.faded ? 1.4 : 0}" stroke-dasharray="${r.faded ? "3.5 2.5" : ""}"/>
-      <text class="muted v" y="${y + rowH / 2 + 4}">${esc(r.valueLabel)}</text></g>`;
-  });
-  s += `<g class="lin-note" opacity="0">${(o.note || []).map((n, k) =>
-    `<text class="${k < 2 ? "note" : "note-sub"}" x="${left + span * (o.noteX ?? 0.42)}" y="${top + rowH * (o.noteRow ?? 2) + k * 16 + (k > 1 ? 2 : 0)}">${esc(n)}</text>`).join("")}</g></svg>`;
-  const card = document.createElement("div"); card.className = "chart-card chart";
-  card.innerHTML = `<div class="chart-head"><div><p class="chart-title">${esc(o.title)}</p><p class="chart-sub">${esc(o.sub)}</p></div>
-      <div class="seg" role="group" aria-label="Axis scale"><button aria-pressed="true" data-scale="log">Log scale</button><button aria-pressed="false" data-scale="lin">Linear scale</button></div></div>
-    <div class="legend">${o.legend.map(([c, l, dash]) => `<span><i class="${dash ? "dash" : ""}" style="--c:${c}"></i>${esc(l)}</span>`).join("")}</div>
-    ${s}<div class="tip"></div>`;
-  $(".frame", fig).replaceWith(card);
-  const bars = $$("g.bar", card).map(g => ({ g, r: rows[+g.dataset.i], b: $("rect.b", g), v: $("text.v", g) }));
-  const tLog = $(".ticks.log", card), tLin = $(".ticks.lin", card), note = $(".lin-note", card), axis = $(".axis-title", card);
-  let t = 0, anim;
+  let t = 0, anim, P = null, compact = null, lastW = 0, tipFor = -1;
+
+  // Desktop: one row per bar, label left of the bar (fixed 900-unit viewBox, scales down).
+  // Phones: the SVG is drawn at the card's real pixel width so text stays legible; each row puts
+  // the label and value on one line with the bar underneath, full width.
+  function build() {
+    compact = plot.clientWidth < 600;
+    const W = compact ? Math.max(260, plot.clientWidth) : 900;
+    const rowH = compact ? 36 : (o.rowH || 23), left = compact ? 0 : (o.left || 250), right = compact ? 6 : (o.right || 175), top = compact ? 4 : 14;
+    const plotH = rows.length * rowH, H = top + plotH + (compact ? 44 : 48), span = W - left - right;
+    const xLog = v => left + (Math.log10(Math.max(v, logMin)) - Math.log10(logMin)) / (Math.log10(logMax) - Math.log10(logMin)) * span;
+    const xLin = v => left + v / linMax * span;
+    const shortTitle = s => compact ? s.replace(/\s*\(log scale[^)]*\)/, " (log scale)") : s;
+    const tick = (v, x, k, n) => `<line class="gridline" x1="${x}" x2="${x}" y1="${top - 4}" y2="${top + plotH}"/><text class="muted" x="${x}" y="${top + plotH + 16}" text-anchor="${compact && k === 0 ? "start" : compact && k === n - 1 ? "end" : "middle"}">${o.tickFmt(v)}</text>`;
+    const every = compact ? Math.ceil((linTicks.length - 1) / 4) : 1;
+    const linShown = linTicks.filter((_, k) => k % every === 0);
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" ${compact ? `height="${H}"` : ""} role="img" aria-label="${esc(o.title)}">
+      <g class="ticks log">${logTicks.map((v, k) => tick(v, xLog(v), k, logTicks.length)).join("")}</g>
+      <g class="ticks lin" opacity="0">${linShown.map((v, k) => tick(v, xLin(v), k, linShown.length)).join("")}</g>
+      <text class="axis-title" x="${compact ? 0 : left + span / 2}" y="${top + plotH + 38}" text-anchor="${compact ? "start" : "middle"}"></text>`;
+    rows.forEach((r, i) => {
+      const y = top + i * rowH;
+      const label = `${esc(r.label)}${r.tag ? ` <tspan class="muted">${esc(r.tag)}</tspan>` : ""}`;
+      const by = compact ? y + 19 : y + 4, bh = compact ? 11 : rowH - 8;
+      s += `<g class="bar" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>
+        ${compact ? `<text x="0" y="${y + 13}" ${r.bold ? 'font-weight="650"' : ""}>${label}</text>
+                     <text class="muted" x="${W}" y="${y + 13}" text-anchor="end">${esc(r.valueShort ?? r.valueLabel)}</text>`
+                  : `<text x="${left - 10}" y="${y + rowH / 2 + 4}" text-anchor="end" ${r.bold ? 'font-weight="650"' : ""}>${label}</text>`}
+        <rect class="b" x="${left}" y="${by}" height="${bh}" rx="3" fill="${r.color}" fill-opacity="${r.faded ? 0.3 : 1}"
+          stroke="${r.color}" stroke-width="${r.faded ? 1.4 : 0}" stroke-dasharray="${r.faded ? "3.5 2.5" : ""}"/>
+        ${compact ? "" : `<text class="muted v" y="${y + rowH / 2 + 4}">${esc(r.valueLabel)}</text>`}</g>`;
+    });
+    if (!compact) s += `<g class="lin-note" opacity="0">${(o.note || []).map((n, k) =>
+      `<text class="${k < 2 ? "note" : "note-sub"}" x="${left + span * (o.noteX ?? 0.42)}" y="${top + rowH * (o.noteRow ?? 2) + k * 16 + (k > 1 ? 2 : 0)}">${esc(n)}</text>`).join("")}</g>`;
+    plot.innerHTML = s + "</svg>";
+    cnote.style.display = compact ? "block" : "none";
+    P = { left, xLog, xLin, titles: [shortTitle(o.logTitle), shortTitle(o.linTitle)],
+      bars: $$("g.bar", plot).map(g => ({ g, r: rows[+g.dataset.i], b: $("rect.b", g), v: $("text.v", g) })),
+      tLog: $(".ticks.log", plot), tLin: $(".ticks.lin", plot), note: $(".lin-note", plot), axis: $(".axis-title", plot) };
+    P.axis.textContent = P.titles[t > 0.5 ? 1 : 0];
+    P.bars.forEach(({ g, r }, i) => {
+      g.addEventListener("pointermove", e => { if (e.pointerType === "mouse") showTip(e, r, i); });
+      g.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hideTip(); });
+      g.addEventListener("click", e => {   // touch / pen: tap to show, tap again to hide (mouse uses hover)
+        if (e.pointerType === "mouse") return;
+        e.stopPropagation(); if (tipFor === i) hideTip(); else showTip(e, r, i); });
+    });
+    draw(t); lastW = plot.clientWidth;
+  }
   const ease = k => k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
   function draw(k) {
     const e = ease(k);
-    bars.forEach(({ r, b, v }) => {
-      const w = Math.max(1.5, (1 - e) * (xLog(r.v) - left) + e * (xLin(r.v) - left));
-      b.setAttribute("width", w); v.setAttribute("x", left + w + 7);
+    P.bars.forEach(({ r, b, v }) => {
+      const w = Math.max(1.5, (1 - e) * (P.xLog(r.v) - P.left) + e * (P.xLin(r.v) - P.left));
+      b.setAttribute("width", w); v?.setAttribute("x", P.left + w + 7);
     });
-    tLog.setAttribute("opacity", 1 - e); tLin.setAttribute("opacity", e);
-    note.setAttribute("opacity", Math.max(0, (e - .7) / .3));
+    P.tLog.setAttribute("opacity", 1 - e); P.tLin.setAttribute("opacity", e);
+    const no = Math.max(0, (e - .7) / .3);
+    P.note?.setAttribute("opacity", no); cnote.style.opacity = no; cnote.style.visibility = no > 0 ? "visible" : "hidden";
   }
   function go(target) {
     cancelAnimationFrame(anim);
-    axis.textContent = target ? o.linTitle : o.logTitle;
+    P.axis.textContent = P.titles[target];
     if (reduceMotion) { t = target; return draw(t); }
     const from = t, t0 = performance.now(), dur = 1100;
     const step = now => { const k = Math.min(1, (now - t0) / dur); t = from + (target - from) * k; draw(t); if (k < 1) anim = requestAnimationFrame(step); };
     anim = requestAnimationFrame(step);
   }
+  function showTip(e, r, i) {
+    const bb = card.getBoundingClientRect();
+    tip.innerHTML = r.tip; tip.style.display = "block"; tipFor = i;
+    const x = e.clientX - bb.left, y = e.clientY - bb.top;
+    tip.style.left = Math.max(8, Math.min(x + 14, bb.width - tip.offsetWidth - 8)) + "px";
+    tip.style.top = (e.pointerType === "mouse" || y + tip.offsetHeight + 24 < bb.height ? y + 14 : Math.max(8, y - tip.offsetHeight - 14)) + "px";
+  }
+  function hideTip() { tip.style.display = "none"; tipFor = -1; }
+  document.addEventListener("click", e => { if (!card.contains(e.target)) hideTip(); });
   $$(".seg button", card).forEach(btn => btn.addEventListener("click", () => {
     $$(".seg button", card).forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
-    go(btn.dataset.scale === "lin" ? 1 : 0);
+    hideTip(); go(btn.dataset.scale === "lin" ? 1 : 0);
   }));
-  axis.textContent = o.logTitle; draw(0);
-  const tip = $(".tip", card);
-  bars.forEach(({ g, r }) => {
-    g.addEventListener("mousemove", e => {
-      const bb = card.getBoundingClientRect();
-      tip.innerHTML = r.tip; tip.style.display = "block";
-      tip.style.left = Math.min(e.clientX - bb.left + 14, bb.width - 330) + "px";
-      tip.style.top = (e.clientY - bb.top + 14) + "px";
-    });
-    g.addEventListener("mouseleave", () => tip.style.display = "none");
-  });
+  build();
+  // redraw when the layout switches between phone and desktop, or the phone width changes (rotation)
+  new ResizeObserver(() => {
+    const w = plot.clientWidth;
+    if (!w || Math.abs(w - lastW) < 4) return;
+    if ((w < 600) !== compact || w < 600) { cancelAnimationFrame(anim); t = Math.round(t); build(); }
+  }).observe(plot);
   return card;
 }
 
@@ -512,7 +674,7 @@ function scaleChart(fig, o) {
     title: "Published power by facility",
     sub: "Switch scales to see how far apart the tiers are. Hover a bar for details.",
     rows: src.map(r => ({ v: r.power_mw, label: r.short_name, tag: "T" + r.tier, color: `var(--${D.tiers[r.tier].family})`,
-      faded: r.status !== "Operational", valueLabel: `${unit(r.power_mw)} · ${r.status.toLowerCase()}`,
+      faded: r.status !== "Operational", valueLabel: `${unit(r.power_mw)} · ${r.status.toLowerCase()}`, valueShort: unit(r.power_mw),
       tip: `<strong>${esc(r.name)}</strong><br>${esc(r.operator)} · ${esc(r.city)}<br><strong>${fmt(r.power_mw, r.power_mw < 1 ? 2 : 1)} MW</strong> (${esc(r.power_basis)})<br>${esc(r.status)} · Tier ${r.tier}: ${esc(D.tiers[r.tier].label)}` })),
     logMin: 0.1, linStep: 1000, tickFmt: v => v === 0 ? "0" : unit(v),
     logTitle: "Published power, MW (log scale: each gridline is 10× the previous)", linTitle: "Published power, MW (linear scale)",
@@ -571,6 +733,11 @@ function scaleChart(fig, o) {
   map.addControl(new maplibregl.AttributionControl({ compact: true,
     customAttribution: 'Facility inventory CC BY 4.0'}), "bottom-right");
   inlineMap = { invalidateSize: () => map.resize() };
+  map.once("load", () => {
+    map.resize(); map.fitBounds([[-109.2, 31.2], [-102.9, 37.1]], { padding: 20, animate: false });
+    // compact attribution starts expanded; collapse it so it doesn't cover the map on phones
+    card.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+  });
   const data = { type: "FeatureCollection", features: D.rows.map((r, i) => [r, i]).filter(([r]) => r.lat != null)
     .map(([r, i]) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r.lon, r.lat] },
       properties: { i, tier: r.tier, fam: D.tiers[r.tier].family, op: r.status === "Operational",
@@ -607,7 +774,7 @@ function scaleChart(fig, o) {
   map.on("mouseleave", "dc", () => map.getCanvas().style.cursor = "");
   map.on("click", "dc", e => {
     const r = D.rows[e.features[0].properties.i];
-    new maplibregl.Popup({ offset: 10, maxWidth: "310px" }).setLngLat([r.lon, r.lat]).setHTML(
+    new maplibregl.Popup({ offset: 10, maxWidth: "min(310px, calc(100vw - 56px))" }).setLngLat([r.lon, r.lat]).setHTML(
       `<strong>${esc(r.name)}</strong><br>${esc(r.operator)} · ${esc(r.city)}, ${esc(r.county)} Co.<br>
        Tier ${r.tier}: ${esc(D.tiers[r.tier].label)}<br>Status: ${esc(r.status)}<br>
        Power: ${r.power_mw != null ? fmt(r.power_mw, 2) + " MW (" + esc(r.power_basis) + ")" : "not published"}<br>

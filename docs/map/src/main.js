@@ -138,6 +138,8 @@ map.addControl(new maplibregl.AttributionControl({
   compact: true,
   customAttribution: 'Data: curated inventory (CC BY 4.0) · infrastructure © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), the same data rendered by <a href="https://openinframap.org">OpenInfraMap</a> · counties &amp; Albuquerque city limits: US Census',
 }), 'bottom-right');
+// compact attribution starts expanded; on phones collapse it so it doesn't cover a third of the map (ⓘ reopens it)
+map.once('load', () => { if (matchMedia('(max-width: 760px)').matches) document.querySelector('#map .maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'); });
 
 // Transmission voltage classes (kV) → color. Warm = higher voltage.
 const KV_CLASSES = [[69, '#f6d55c', '69–138 kV'], [161, '#f39c3c', '161–230 kV'], [345, '#e4572e', '345 kV'], [500, '#b33dc6', '500 kV']];
@@ -505,9 +507,16 @@ document.addEventListener('click', (e) => {
   const id = e.target.dataset?.goto; if (!id) return;
   e.preventDefault(); flyTo(id);
 });
+const isPhone = () => matchMedia('(max-width: 760px)').matches;
+function setSidebar(open) {
+  $('#sidebar').classList.toggle('collapsed', !open);
+  $('#sidebar-toggle').setAttribute('aria-expanded', String(open));
+  setTimeout(() => map.resize(), 0);
+}
 function flyTo(id) {
   const f = facilities.find((x) => x.id === id); if (!f) return;
   setView('map');
+  if (isPhone()) setSidebar(false);   // on phones the panel covers the map: get out of the way
   map.flyTo({ center: [f.lon, f.lat], zoom: Math.max(map.getZoom(), 9) });
   showDetails(id);
 }
@@ -580,11 +589,8 @@ function setView(v) {
   writeState();
 }
 document.querySelectorAll('.tabs a[data-view]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setView(a.dataset.view); }));
-$('#sidebar-toggle').onclick = () => {
-  const sb = $('#sidebar'); sb.classList.toggle('collapsed');
-  $('#sidebar-toggle').setAttribute('aria-expanded', String(!sb.classList.contains('collapsed')));
-  setTimeout(() => map.resize(), 0);
-};
+$('#sidebar-toggle').onclick = () => setSidebar($('#sidebar').classList.contains('collapsed'));
+if (isPhone()) setSidebar(false);   // phones open on the map; ☰ opens the panel
 $('#theme-toggle').onclick = () => {
   const next = theme() === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next; localStorage.setItem('theme', next);

@@ -42,10 +42,10 @@ FAMILY = {
     "commercial": {"label": "Commercial & telecom (Tiers 2–3)", "light": "#257de0", "dark": "#338ced"},
     "public": {"label": "Public-mission: labs, universities, government (Tiers 4–5)", "light": "#00b894", "dark": "#00a888"},
 }
-# Site tabs: (slug, label, markdown file)
+# Site tabs: (slug, label, markdown file, short label for phones)
 TABS = [
-    ("report", "Data center typology report", "REPORT.md"),
-    ("water", "Water: data centers vs. agriculture", "AGRICULTURE_WATER.md"),
+    ("report", "Data center typology report", "REPORT.md", "Report"),
+    ("water", "Water: data centers vs. agriculture", "AGRICULTURE_WATER.md", "Water"),
 ]
 STATUS_ORDER = ["Operational", "Under construction", "Planned", "Paused", "Inactive"]
 
@@ -254,10 +254,11 @@ def site(rows, summary):
 
     DOCS.mkdir(exist_ok=True)
     nav, sections = [], []
-    for i, (slug, label, fname) in enumerate(TABS):
+    for i, (slug, label, fname, short) in enumerate(TABS):
         md = (ROOT / fname).read_text()
         html_body = markdown.markdown(md, extensions=["tables", "toc", "footnotes", "attr_list"])
-        nav.append(f'<button role="tab" data-tab="{slug}" aria-selected="{str(i == 0).lower()}">{html.escape(label)}</button>')
+        nav.append(f'<button role="tab" data-tab="{slug}" aria-selected="{str(i == 0).lower()}" aria-label="{html.escape(label)}">'
+                   f'<span class="full">{html.escape(label)}</span><span class="short" aria-hidden="true">{html.escape(short)}</span></button>')
         sections.append(f'<section role="tabpanel" id="tab-{slug}" data-tab="{slug}"{"" if i == 0 else " hidden"}>{html_body}</section>')
     nav_html = f'<nav class="tabs" role="tablist" aria-label="Report sections">{"".join(nav)}</nav>'
     body = "\n".join(sections)
