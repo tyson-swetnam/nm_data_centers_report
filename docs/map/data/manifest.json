@@ -8,13 +8,13 @@
    "table": "facilities",
    "rows": 33,
    "file": "parquet/facilities.parquet",
-   "sha256": "2e1ec87bef6a0355f8fcb4400eb2eb1eeb4d4d0ada41ccfc43ddb73648d2ae04"
+   "sha256": "d56ff4b87acfaa4355b1c7ae1f008a0521bd45618a0e6882c6e5250ac810975e"
   },
   {
    "table": "local_measures",
-   "rows": 9,
+   "rows": 8,
    "file": "parquet/local_measures.parquet",
-   "sha256": "295cff7cb1831718ea7c6834eb0f22572b28143b7088a3729898409690ac6be6"
+   "sha256": "0f59bcf2c802775230a293757b1ffb4b6a7021003173ce725cc548a13ee061f4"
   },
   {
    "table": "counties",
@@ -44,7 +44,7 @@
    "table": "water_comparison",
    "rows": 19,
    "file": "parquet/water_comparison.parquet",
-   "sha256": "c50cba709d60f67399276ba8f2482776c5a80b5676e261bc5b951ef3022692ca"
+   "sha256": "a54784f127b764cf06d27275958032278a0aba0b129000cdca9aa1db9ff4d611"
   },
   {
    "table": "thresholds",
@@ -90,13 +90,13 @@
   },
   {
    "table": "infra_telecom",
-   "rows": 115,
+   "rows": 2630,
    "file": "parquet/infra_telecom.parquet",
-   "sha256": "ce90a40ae1e74d29326797f80e4ee7b172491b2b4dfcfbe2ef979abde6deaac2"
+   "sha256": "111ae63e453a68f36080170b1031f9691e85bc4e3e6e9d0f2b38ed8408547bfd"
   }
  ],
  "duckdb": {
   "file": "nm_data_centers.duckdb",
-  "sha256": "39bfae8e3f7f927a1b00058827c01780b4e0058c4e0014a7a4c22f65398c3c48"
+  "sha256": "5edc2bdb0e6ac9929d78675091e243c87255e4b897c896de49231e7377ca1d93"
  }
 }

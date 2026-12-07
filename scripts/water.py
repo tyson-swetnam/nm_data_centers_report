@@ -17,7 +17,7 @@ CSV = ROOT / "data" / "water_comparison.csv"
 PAGE = ROOT / "AGRICULTURE_WATER.md"
 FIG = ROOT / "figures"
 GAL = 325_851            # gallons per acre-foot
-ALFALFA = 4.2            # AF per acre, applied (NMSU WTF4 mean 4.22)
+ALFALFA = 2.7            # AF per acre applied, NM average (USDA NASS 2023 IWMS, Table 39)
 STATE_AG = 2_966_697     # AF, NMOSE TR-56 (2020)
 
 # NMOSE TR-56 (2020) statewide withdrawals by category, AF
@@ -29,14 +29,23 @@ STATEWIDE = [
 ]
 STATE_TOTAL = sum(v for _, v in STATEWIDE)   # 3,805,077
 
-# Crop and turf application rates, AF per acre (see the per-acre table on the page)
+# Crop and turf water per acre, AF per acre per year (see the per-acre table on the page).
+# Crops: USDA NASS 2023 Irrigation and Water Management Survey (IWMS), Table 39, New Mexico,
+# "average acre-feet applied per acre" (statewide average of water applied in the open, 2023).
+# Turf: NMSU Circular 660 evapotranspiration for Albuquerque; golf: GCSAA applied water.
+IWMS = "water applied, NM average (USDA IWMS 2023, Table 39)"
 PER_ACRE = [
-    ("Pecans (mature)", 4.25, "agriculture"), ("Alfalfa", 4.20, "agriculture"),
-    ("Golf course turf", 4.18, "turf"), ("Sports turf, cool-season", 4.00, "turf"),
-    ("Sports turf, warm-season", 3.25, "turf"), ("Corn", 3.00, "agriculture"),
-    ("Chile", 3.00, "agriculture"), ("Other hay / pasture", 3.00, "agriculture"),
-    ("Cotton", 2.50, "agriculture"), ("Winter wheat (irrigated)", 2.00, "agriculture"),
-    ("Wine grapes", 1.75, "agriculture"),
+    ("Golf course turf", 4.18, "turf", "applied water (GCSAA Southwest median)"),
+    ("Sports turf, cool-season", 3.82, "turf", "ET, Albuquerque (NMSU Circular 660, Table 2: 45.8 in)"),
+    ("Orchards, vineyards & nut trees", 3.5, "agriculture", IWMS + "; mostly pecans"),
+    ("Vegetables, incl. chile", 3.2, "agriculture", IWMS),
+    ("Alfalfa", 2.7, "agriculture", IWMS),
+    ("Sports turf, warm-season", 2.44, "turf", "ET, Albuquerque (NMSU Circular 660, Table 3: 29.25 in)"),
+    ("Cotton", 1.7, "agriculture", IWMS),
+    ("Corn (grain and silage)", 1.4, "agriculture", IWMS),
+    ("All other hay", 1.3, "agriculture", IWMS),
+    ("Irrigated pasture", 1.3, "agriculture", IWMS),
+    ("Wheat", 1.3, "agriculture", IWMS),
 ]
 
 # Colors. Data centers use the report's tier colors; water users shown for context
@@ -103,10 +112,7 @@ def table_equivalents(rows):
 
 def table_per_acre(rows):
     out = ["| Land use | Water per acre of land (AF / acre / yr) | Basis |", "|---|---:|---|"]
-    SRC = {"Pecans (mature)": "applied water, analyst midpoint of 4.0–4.5 (NMSU H-636)", "Alfalfa": "applied irrigation water (NMSU WTF4)",
-           "Golf course turf": "applied water (GCSAA Southwest median)", "Sports turf, cool-season": "applied water (NMSU H-504)",
-           "Sports turf, warm-season": "applied water (NMSU H-504 ET 2.4–2.8; see FACTCHECK C69)", "Cotton": "applied irrigation water (NMSU)"}
-    items = [(n, v, g, SRC.get(n, "typical value; no single source (see FACTCHECK C70)")) for n, v, g in PER_ACRE]
+    items = list(PER_ACRE)
     for r in rows:
         if r["group"] in DC_GROUPS and r["land_acres"]:
             items.append((f"**{r['short']} campus**", r["acre_feet"] / r["land_acres"], r["group"],
@@ -223,7 +229,7 @@ def figures(rows):
     plt.close(fig)
 
     # Fig 6: water per acre of land
-    items = [(n, v, g) for n, v, g in PER_ACRE]
+    items = [(n, v, g) for n, v, g, _ in PER_ACRE]
     items += [(f"{r['short'].replace(' (max)', '')} (campus)", r["acre_feet"] / r["land_acres"], r["group"])
               for r in rows if r["group"] in DC_GROUPS and r["land_acres"]]
     items.sort(key=lambda x: x[1])

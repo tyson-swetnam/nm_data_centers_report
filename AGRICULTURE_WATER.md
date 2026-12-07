@@ -7,9 +7,9 @@
 ## Summary
 
 - **Agriculture uses about 900 times more water than the four disclosed data-center figures used here combined.** Irrigated agriculture withdrew **2,966,697 AF** in 2020, 78% of all withdrawals in the state ([NMOSE TR-56](https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf)). The disclosed data-center figures total about **3,300 AF/yr**: Meta Los Lunas, Project Jupiter, Google Project Rancho and LANL site-wide. That is about **0.1%** of agricultural withdrawals, and it includes projects not yet built. Jupiter's figure is a suggested share of a proposed water right, not projected use. Not included: a developer projection of ~2.5 million gal/day (~2,800 AF/yr) for the NTUA Nenahnezad park ([Searchlight](https://searchlightnm.org/navajo-nation-council-to-weigh-data-center-in-san-juan-county/)); with it, the ratio would be roughly 490 times.
-- **The largest single data-center figure equals about 370 acres of alfalfa.** That figure is LANL's projected site-wide use, about 1,547 AF/yr. Alfalfa alone uses an estimated **630,000 AF/yr** statewide on about 150,000 acres.
+- **The largest single data-center figure equals the water applied to about 570 acres of alfalfa.** That figure is LANL's projected site-wide use, about 1,547 AF/yr. Alfalfa alone received an estimated **346,000 AF** of applied water in 2023 on about 128,000 irrigated acres ([USDA NASS IWMS 2023](https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/Farm_and_Ranch_Irrigation_Survey/iwms.pdf), Table 39).
 - **One irrigation district dwarfs every data center.** The Middle Rio Grande Conservancy District diverts about **276,000 AF/yr**. That is roughly 550 times Meta Los Lunas's permitted use and 230 times Project Jupiter's proposed share of a water right.
-- **Per acre of land, the three campuses with disclosed figures use less water than crops.** Their disclosed water divided by campus area is **0.03–0.9 AF per acre**. The NTUA park projection (~2,800 AF on 599 acres, ~4.7 AF/acre) would not. Irrigated crops and turf use **1.75–4.25 AF per acre**.
+- **Per acre of land, the three campuses with disclosed figures use less water than crops.** Their disclosed water divided by campus area is **0.03–0.9 AF per acre**. The NTUA park projection (~2,800 AF on 599 acres, ~4.7 AF/acre) would not. Irrigated crops and turf use **1.3–4.2 AF per acre** (USDA statewide crop averages of 1.3–3.5; turf 2.4–4.2).
 - **The statewide share does not settle local impact.** Where the water comes from, whether it is consumed or returned, and the water used by gas plants built to power a campus all matter locally. They are discussed in section 5 below.
 
 ## 1. All water users on one scale
@@ -21,28 +21,28 @@ The chart uses a logarithmic scale because the values span nearly five orders of
 <!-- BEGIN:water_glance -->
 | Water user | Type | What the number measures | Acre-feet / yr | Million gal / yr | Million gal / day | Share of statewide irrigated agriculture | Equivalent acres of alfalfa |
 |---|---|---|---:|---:|---:|---:|---:|
-| **Google Project Rancho, two buildings in operation** | Hyperscale / AI data center | maximum operating use | 56 | 18 | 0.05 | 0.002% | 13 |
-| **LANL data-center cooling, FY2023** | National-lab computing | consumption | 230 | 75 | 0.21 | 0.008% | 55 |
-| **LANL new supercomputing complex, evaporative cooling** | National-lab computing | maximum (draft SWEIS) | 497 | 162 | 0.44 | 0.017% | 118 |
-| **Meta Los Lunas, permitted** | Hyperscale / AI data center | permitted | 500 | 163 | 0.45 | 0.017% | 119 |
-| **LANL site-wide, FY2023** | National-lab computing | consumption | 921 | 300 | 0.82 | 0.031% | 219 |
-| **Project Jupiter, share of Oracle's proposed water right** | Hyperscale / AI data center | proposed water right (≈half of 2,400 AF) | 1,200 | 391 | 1.07 | 0.040% | 286 |
-| **LANL site-wide, projected** | National-lab computing | projected (2026 SWEIS) | 1,547 | 504 | 1.38 | 0.052% | 368 |
-| Golf courses, statewide (~75 courses) | Turf, cities, power & other uses | estimate | 23,400 | 7,625 | 20.89 | 0.8% | 5,571 |
-| Green and red chile, statewide | Agriculture | estimate | 24,000 | 7,820 | 21.43 | 0.8% | 5,714 |
-| Bernalillo County irrigated agriculture | Agriculture | withdrawal (2020) | 42,286 | 13,779 | 37.75 | 1.4% | 10,068 |
-| Commercial self-supplied, statewide | Turf, cities, power & other uses | withdrawal (2020) | 56,627 | 18,452 | 50.55 | 1.9% | 13,483 |
-| Power (thermoelectric), statewide | Turf, cities, power & other uses | withdrawal (2020) | 65,420 | 21,317 | 58.40 | 2.2% | 15,576 |
-| Bernalillo County public water supply | Turf, cities, power & other uses | withdrawal (2020) | 101,835 | 33,183 | 90.91 | 3.4% | 24,246 |
-| MRGCD crop consumptive use | Agriculture | consumption | 150,000 | 48,878 | 133.91 | 5.1% | 35,714 |
-| Pecans, statewide | Agriculture | estimate | 212,500 | 69,243 | 189.71 | 7.2% | 50,595 |
-| MRGCD average diversion (2013–2017) | Agriculture | withdrawal | 276,000 | 89,935 | 246.40 | 9.3% | 65,714 |
-| Public water supply, statewide | Turf, cities, power & other uses | withdrawal (2020) | 299,803 | 97,691 | 267.65 | 10.1% | 71,382 |
-| Alfalfa, statewide | Agriculture | estimate | 630,000 | 205,286 | 562.43 | 21.2% | 150,000 |
-| Irrigated agriculture, statewide | Agriculture | withdrawal (2020) | 2,966,697 | 966,701 | 2,648.50 | 100.0% | 706,356 |
+| **Google Project Rancho, two buildings in operation** | Hyperscale / AI data center | maximum operating use | 56 | 18 | 0.05 | 0.002% | 21 |
+| **LANL data-center cooling, FY2023** | National-lab computing | consumption | 230 | 75 | 0.21 | 0.008% | 85 |
+| **LANL new supercomputing complex, evaporative cooling** | National-lab computing | maximum (draft SWEIS) | 497 | 162 | 0.44 | 0.017% | 184 |
+| **Meta Los Lunas, permitted** | Hyperscale / AI data center | permitted | 500 | 163 | 0.45 | 0.017% | 185 |
+| **LANL site-wide, FY2023** | National-lab computing | consumption | 921 | 300 | 0.82 | 0.031% | 341 |
+| **Project Jupiter, share of Oracle's proposed water right** | Hyperscale / AI data center | proposed water right (≈half of 2,400 AF) | 1,200 | 391 | 1.07 | 0.040% | 444 |
+| **LANL site-wide, projected** | National-lab computing | projected (2026 SWEIS) | 1,547 | 504 | 1.38 | 0.052% | 573 |
+| Golf courses, statewide (~75 courses) | Turf, cities, power & other uses | estimate | 23,400 | 7,625 | 20.89 | 0.8% | 8,667 |
+| Green and red chile, statewide | Agriculture | estimate | 25,600 | 8,342 | 22.85 | 0.9% | 9,481 |
+| Bernalillo County irrigated agriculture | Agriculture | withdrawal (2020) | 42,286 | 13,779 | 37.75 | 1.4% | 15,661 |
+| Commercial self-supplied, statewide | Turf, cities, power & other uses | withdrawal (2020) | 56,627 | 18,452 | 50.55 | 1.9% | 20,973 |
+| Power (thermoelectric), statewide | Turf, cities, power & other uses | withdrawal (2020) | 65,420 | 21,317 | 58.40 | 2.2% | 24,230 |
+| Bernalillo County public water supply | Turf, cities, power & other uses | withdrawal (2020) | 101,835 | 33,183 | 90.91 | 3.4% | 37,717 |
+| MRGCD crop consumptive use | Agriculture | consumption | 150,000 | 48,878 | 133.91 | 5.1% | 55,556 |
+| Orchards, vineyards & nut trees, statewide (mostly pecans) | Agriculture | estimate | 247,400 | 80,616 | 220.86 | 8.3% | 91,630 |
+| MRGCD average diversion (2013–2017) | Agriculture | withdrawal | 276,000 | 89,935 | 246.40 | 9.3% | 102,222 |
+| Public water supply, statewide | Turf, cities, power & other uses | withdrawal (2020) | 299,803 | 97,691 | 267.65 | 10.1% | 111,038 |
+| Alfalfa, statewide | Agriculture | estimate | 346,000 | 112,744 | 308.89 | 11.7% | 128,148 |
+| Irrigated agriculture, statewide | Agriculture | withdrawal (2020) | 2,966,697 | 966,701 | 2,648.50 | 100.0% | 1,098,777 |
 <!-- END:water_glance -->
 
-*Data-center rows are in bold. "Equivalent acres of alfalfa" divides each figure by 4.2 AF/acre (the NMSU WTF4 mean of 4.22 AF/acre). Data-center figures are of different kinds: permitted, projected, maximum, consumption and a proposed water right. LANL rows overlap one another, as described in the notes below.*
+*Data-center rows are in bold. "Equivalent acres of alfalfa" divides each figure by 2.7 AF/acre, the average water applied per irrigated acre of alfalfa in New Mexico in 2023 ([USDA NASS IWMS](https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/Farm_and_Ranch_Irrigation_Survey/iwms.pdf), Table 39). On the higher NMSU figure for Elephant Butte Irrigation District deliveries (4.22 AF/acre, [WTF4](https://pubs.nmsu.edu/water/WTF4/index.html)) the equivalents would be about a third smaller. Data-center figures are of different kinds: permitted, projected, maximum, consumption and a proposed water right. LANL rows overlap one another, as described in the notes below.*
 
 **Notes on the data-center figures**
 
@@ -106,7 +106,7 @@ The waffle chart divides all 2020 withdrawals (3,805,077 AF) into 1,000 squares 
 | Bernalillo County irrigated agriculture (42,286 AF) | 85 | 35 | 27 |
 | MRGCD crop consumptive use (150,000 AF) | 300 | 125 | 97 |
 | MRGCD average diversion (2013–2017) (276,000 AF) | 552 | 230 | 178 |
-| Alfalfa, statewide (630,000 AF) | 1,260 | 525 | 407 |
+| Alfalfa, statewide (346,000 AF) | 692 | 288 | 224 |
 | Irrigated agriculture, statewide (2,966,697 AF) | 5,933 | 2,472 | 1,918 |
 <!-- END:water_equivalents -->
 
@@ -119,30 +119,28 @@ The waffle chart divides all 2020 withdrawals (3,805,077 AF) into 1,000 squares 
 <!-- BEGIN:water_per_acre -->
 | Land use | Water per acre of land (AF / acre / yr) | Basis |
 |---|---:|---|
-| Pecans (mature) | 4.25 | applied water, analyst midpoint of 4.0–4.5 (NMSU H-636) |
-| Alfalfa | 4.20 | applied irrigation water (NMSU WTF4) |
 | Golf course turf | 4.18 | applied water (GCSAA Southwest median) |
-| Sports turf, cool-season | 4.00 | applied water (NMSU H-504) |
-| Sports turf, warm-season | 3.25 | applied water (NMSU H-504 ET 2.4–2.8; see FACTCHECK C69) |
-| Corn | 3.00 | typical value; no single source (see FACTCHECK C70) |
-| Chile | 3.00 | typical value; no single source (see FACTCHECK C70) |
-| Other hay / pasture | 3.00 | typical value; no single source (see FACTCHECK C70) |
-| Cotton | 2.50 | applied irrigation water (NMSU) |
-| Winter wheat (irrigated) | 2.00 | typical value; no single source (see FACTCHECK C70) |
-| Wine grapes | 1.75 | typical value; no single source (see FACTCHECK C70) |
+| Sports turf, cool-season | 3.82 | ET, Albuquerque (NMSU Circular 660, Table 2: 45.8 in) |
+| Orchards, vineyards & nut trees | 3.50 | water applied, NM average (USDA IWMS 2023, Table 39); mostly pecans |
+| Vegetables, incl. chile | 3.20 | water applied, NM average (USDA IWMS 2023, Table 39) |
+| Alfalfa | 2.70 | water applied, NM average (USDA IWMS 2023, Table 39) |
+| Sports turf, warm-season | 2.44 | ET, Albuquerque (NMSU Circular 660, Table 3: 29.25 in) |
+| Cotton | 1.70 | water applied, NM average (USDA IWMS 2023, Table 39) |
+| Corn (grain and silage) | 1.40 | water applied, NM average (USDA IWMS 2023, Table 39) |
+| All other hay | 1.30 | water applied, NM average (USDA IWMS 2023, Table 39) |
+| Irrigated pasture | 1.30 | water applied, NM average (USDA IWMS 2023, Table 39) |
+| Wheat | 1.30 | water applied, NM average (USDA IWMS 2023, Table 39) |
 | **Project Jupiter campus** | 0.86 | 1,200 AF ÷ ~1,400 campus acres (proposed water right (≈half of 2,400 AF)) |
 | **Meta Los Lunas campus** | 0.67 | 500 AF ÷ ~750 campus acres (permitted) |
 | **Google Rancho (max) campus** | 0.03 | 56 AF ÷ ~1,890 campus acres (maximum operating use) |
 <!-- END:water_per_acre -->
 
-*Crop and turf rates are typical applied irrigation water in New Mexico:*
+*Crop rates are the statewide average water applied per irrigated acre in 2023, from the [USDA NASS Irrigation and Water Management Survey](https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/Farm_and_Ranch_Irrigation_Survey/iwms.pdf) (Table 39, New Mexico). Applied water is measured at the field and excludes canal conveyance losses. Turf rates are evapotranspiration (ET) for Albuquerque from [NMSU Circular 660](https://pubs.nmsu.edu/_circulars/CR660.pdf) (warm-season 29.25 in, cool-season 45.8 in). Golf is the [GCSAA](https://gcsaa.org/docs/default-source/environment/22_waterreport_web.pdf?sfvrsn=862fcd3e_0) Southwest median of applied water, 4.18 AF/acre.*
 
-- *[NMSU WTF4](https://pubs.nmsu.edu/water/WTF4/index.html), the mean of 2001 EBID surface-water deliveries*
-- *[NMSU H-636](https://pubs.nmsu.edu/_h/H636/index.html) for pecans*
-- *[NMSU H-504](https://pubs.nmsu.edu/_h/H504/index.html) for turf ET*
-- *the [GCSAA](https://gcsaa.org/docs/default-source/environment/22_waterreport_web.pdf?sfvrsn=862fcd3e_0) Southwest median of 4.18 AF/acre for golf*
+- *USDA does not report chile, pecans or grapes separately for New Mexico. Chile uses the vegetable average (3.2 AF/acre), within NMSU's range of 2.5–4 AF/acre for furrow-irrigated chile ([NMSU H-230](https://pubs.nmsu.edu/_h/H230.pdf)).*
+- *Orchards, vineyards and nut trees are mostly pecans. A mature pecan orchard uses about 57 inches (4.75 AF/acre) a year ([NMSU H-652](https://pubs.nmsu.edu/_h/H652.pdf)); the statewide average is lower because it includes young trees, vineyards and deficit irrigation.*
 
-*Campus acreage comes from the facility inventory (approximate) and includes buildings, solar, setbacks and undeveloped land.*
+*Campus acreage comes from the facility inventory (approximate) and includes buildings, solar, setbacks and undeveloped land. Project Jupiter's ~1,400 acres is as reported by the Albuquerque Journal ("a 1,400-acre swath of industrial land," [Oct 2026](https://www.abqjournal.com/news/first-look-at-project-jupiter-site/3143545); also [Sept 2025](https://www.abqjournal.com/business/doa-na-countys-project-jupiter-joins-500-billion-stargate-initiative-led-by-openai-oracle/493927)). The [project's website](https://projectjupitertogether.com) describes four data centers with closed-loop cooling but gives no acreage. Meta's ~750 acres comes from data-center trackers; Meta is expanding the campus.*
 
 - **Land planning:** this view matters when a campus replaces or retires irrigated farmland. On its disclosed figures, a hyperscale campus uses far less water per acre than the alfalfa or pecans it might replace.
 - **The caveat:** campus water figures do not include water used at power plants built to serve the campus (see below).
@@ -169,31 +167,29 @@ The waffle chart divides all 2020 withdrawals (3,805,077 AF) into 1,000 squares 
 | Lower Rio Grande | Sierra, Doña Ana | [EBID](https://pubs.nmsu.edu/_circulars/CR590/index.html) (90,640 water-righted acres) and private wells | ~77,000 irrigated in 2020 (90,640 water-righted in EBID) | ~430,000 (2020 withdrawals, surface + groundwater) | Pecans, alfalfa, chile, cotton, onions |
 
 - **Drought cuts surface water in the south.** In 2026 the Rio Grande Project supply fell to about 236,000 AF, and EBID ended its surface season in early July ([Organ Mountain News](https://www.organmountainnews.com/ebid-critically-low-water-supply-2027-planning-2026/)).
-- **Groundwater fills the gap.** Pecan growers pump groundwater to meet a demand of 4.0–4.5+ AF/acre ([NMSU H-636](https://pubs.nmsu.edu/_h/H636/index.html)).
+- **Groundwater fills the gap.** Pecan growers pump groundwater to keep orchards watered: a mature orchard uses about 57 inches (4.75 AF/acre) a year ([NMSU H-652](https://pubs.nmsu.edu/_h/H652.pdf)).
 - *Reach figures are 2020 county totals from [NMOSE TR-56](https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf), Appendix B, Table 9.*
 
 ### Largest water users by crop and turf, statewide estimates
 
 | Crop / land use | Irrigated acres | AF / acre | Total AF / yr | Billion gal / yr |
 | --- | ---: | ---: | ---: | ---: |
-| Alfalfa | 150,000 | 4.20 | 630,000 | 205.3 |
-| Other hay / pasture | 120,000 | 3.00 | 360,000 | 117.3 |
-| Corn (grain and silage) | 96,000 | 3.00 | 288,000 | 93.8 |
-| Pecans | ~50,000 | 4.25 | 212,500 | 69.2 |
-| Winter wheat (irrigated subset) | ~60,000 | 2.00 | 120,000 | 39.1 |
-| Cotton | 44,700 | 2.50 | ~111,800 | 36.4 |
-| Green and red chile | 8,000 | 3.00 | 24,000 | 7.8 |
+| Alfalfa | 128,151 | 2.7 | ~346,000 | 112.7 |
+| Orchards, vineyards & nut trees (mostly pecans) | 70,695 | 3.5 | ~247,400 | 80.6 |
+| Irrigated pasture | 95,626 | 1.3 | ~124,300 | 40.5 |
+| Corn (grain and silage) | 74,164 | 1.4 | ~103,800 | 33.8 |
+| All other hay | 72,885 | 1.3 | ~94,800 | 30.9 |
+| Vegetables | 27,695 | 3.2 | ~88,600 | 28.9 |
+| *…of which green and red chile* | *8,000* | *3.2* | *~25,600* | *8.3* |
+| Cotton | 24,509 | 1.7 | ~41,700 | 13.6 |
+| Wheat | 24,190 | 1.3 | ~31,400 | 10.2 |
 | Golf courses (~75)† | ~5,600 (estimate) | 4.18 | ~23,400 | 7.6 |
 | *All disclosed data-center water (for scale)* | — | — | *~3,300* | *~1.1* |
 
-*Acreage is from [NM Agricultural Statistics 2024](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf):*
+*Acres and rates are from the [USDA NASS 2023 Irrigation and Water Management Survey](https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/Farm_and_Ranch_Irrigation_Survey/iwms.pdf), Table 39 (New Mexico: irrigated acres in the open and average acre-feet applied per acre). Totals are acres × rate, rounded. Chile acreage is from [NM Agricultural Statistics 2024](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf), at the USDA vegetable rate.*
 
-- *Hay: 270,000 acres were harvested in 2024, 150,000 of them alfalfa. Some hay is dryland, so the totals are upper bounds.*
-- *Pecans: the figure is NASS bearing acreage.*
-- *Corn: 47,000 acres harvested for grain plus 49,000 for silage. Cotton: 30,000 upland plus 14,700 American Pima acres harvested.*
-- *Wheat: about 60,000 of 145,000 harvested acres is the author's estimate of the irrigated share.*
-
-*Totals are estimates (acres × typical rate) and need not sum to the NMOSE total. The per-acre rates for corn, chile, other hay, wheat and grapes are rough typical values, not taken from a single cited source.*
+- *These are field-level applied water for the surveyed crops. They exclude canal seepage and conveyance losses, so they sum to well under NMOSE's 2,966,697 AF of withdrawals, which are measured at the point of diversion or the well.*
+- *For comparison, NM Agricultural Statistics reports 150,000 acres of alfalfa harvested in 2024, some of it dryland.*
 
 *†Golf courses are classified as commercial or public supply in NMOSE data. Many New Mexico courses use reclaimed effluent. A statewide sports-turf figure (~12,000 acres) circulates but has no source, so it is omitted here.*
 
@@ -201,7 +197,7 @@ The waffle chart divides all 2020 withdrawals (3,805,077 AF) into 1,000 squares 
 
 - **One source file.** Every number in the tables and charts on this page comes from [`data/water_comparison.csv`](data/water_comparison.csv). `scripts/water.py` generates the tables and figures from it. The same table is in the [web map database](https://tyson-swetnam.github.io/nm_data_centers_report/map/#/sql) as `water_comparison`.
 - **No double counting.** The "all disclosed data-center water" total counts each facility or site once: Meta (500), Jupiter (1,200), Google (56) and LANL projected site-wide (1,547). The LANL FY2023 and data-center-cooling rows sit inside the LANL projection and are not added again. The new complex's ~62 million gallons of potable water are likely inside it; if its ~100 million gallons of non-potable water are not, the total would be ~3,610 AF (about 820 times smaller than agriculture rather than 900).
-- **Mixed kinds of figure.** Data-center figures are permits, proposals, projections and maximums, not metered use (Meta's reported 2024 withdrawal, 204 AF, is about 40% of its permit). Agricultural figures are 2020 withdrawals (NMOSE), district averages (MRGCD) or acreage × typical-rate estimates.
+- **Mixed kinds of figure.** Data-center figures are permits, proposals, projections and maximums, not metered use (Meta's reported 2024 withdrawal, 204 AF, is about 40% of its permit). Agricultural figures are 2020 withdrawals (NMOSE), district averages (MRGCD) or acreage × USDA average applied-water estimates (2023).
 - **What was dropped.** Items from an earlier draft that could not be verified were removed:
   - a 21,000 AF agriculture-to-municipal transfer figure
   - a 700–735 AF figure for a single Albuquerque golf course
@@ -212,14 +208,15 @@ The waffle chart divides all 2020 withdrawals (3,805,077 AF) into 1,000 squares 
 
 1. NMOSE. *New Mexico Water Use by Categories 2020 (Technical Report 56).* [PDF](https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf)
 2. MRGCD. *Drought Contingency Plan (Final), 2019.* [PDF](https://www.mrgcd.com/wp-content/uploads/2021/01/MRGCD_Drought_Contingency_Plan_Final_11_19_19.pdf)
-3. NMSU Cooperative Extension. *Circular 590 (EBID)*, *Water Task Force Report 4*, *Guide H-636 (pecans)*, *Guide H-504 (turf).* [CR590](https://pubs.nmsu.edu/_circulars/CR590/index.html) · [WTF4](https://pubs.nmsu.edu/water/WTF4/index.html) · [H-636](https://pubs.nmsu.edu/_h/H636/index.html) · [H-504](https://pubs.nmsu.edu/_h/H504/index.html)
-4. USDA NASS / NMDA. *New Mexico Agricultural Statistics 2024.* [PDF](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf)
-5. GCSAA. *Golf Course Environmental Profile: Water Use and Conservation Practices (2022).* [PDF](https://gcsaa.org/docs/default-source/environment/22_waterreport_web.pdf?sfvrsn=862fcd3e_0)
-6. High Country News. *Nukes and AI require 1.4 million gallons of water a day at New Mexico lab* (Apr 2026). [Article](https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/)
-7. Los Alamos National Laboratory. *LA-UR-24-28928.* [OSTI](https://www.osti.gov/servlets/purl/2433993); DOE, *LANL Site-Wide EIS (draft), 2025.* [PDF](https://www.energy.gov/sites/default/files/2025-02/expanded-operations-eis-0552-lanl-site-wide-2025-02.pdf)
-8. Albuquerque Journal. *Lea County approves $130 billion Google data center deal* (20 Nov 2026); *Oracle pitches new investments for Project Jupiter utility connection* (1 Dec 2026).
-9. Sandia National Laboratories. *Supercomputing water savings.* [News release](https://newsreleases.sandia.gov/supercomputing_water/)
-10. Organ Mountain News. *EBID told to expect "critically low" water supply in 2027* (Aug 2026). [Article](https://www.organmountainnews.com/ebid-critically-low-water-supply-2027-planning-2026/)
+3. NMSU Cooperative Extension. *Circular 590 (EBID)*; *Water Task Force Report 4*; *Guide H-652, Water Management in Pecan Orchards* (2001); *Guide H-230, Growing Chile Peppers in New Mexico* (2025); *Circular 660, Turfgrass Irrigation* (2018). [CR590](https://pubs.nmsu.edu/_circulars/CR590/index.html) · [WTF4](https://pubs.nmsu.edu/water/WTF4/index.html) · [H-652](https://pubs.nmsu.edu/_h/H652.pdf) · [H-230](https://pubs.nmsu.edu/_h/H230.pdf) · [CR660](https://pubs.nmsu.edu/_circulars/CR660.pdf)
+4. USDA NASS. *2023 Irrigation and Water Management Survey* (2022 Census of Agriculture, Vol. 3, Special Studies Part 1), Table 39. [PDF](https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/Farm_and_Ranch_Irrigation_Survey/iwms.pdf)
+5. USDA NASS / NMDA. *New Mexico Agricultural Statistics 2024.* [PDF](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf)
+6. GCSAA. *Golf Course Environmental Profile: Water Use and Conservation Practices (2022).* [PDF](https://gcsaa.org/docs/default-source/environment/22_waterreport_web.pdf?sfvrsn=862fcd3e_0)
+7. High Country News. *Nukes and AI require 1.4 million gallons of water a day at New Mexico lab* (Apr 2026). [Article](https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/)
+8. Los Alamos National Laboratory. *LA-UR-24-28928.* [OSTI](https://www.osti.gov/servlets/purl/2433993); DOE, *LANL Site-Wide EIS (draft), 2025.* [PDF](https://www.energy.gov/sites/default/files/2025-02/expanded-operations-eis-0552-lanl-site-wide-2025-02.pdf)
+9. Albuquerque Journal. *Lea County approves $130 billion Google data center deal* (20 Nov 2026); *Oracle pitches new investments for Project Jupiter utility connection* (1 Dec 2026).
+10. Sandia National Laboratories. *Supercomputing water savings.* [News release](https://newsreleases.sandia.gov/supercomputing_water/)
+11. Organ Mountain News. *EBID told to expect "critically low" water supply in 2027* (Aug 2026). [Article](https://www.organmountainnews.com/ebid-critically-low-water-supply-2027-planning-2026/)
 
 ## Disclaimer
 

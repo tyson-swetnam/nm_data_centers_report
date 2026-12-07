@@ -8,13 +8,13 @@
 - **Verification.** Each claim was checked against its cited source first. When the cited page failed or did not support the claim, a better public source was sought. Pages that refused automated access were not bypassed; another source was used instead.
 - **Second check.** Every correction that changed a number or name was re-checked by opening the source directly (PeeringDB API, NASS 2024 Agricultural Statistics, NMOSE TR-56 Table 9, Meta's 2025 Environmental Data Index, the Oso Grande site flyer, the Santa Fe New Mexican on Atterix, the ABQ Journal on Teraplex and E2B4, the Army on WSMR, and the posted R-26-91 draft).
 - **Spot check.** Eight randomly chosen SUPPORTED claims were re-opened at their sources. Six were fully confirmed (B29, A71, D49, A38, D34, C46). Two were only partly confirmed in this pass: for C68 the NMSU H-504 page was reached but the 4.00 AF/acre rate was not located in it, and for A36 the Senate roll call confirms the failed cloture vote but not the bill's provisions.
-- **Policy.** Clear errors were corrected at the source CSV or text, and generated tables were rebuilt. Unsupported claims are **not** removed until the author approves; they are listed under *Flagged for removal*.
+- **Policy.** Clear errors were corrected at the source CSV or text, and generated tables were rebuilt. Unsupported claims were **not** removed until the author approved; the author's decisions are listed under *Flagged items: author decisions*.
 
 ## Summary
 
 - **Claims checked:** 422 in the text and data, plus 13 best-guess power estimates.
 - **Verdicts:** supported 291, partly 106, corrected 15, unsupported 5, contradicted 3, blocked 2.
-- **Actions:** 21 corrected, 90 clarified (attribution, hedging or scope), 11 flagged for removal, 9 open, 291 supported as written.
+- **Actions:** 21 corrected, 90 clarified (attribution, hedging or scope), 14 resolved by author decision, 6 open, 291 supported as written.
 
 ## Corrections that change a number, name or finding
 
@@ -22,8 +22,9 @@
 |---|---|
 | D59 | Csquare: 12 → 3 network records on PeeringDB (checked via the PeeringDB API). |
 | E05 | H5 third-party range: 1.5–20 MW → 1.5–42 MW (Inflect listing checked). |
-| C82 | Corn: 70,000 → 96,000 acres (47,000 grain + 49,000 silage, NASS 2024, checked); 210,000 → 288,000 AF. |
-| C83 | Cotton: 35,000 → 44,700 acres (30,000 upland + 14,700 Pima harvested, NASS 2024 narrative, checked; the reviewer's 42,500 was not used); 87,500 → ~111,800 AF. |
+| C82 | Corn: 70,000 acres was wrong (NASS 2024: 47,000 grain + 49,000 silage harvested, checked). The crop table now uses USDA's 2023 irrigated acres and rates instead: 74,164 acres × 1.4 = ~103,800 AF. |
+| C83 | Cotton: 35,000 acres was wrong (NASS 2024: 44,700 harvested, checked). The crop table now uses USDA's 2023 irrigated acres and rates: 24,509 acres × 1.7 = ~41,700 AF. |
+| ALF | Alfalfa basis: the water page used 4.2 AF/acre (NMSU WTF4, Elephant Butte Irrigation District deliveries) as if statewide. It now uses USDA's 2023 NM average of 2.7 AF/acre applied. Alfalfa-acre equivalents rise about 55% (LANL projected site-wide: ~370 → ~570 acres); statewide alfalfa water is ~346,000 AF on 128,151 irrigated acres (was 630,000 AF on 150,000 acres). The ~900× agriculture-to-data-center ratio uses NMOSE totals and is unchanged. |
 | C52 | Meta does publish measured Los Lunas withdrawal: 252 ML in 2024 (~204 AF), checked in Meta's 2025 Environmental Data Index. |
 | C76 | Same as C52. |
 | C78 | Reach table replaced with 2020 county totals from TR-56 Appendix B Table 9 (checked). |
@@ -54,23 +55,26 @@ These findings do not show a clear error with a single correct replacement, but 
 - **Meta: testable or not?** Meta publishes no capacity or peak MW, but its 2025 Environmental Data Index reports 1,143,067 MWh used at Los Lunas in 2024 (units checked), an average of about 130 MW. Its peak must be at least that, so on Meta's own disclosure it would exceed every threshold in Table 2 (up to 100 MW). Table 2 still lists Meta as not testable (no published MW); the caption and Findings 1 and 3 now say this. The author should decide whether to treat the implied average as a published figure. (found during consolidation)
 - **Oso Grande: published or estimated?** The operator's flyer lists redundant 1,000 kVA utility inputs. By the rule used for Csquare (utility service) and UNM CARC (transformer rating), that could be a published 1.0 MW figure; it is currently shown as an estimate (≈0.8 MW). (E07)
 
-## Flagged for removal (awaiting approval)
+## Flagged items: author decisions (6 December 2026)
 
-Nothing below has been deleted. Each item stays in the text until the author approves the proposed removal or rewrite.
+These claims lacked support in the first pass. The author reviewed each one; the table shows what was found and what was done.
 
-| ID | Location | Claim | Proposed action |
-|---|---|---|---|
-| A89 | row Colfax County | Moratorium on data centers; adopted 2026-09; 1 year | Colfax County moratorium: the cited source does not mention it; only a July 2026 introduction was found. Proposed: drop Colfax from the moratoria lists and the measures table, or cite a county record. |
-| E48 | §8 Adacen | Adacen markets 'pre-grid' power | Adacen "pre-grid" power: phrase not found in any source. Proposed: delete the phrase. |
-| C70 | §4 per-acre table | Corn 3.00, chile 3.00, other hay 3.00, winter wheat 2.00, wine grapes 1.75 AF/ac | Per-acre rates for corn, chile, other hay, winter wheat and wine grapes have no cited source (now labeled as rough values). Proposed: cite NMSU guides for each rate or remove those rows from the per-acre table and crop table. |
-| D42 | Teraplex Gallup/tier_rationale | ~330-acre self-powered campus (gas + solar) | Teraplex "~330-acre" campus: no source found (a radio report mentions 2,400 acres discussed, seen only in search results). Proposed: delete the acreage. |
-| E03 | H5 / 505 Marquette: tier_rationale | UNM's Albuquerque GigaPoP is at 505 Marquette | H5 hosts "UNM's Albuquerque GigaPoP": the cited ABQG page does not give the location. Proposed: delete the GigaPoP mention for H5 (exec summary and inventory) or cite a UNM source. |
-| C66 | §4 per-acre table | Pecans (mature) 4.25 AF/ac | Pecans at 4.25 AF/acre: no direct source (an analyst midpoint of 4.0–4.5). Proposed: label as a midpoint or cite. |
-| C69 | §4 per-acre table | Sports turf warm-season 3.25 AF/ac | Warm-season turf at 3.25 AF/acre exceeds NMSU H-504 ET (2.4–2.8). Proposed: use 2.4–2.8 or show the efficiency adjustment. |
-| C96 | row: Chile statewide | 24,000 AF; 8,000 ac x 3.0 AF/ac | Chile rate (3.0 AF/acre) has no source. Proposed: cite or remove. |
-| C93 | row: Project Jupiter | acre_feet 1200; land_acres 1400; roughly half of proposed 2,400 AF right | Project Jupiter's ~1,400-acre campus area (used in the per-acre comparison) lacks a source in the water table. Proposed: add the source or drop the per-acre row. |
-| C100 | row: Pecans statewide | 212,500 AF; 50,000 ac x 4.25 | Same as C66 (pecan rate). |
-| C71 | §4 per-acre table | Campus values: Jupiter 0.86, Meta 0.67, Google 0.03 AF/ac | Meta's per-acre figure rests on the permitted 500 AF and a tracker-only 750 acres; on measured 2024 use it would be ~0.27 AF/acre. Proposed: add the measured figure or drop the row. |
+| ID | Location | Original claim | Issue found | Resolution |
+|---|---|---|---|---|
+| A89 | row Colfax County | Moratorium on data centers; adopted 2026-09; 1 year | Colfax County moratorium: the cited source does not mention it; only a July 2026 introduction was found. | Removed (author approved): Colfax dropped from the moratoria list and the local-measures table and map. |
+| E48 | §8 Adacen | Adacen markets 'pre-grid' power | Adacen "pre-grid" power: phrase not found in any source. | Kept and cited: Adacen's website says "pre-grid electricity for uninterrupted data center operations" (adacen.com/vision); quoted verbatim, not paraphrased. |
+| C70 | §4 per-acre table | Corn 3.00, chile 3.00, other hay 3.00, winter wheat 2.00, wine grapes 1.75 AF/ac | Per-acre rates for corn, chile, other hay, winter wheat and wine grapes have no cited source (now labeled as rough values). | Replaced: all crop rates now come from USDA NASS's 2023 Irrigation and Water Management Survey, Table 39 (NM average water applied per acre): corn 1.4, other hay 1.3, wheat 1.3, vegetables (used for chile) 3.2. Wine grapes dropped (USDA reports only a combined orchards/vineyards/nut-tree category). |
+| D42 | Teraplex Gallup/tier_rationale | ~330-acre self-powered campus (gas + solar) | Teraplex "~330-acre" campus: no source found (a radio report mentions 2,400 acres discussed, seen only in search results). | Kept with citation and asterisk: ~330 acres as reported by the Navajo Times (May 2026) and Source NM (Apr 2026); no Teraplex website states it. |
+| E03 | H5 / 505 Marquette: tier_rationale | UNM's Albuquerque GigaPoP is at 505 Marquette | H5 hosts "UNM's Albuquerque GigaPoP": the cited ABQG page does not give the location. | Kept with citation: UNM's ABQG brief (Aug 2021) lists 505 Marquette (cross-connect via landlord H5) and 400 Tijeras (Csquare) as GigaPoP locations. A further location the author named is not stated in any public source found, so it is not added. |
+| C66 | §4 per-acre table | Pecans (mature) 4.25 AF/ac | Pecans at 4.25 AF/acre: no direct source (an analyst midpoint of 4.0–4.5). | Replaced: orchards, vineyards and nut trees at the USDA 2023 NM average of 3.5 AF/acre (mostly pecans); NMSU H-652 (mature orchard ET 57 in, 4.75 AF/acre) cited for context. |
+| C69 | §4 per-acre table | Sports turf warm-season 3.25 AF/ac | Warm-season turf at 3.25 AF/acre exceeds NMSU H-504 ET (2.4–2.8). | Replaced: warm-season turf at 2.44 AF/acre (29.25 in ET, Albuquerque) and cool-season at 3.82 (45.8 in), NMSU Circular 660. |
+| C96 | row: Chile statewide | 24,000 AF; 8,000 ac x 3.0 AF/ac | Chile rate (3.0 AF/acre) has no source. | Replaced: chile at the USDA vegetable average (3.2 AF/acre), within NMSU H-230's 2.5–4 AF/acre for furrow-irrigated chile. |
+| C93 | row: Project Jupiter | acre_feet 1200; land_acres 1400; roughly half of proposed 2,400 AF right | Project Jupiter's ~1,400-acre campus area (used in the per-acre comparison) lacks a source in the water table. | Kept with citation: ~1,400 acres per the Albuquerque Journal (Sept 2025; Oct 2026). The project website (projectjupitertogether.com) is linked but gives no acreage. |
+| C100 | row: Pecans statewide | 212,500 AF; 50,000 ac x 4.25 | Same as C66 (pecan rate). | Replaced (see C66): statewide row is now orchards, vineyards & nut trees, 70,695 irrigated acres × 3.5 = ~247,400 AF (USDA 2023). |
+| C71 | §4 per-acre table | Campus values: Jupiter 0.86, Meta 0.67, Google 0.03 AF/ac | Meta's per-acre figure rests on the permitted 500 AF and a tracker-only 750 acres; on measured 2024 use it would be ~0.27 AF/acre. | Kept by author decision: Meta is expanding the Los Lunas campus; the permitted figure and tracker acreage stay, attributed. |
+| E52 | §8 Albuquerque resolution | Analyzed from draft text; 7 December 2026 meeting | Link the exact web location of the posted R-26-91 draft (author to supply). | Linked: the draft was posted on the City Council's Legistar site (link offline when checked 6 Dec 2026). |
+| C84 | §6 crop table | Winter wheat ~60,000 irrigated of 145,000 harvested | Irrigated wheat acreage (~60,000) is now labeled the author's estimate. | Resolved: the author's irrigated-wheat estimate was replaced by USDA's 2023 irrigated acreage (24,190 acres). |
+| C91 | row: Meta Los Lunas | acre_feet 500; land_acres 750; 163 M gal/yr permitted | Meta acreage (~750) comes only from third-party trackers; now attributed in the inventory, not yet in the water table. | Resolved: Meta's ~750 acres is now attributed to data-center trackers in the water page's per-acre note. |
 
 ## Open items
 
@@ -79,11 +83,8 @@ Nothing below has been deleted. Each item stays in the text until the author app
 | D20 | New Era Lea is coded 'Planned' but holds only a land option (noted in the row). Status left unchanged. |
 | D31 | Google blog gives no specifics; the row's specifics already rest on the ABQ Journal. |
 | E18 | Shiprock location is not in the cited APPA article; a Navajo Times source is needed. |
-| E52 | Link the exact web location of the posted R-26-91 draft (author to supply). |
-| C91 | Meta acreage (~750) comes only from third-party trackers; now attributed in the inventory, not yet in the water table. |
 | C95 | Golf acreage (~5,600) is now labeled an estimate; still unsourced. |
 | C85 | Same as C95. |
-| C84 | Irrigated wheat acreage (~60,000) is now labeled the author's estimate. |
 | A02 | 'Four orders of magnitude' holds using NMSU's published 0.28 MW peak as well as UNM's figure; CARC figure now attributed to UNM. |
 
 ## Best-guess power estimates
@@ -200,7 +201,7 @@ Verdicts: SUPPORTED (source confirms), PARTLY (source confirms part, or wording 
 | A86 | row Socorro County | Moratorium (unincorporated) on data centers and related infrastructure; adopted 2026-06-09; 1 year; no thresho… | SUPPORTED | — | [link](https://www.newsfromthestates.com/article/new-mexico-county-adopts-yearlong-data-center-moratorium) |
 | A87 | row Sierra County | Resolution 2026-51; adopted 2026-07-21; 18 months; 'large-scale'; does not reach state trust land | SUPPORTED | — | [link](https://www.abqjournal.com/news/sierra-county-enacts-18-month-data-center-moratorium/3086595) |
 | A88 | row Grant County | instrument 'Not stated'; adopted 2026-10-22; 1 year; data centers and direct supporting infrastructure; follow… | CORRECTED | Corrected | [link](https://www.abqjournal.com/news/grant-county-enacts-new-mexicos-latest-data-center-moratorium/3147278) |
-| A89 | row Colfax County | Moratorium on data centers; adopted 2026-09; 1 year | UNSUPPORTED | Flagged | [link](https://www.abqjournal.com/news/nm-counties-pass-data-center-moratoriums-what-next/3146749) |
+| A89 | row Colfax County | Moratorium on data centers; adopted 2026-09; 1 year | UNSUPPORTED | Resolved | [link](https://www.abqjournal.com/news/nm-counties-pass-data-center-moratoriums-what-next/3146749) |
 | A90 | row Lea County | Moratorium rejected 2026-11-19; $130B IRB for Google approved; NM AG inquiry opened 23 Nov 2026 | SUPPORTED | — | [link](https://www.abqjournal.com/news/lea-county-approves-130-billion-google-data-center-deal/3166583) |
 | A91 | row Doña Ana County | No moratorium; community monitoring committee for Project Jupiter; $165B IRB approved Sept 2025 | SUPPORTED | — | [link](https://www.abqjournal.com/news/nm-counties-pass-data-center-moratoriums-what-next/3146749) |
 | B01 | §2 tier table (l.75-82) | Tier 1 campuses usually serve one tenant (Meta, Google, Oracle/OpenAI) | SUPPORTED | — | [link](https://www.abqjournal.com/business/project-jupiter-developers-revise-plan-swapping-gas-turbines-for-fuel-cell-system/3031145) |
@@ -321,12 +322,12 @@ Verdicts: SUPPORTED (source confirms), PARTLY (source confirms part, or wording 
 | C63 | §2 Bernalillo bullets | Meta's 500 AF ≈ 1.2% of Bernalillo ag withdrawals | SUPPORTED | — | recomputed |
 | C64 | §3 water_equivalents table | Equivalence multiples (47/20/15 ... 5,933/2,472/1,918) | SUPPORTED | — | recomputed from CSV |
 | C65 | §4 per-acre table | Alfalfa 4.20 and cotton 2.50 AF/ac | SUPPORTED | — | [link](https://pubs.nmsu.edu/water/WTF4/index.html) |
-| C66 | §4 per-acre table | Pecans (mature) 4.25 AF/ac | PARTLY | Flagged | [link](https://pubs.nmsu.edu/water/WTF4/index.html) |
+| C66 | §4 per-acre table | Pecans (mature) 4.25 AF/ac | PARTLY | Resolved | [link](https://pubs.nmsu.edu/water/WTF4/index.html) |
 | C67 | §4 per-acre table | Golf course turf 4.18 AF/ac (GCSAA SW median) | SUPPORTED | — | [link](https://gcsaa.org/docs/default-source/environment/22_waterreport_web.pdf?sfvrsn=862fcd3e_0) |
 | C68 | §4 per-acre table | Sports turf cool-season 4.00 AF/ac | SUPPORTED | — | [link](https://pubs.nmsu.edu/_h/H504/index.html) |
-| C69 | §4 per-acre table | Sports turf warm-season 3.25 AF/ac | PARTLY | Flagged | [link](https://pubs.nmsu.edu/_h/H504/index.html) |
-| C70 | §4 per-acre table | Corn 3.00, chile 3.00, other hay 3.00, winter wheat 2.00, wine grapes 1.75 AF/ac | UNSUPPORTED | Flagged | [link](https://pubs.nmsu.edu/water/WTF4/index.html) |
-| C71 | §4 per-acre table | Campus values: Jupiter 0.86, Meta 0.67, Google 0.03 AF/ac | PARTLY | Flagged | [link](https://www.abqjournal.com/news/lea-county-approves-130-billion-google-data-center-deal/3166583) |
+| C69 | §4 per-acre table | Sports turf warm-season 3.25 AF/ac | PARTLY | Resolved | [link](https://pubs.nmsu.edu/_h/H504/index.html) |
+| C70 | §4 per-acre table | Corn 3.00, chile 3.00, other hay 3.00, winter wheat 2.00, wine grapes 1.75 AF/ac | UNSUPPORTED | Resolved | [link](https://pubs.nmsu.edu/water/WTF4/index.html) |
+| C71 | §4 per-acre table | Campus values: Jupiter 0.86, Meta 0.67, Google 0.03 AF/ac | PARTLY | Resolved | [link](https://www.abqjournal.com/news/lea-county-approves-130-billion-google-data-center-deal/3166583) |
 | C72 | §5 table, withdrawal | MRGCD diverts ~276,000, delivers ~210,000 to farms; crops consume ~150,000 AF | SUPPORTED | — | [link](https://www.mrgcd.com/wp-content/uploads/2021/01/MRGCD_Drought_Contingency_Plan_Final_11_19_19.pdf) |
 | C73 | §5 table, withdrawal | Overstates by ~1.8x for MRGCD; MRGCD crop use ~45x all disclosed DC water | SUPPORTED | — | recomputed |
 | C74 | §5 table, source | About half of statewide agricultural water is groundwater | SUPPORTED | — | [link](https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf) |
@@ -339,23 +340,23 @@ Verdicts: SUPPORTED (source confirms), PARTLY (source confirms part, or wording 
 | C81 | §6 crop table | Alfalfa 150,000; other hay 120,000; pecans ~50,000; chile 8,000 acres | SUPPORTED | — | [link](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf) |
 | C82 | §6 crop table | Corn (grain and silage) 70,000 acres -> 210,000 AF | CORRECTED | Corrected | [link](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf) |
 | C83 | §6 crop table | Cotton 35,000 acres -> 87,500 AF | CORRECTED | Corrected | [link](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf) |
-| C84 | §6 crop table | Winter wheat ~60,000 irrigated of 145,000 harvested | PARTLY | Open | [link](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf) |
+| C84 | §6 crop table | Winter wheat ~60,000 irrigated of 145,000 harvested | PARTLY | Resolved | [link](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf) |
 | C85 | §6 crop table | Golf courses (~75), ~5,600 acres x 4.18 = ~23,400 AF | PARTLY | Open | [link](https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf) |
 | C86 | §6 crop footnote | Many NM courses use reclaimed effluent | SUPPORTED | — | [link](https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf) |
 | C87 | §7 method | Dedup total counts Meta 500, Jupiter 1,200, Google 56, LANL projected 1,547; other LANL rows sit inside projec… | PARTLY | Clarified | [link](https://www.energy.gov/sites/default/files/2026-03/eis-0552-lanl-site-wide-vol-1-2026-03.pdf) |
 | C88 | row: Google Project Rancho | acre_feet 56; land_acres 1890; basis up to 28 AF/yr per building | SUPPORTED | — | [link](https://www.abqjournal.com/news/lea-county-approves-130-billion-google-data-center-deal/3166583) |
 | C89 | row: LANL DC cooling FY2023 | acre_feet 230 (~25% of 300 M gal) | SUPPORTED | — | [link](https://www.osti.gov/servlets/purl/2433993) |
 | C90 | row: LANL new supercomputing complex | acre_feet 497; 162 M gal/yr maximum (draft SWEIS) | SUPPORTED | — | [link](https://www.energy.gov/sites/default/files/2025-02/expanded-operations-eis-0552-lanl-site-wide-2025-02.pdf) |
-| C91 | row: Meta Los Lunas | acre_feet 500; land_acres 750; 163 M gal/yr permitted | PARTLY | Open | [link](https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/) |
+| C91 | row: Meta Los Lunas | acre_feet 500; land_acres 750; 163 M gal/yr permitted | PARTLY | Resolved | [link](https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/) |
 | C92 | row: LANL site-wide FY2023 | acre_feet 921 (300 M gal), consumption | SUPPORTED | — | [link](https://www.osti.gov/servlets/purl/2433993) |
-| C93 | row: Project Jupiter | acre_feet 1200; land_acres 1400; roughly half of proposed 2,400 AF right | PARTLY | Flagged | [link](https://www.abqjournal.com/news/oracle-pitches-new-investments-for-project-jupiter-utility-connection/3172827) |
+| C93 | row: Project Jupiter | acre_feet 1200; land_acres 1400; roughly half of proposed 2,400 AF right | PARTLY | Resolved | [link](https://www.abqjournal.com/news/oracle-pitches-new-investments-for-project-jupiter-utility-connection/3172827) |
 | C94 | row: LANL site-wide projected | acre_feet 1547 (504 M gal/yr) | SUPPORTED | — | [link](https://www.hcn.org/articles/nukes-and-ai-require-1-4-million-gallons-of-water-a-day-at-new-mexico-lab/) |
 | C95 | row: Golf courses statewide | 23,400 AF; 5,600 ac; 4.18 AF/ac GCSAA SW median | PARTLY | Open | [link](https://gcsaa.org/docs/default-source/environment/22_waterreport_web.pdf?sfvrsn=862fcd3e_0) |
-| C96 | row: Chile statewide | 24,000 AF; 8,000 ac x 3.0 AF/ac | PARTLY | Flagged | [link](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf) |
+| C96 | row: Chile statewide | 24,000 AF; 8,000 ac x 3.0 AF/ac | PARTLY | Resolved | [link](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf) |
 | C97 | row: Bernalillo County irrigated ag | 42,286 AF; 5,557 ac | SUPPORTED | — | [link](https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf) |
 | C98 | rows: Commercial, Power, Bernalillo PWS, PWS state… | 56,627; 65,420; 101,835; 299,803 AF | SUPPORTED | — | [link](https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf) |
 | C99 | rows: MRGCD crop use; MRGCD diversion | 150,000 AF and 276,000 AF (2013-2017); 60,000 ac | SUPPORTED | — | [link](https://www.mrgcd.com/wp-content/uploads/2021/01/MRGCD_Drought_Contingency_Plan_Final_11_19_19.pdf) |
-| C100 | row: Pecans statewide | 212,500 AF; 50,000 ac x 4.25 | PARTLY | Flagged | [link](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf) |
+| C100 | row: Pecans statewide | 212,500 AF; 50,000 ac x 4.25 | PARTLY | Resolved | [link](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf) |
 | C101 | row: Alfalfa statewide | 630,000 AF; 150,000 ac x 4.2 | SUPPORTED | — | [link](https://nmdeptag.nmsu.edu/media/pdf/Ag-Stats-2024.pdf) |
 | C102 | row: Irrigated agriculture statewide | 2,966,697 AF; 786,192 ac | SUPPORTED | — | [link](https://mainstreamnm.org/wp-content/uploads/2025/01/2020-Water-Use-By-Categories-2020_final_printable.pdf) |
 | C103 | §5 table, Source row | Data centers draw mostly from new groundwater wells or municipal supply; LANL uses reclaimed effluent at the S… | PARTLY | Clarified | [link](https://www.abqjournal.com/news/lea-county-approves-130-billion-google-data-center-deal/3166583) |
@@ -403,7 +404,7 @@ Verdicts: SUPPORTED (source confirms), PARTLY (source confirms part, or wording 
 | D39 | Green Data Socorro/power_mw | 2,000 MW developer claim | SUPPORTED | — | [link](https://www.abqjournal.com/news/developer-plans-worlds-largest-green-data-center-in-socorro/3023420) |
 | D40 | Green Data Socorro/tier_rationale+city | ~10,000-acre solar + data center, Socorro-Magdalena | SUPPORTED | — | [link](https://www.newsfromthestates.com/article/new-mexico-county-adopts-yearlong-data-center-moratorium) |
 | D41 | Green Data Socorro/notes | Halted June 2, 2026; 1-year moratorium June 9, 2026 | SUPPORTED | — | [link](https://www.newsfromthestates.com/article/new-mexico-county-adopts-yearlong-data-center-moratorium) |
-| D42 | Teraplex Gallup/tier_rationale | ~330-acre self-powered campus (gas + solar) | UNSUPPORTED | Flagged | [link](https://www.abqjournal.com/news/nm-counties-pass-data-center-moratoriums-what-next/3146749) |
+| D42 | Teraplex Gallup/tier_rationale | ~330-acre self-powered campus (gas + solar) | UNSUPPORTED | Resolved | [link](https://www.abqjournal.com/news/nm-counties-pass-data-center-moratoriums-what-next/3146749) |
 | D43 | Teraplex Gallup/status+notes | Inactive; withdrawn; MW never disclosed | SUPPORTED | — | [link](https://www.abqjournal.com/business/data-center-developers-are-eyeing-new-mexico-will-they-be-welcomed/3147510) |
 | D44 | Teraplex Gallup/source_urls | Cited source supports the row | UNSUPPORTED | Corrected | [link](https://www.abqjournal.com/news/nm-counties-pass-data-center-moratoriums-what-next/3146749) |
 | D45 | Atterix Raton/operator+building | Atterix LLC; reuses former retail building | SUPPORTED | — | [link](https://www.santafenewmexican.com/news/business/ai-data-center-proposal-in-raton-draws-opposition/article_605c80c8-0a7f-4726-b790-3e2d96f882ed.html) |
@@ -452,7 +453,7 @@ Verdicts: SUPPORTED (source confirms), PARTLY (source confirms part, or wording 
 | D88 | §7 intro | Inactive and withdrawn projects excluded; Paused Atterix included | SUPPORTED | — | data/nm_data_centers.csv |
 | E01 | H5 / 505 Marquette: name, operator, location | H5 Data Centers operates a facility at 505 Marquette Ave NW, Albuquerque | SUPPORTED | — | [link](https://h5datacenters.com/albuquerque-data-center.html) |
 | E02 | H5 / 505 Marquette: tier_rationale | ~20 networks and ABQIX present | SUPPORTED | — | [link](https://www.peeringdb.com/fac/5092) |
-| E03 | H5 / 505 Marquette: tier_rationale | UNM's Albuquerque GigaPoP is at 505 Marquette | PARTLY | Flagged | [link](https://abqg.unm.edu/) |
+| E03 | H5 / 505 Marquette: tier_rationale | UNM's Albuquerque GigaPoP is at 505 Marquette | PARTLY | Resolved | [link](https://abqg.unm.edu/) |
 | E04 | H5 / 505 Marquette: sqft + notes | 225,000 SF of colocation space across two facilities; 2N UPS; 48-hour diesel; no MW | SUPPORTED | — | [link](https://h5datacenters.com/albuquerque-data-center.html) |
 | E05 | H5 / 505 Marquette: notes | Third-party listings cite figures from 1.5 to 20 MW | CORRECTED | Corrected | [link](https://datacenters.com/h5-albuquerque) |
 | E06 | Oso Grande: name, address, since 1984, ABQIX | Oso Grande Technologies, 725 6th St NW; founded 1984; ABQIX exchange point | SUPPORTED | — | [link](https://www.osogrande.com/) |
@@ -497,11 +498,11 @@ Verdicts: SUPPORTED (source confirms), PARTLY (source confirms part, or wording 
 | E45 | NM State Data Center (Simms): notes | DoIT operates two data centers: Simms Building and Albuquerque | SUPPORTED | — | [link](https://www.doit.nm.gov/about-the-department/) |
 | E46 | §8 Third-party listings | Aggregators give 20 MW for H5 and 0.6–1 MW for Oso Grande; figures conflict, not used as power_mw | SUPPORTED | — | [link](https://datacenters.com/h5-albuquerque) |
 | E47 | §8 Adacen | Adacen (3500 Access Road C SE) markets a 'DATA OASIS' concept | SUPPORTED | — | [link](https://www.adacen.com/) |
-| E48 | §8 Adacen | Adacen markets 'pre-grid' power | UNSUPPORTED | Flagged | [link](https://www.adacen.com/) |
+| E48 | §8 Adacen | Adacen markets 'pre-grid' power | UNSUPPORTED | Resolved | [link](https://www.adacen.com/) |
 | E49 | §8 Adacen | Works with Sandia on immersion cooling | SUPPORTED | — | [link](https://www.sandia.gov/labnews/2024/05/30/hpc-cooling/) |
 | E50 | §8 Adacen | No operating data center of its own was confirmed, so it is not in the inventory | CONTRADICTED | Corrected | [link](https://dug.com/download/22/hot-off-the-press/11689/australias-dug-develops-immersion-cooling-data-center-container-data-center-dynamics.pdf) |
 | E51 | §8 Mixed power bases / Missing figures | Meta, Google, Teraplex, most carrier hotels and several public facilities publish no MW | SUPPORTED | — | data/nm_data_centers.csv |
-| E52 | §8 Albuquerque resolution | Analyzed from draft text; 7 December 2026 meeting | PARTLY | Open | [link](https://www.cabq.gov/council/documents/12-7-26-council-agenda-final.pdf) |
+| E52 | §8 Albuquerque resolution | Analyzed from draft text; 7 December 2026 meeting | PARTLY | Resolved | [link](https://www.cabq.gov/council/documents/12-7-26-council-agenda-final.pdf) |
 | E53 | §8 Reconciliation | US Data Center Map counts 32 New Mexico facilities | SUPPORTED | — | [link](https://dcmap.us/states/new-mexico/) |
 | E54 | §8 Reconciliation | This inventory has 33 entries | SUPPORTED | — | data/nm_data_centers.csv |
 | E55 | §8 Reconciliation | Omits aggregator-only figures, e.g. 4,960 MW for Roswell and Meta 'Buildings 11/12' | PARTLY | Clarified | [link](https://dcmap.us/states/new-mexico/) |

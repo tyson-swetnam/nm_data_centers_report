@@ -246,9 +246,9 @@
     "power_basis": "",
     "sqft": "",
     "tier": 1,
-    "tier_rationale": "Proposed ~330-acre self-powered campus (gas + solar) at the Gallup Tradeport",
-    "notes": "Withdrawn: the co-founder said Teraplex is 'no longer engaged' with Gallup. MW never disclosed. Location approximate.",
-    "source_urls": "https://www.abqjournal.com/business/data-center-developers-are-eyeing-new-mexico-will-they-be-welcomed/3147510"
+    "tier_rationale": "Proposed ~330-acre* self-powered campus (gas + solar) at the Gallup Tradeport",
+    "notes": "Withdrawn: the co-founder said Teraplex is 'no longer engaged' with Gallup. MW never disclosed. Location approximate. *Acreage as reported by the Navajo Times (May 2026) and Source NM (Apr 2026); no Teraplex website states it (teraplexdatacenters.com shows only a placeholder page).",
+    "source_urls": "https://www.abqjournal.com/business/data-center-developers-are-eyeing-new-mexico-will-they-be-welcomed/3147510; https://navajotimes.com/reznews/gallup-data-center-water-deal-draws-navajo-concerns/; https://ictnews.org/news/gallup-city-council-punts-decision-on-wastewater-agreement-with-proposed-new-mexico-data-center-project/"
    }
   },
   {
@@ -347,8 +347,8 @@
     "sqft": "12921",
     "tier": 2,
     "tier_rationale": "Downtown multi-tenant colocation",
-    "notes": "400 Tijeras Ave NW (ABQ1-A and ABQ1-B). 12,921 sq ft raised floor. A third-party listing (datacenterhawk) gives 1,868 kW critical power for both halves. 3 network records on PeeringDB (Dec 2026).",
-    "source_urls": "https://csquare.com/data-centers/albuquerque; https://www.peeringdb.com/fac/4047; https://brightlio.com/albuquerque-data-center-colocation/; https://www.datacenterhawk.com/marketplace/providers/centersquare/400-tijeras-avenue-nw/abq1-a-b"
+    "notes": "400 Tijeras Ave NW (ABQ1-A and ABQ1-B). 12,921 sq ft raised floor. A third-party listing (datacenterhawk) gives 1,868 kW critical power for both halves. 3 network records on PeeringDB (Dec 2026). UNM's Albuquerque GigaPoP also lists 400 Tijeras as a location (UNM ABQG brief, Aug 2021).",
+    "source_urls": "https://csquare.com/data-centers/albuquerque; https://www.peeringdb.com/fac/4047; https://brightlio.com/albuquerque-data-center-colocation/; https://www.datacenterhawk.com/marketplace/providers/centersquare/400-tijeras-avenue-nw/abq1-a-b; https://abqg.unm.edu/presentations/abqg-brief-aug-2021.pptx"
    }
   },
   {
@@ -397,8 +397,8 @@
     "sqft": "225000",
     "tier": 3,
     "tier_rationale": "Main NM carrier hotel: ~20 networks, ABQIX and UNM's Albuquerque GigaPoP",
-    "notes": "H5 lists '225,000 SF of colocation space across two facilities', 2N UPS and 48-hour diesel backup, but no MW figure. Third-party listings cite figures from 1.5 to 42 MW that could not be confirmed, so none is used here.",
-    "source_urls": "https://h5datacenters.com/albuquerque-data-center.html; https://www.peeringdb.com/fac/5092; https://abqg.unm.edu/"
+    "notes": "H5 lists '225,000 SF of colocation space across two facilities', 2N UPS and 48-hour diesel backup, but no MW figure. Third-party listings cite figures from 1.5 to 42 MW that could not be confirmed, so none is used here. UNM's Albuquerque GigaPoP lists 505 Marquette as a point of presence, with a cross-connect through landlord H5 (UNM ABQG brief, Aug 2021).",
+    "source_urls": "https://h5datacenters.com/albuquerque-data-center.html; https://www.peeringdb.com/fac/5092; https://abqg.unm.edu/; https://abqg.unm.edu/presentations/abqg-brief-aug-2021.pptx"
    }
   },
   {
